@@ -1,0 +1,61 @@
+export interface MenuItem {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  category: string;
+  isNew?: boolean;
+  isPopular?: boolean;
+}
+
+export interface ComboItem {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  originalPrice: number;
+  items: string[];
+  isPopular?: boolean;
+}
+
+export const hotTeas: MenuItem[] = [
+  { id: "ht1", name: "Classic Cutting Chai", description: "The authentic roadside chai experience, served in a cutting glass", price: 20, category: "hot-teas", isPopular: true },
+  { id: "ht2", name: "Masala Chai", description: "Aromatic blend with cardamom, cinnamon, ginger & cloves", price: 30, category: "hot-teas", isPopular: true },
+  { id: "ht3", name: "Elaichi Chai", description: "Delicate cardamom infused tea with creamy milk", price: 25, category: "hot-teas" },
+  { id: "ht4", name: "Ginger Lemon Tea", description: "Zesty immunity booster with fresh ginger & lemon", price: 35, category: "hot-teas" },
+  { id: "ht5", name: "Kashmiri Pink Tea", description: "Traditional Kashmiri noon chai with almonds & saffron", price: 50, category: "hot-teas", isNew: true },
+  { id: "ht6", name: "Sulaimani Chai", description: "Light, lemony black tea from Kerala tradition", price: 30, category: "hot-teas" },
+];
+
+export const icedTeas: MenuItem[] = [
+  { id: "it1", name: "Iced Masala Lemon Tea", description: "Chilled spiced tea with fresh lemon & mint", price: 45, category: "iced-teas", isPopular: true },
+  { id: "it2", name: "Cold Brew Chai", description: "Slow-steeped overnight for smooth, bold flavor", price: 55, category: "iced-teas", isNew: true },
+  { id: "it3", name: "Mango Iced Tea", description: "Refreshing tea with alphonso mango pulp", price: 50, category: "iced-teas" },
+  { id: "it4", name: "Peach Iced Tea", description: "Sweet peach flavor with a hint of honey", price: 50, category: "iced-teas" },
+];
+
+export const signatureDrinks: MenuItem[] = [
+  { id: "sd1", name: "Youth Booster Chai", description: "Energy-packed chai with ashwagandha & honey", price: 60, category: "signature", isNew: true },
+  { id: "sd2", name: "Startup Fuel Latte", description: "Double-shot chai latte for late-night hustlers", price: 70, category: "signature", isPopular: true },
+  { id: "sd3", name: "Founders' Fuel", description: "Premium masala chai with extra ginger kick", price: 55, category: "signature" },
+  { id: "sd4", name: "Exam Booster Chai", description: "Memory-boosting chai with brahmi & almonds", price: 65, category: "signature" },
+  { id: "sd5", name: "Late Night Hustle Brew", description: "Strong chai with jaggery for those all-nighters", price: 50, category: "signature" },
+];
+
+export const snacks: MenuItem[] = [
+  { id: "sn1", name: "Murukulu Pack", description: "Crunchy Telangana rice spirals, LYKITT branded", price: 40, category: "snacks", isPopular: true },
+  { id: "sn2", name: "Chekkalu Pack", description: "Crispy rice crackers with cumin & pepper", price: 35, category: "snacks" },
+  { id: "sn3", name: "Karam Boondi", description: "Spicy gram flour balls, perfect with chai", price: 30, category: "snacks" },
+  { id: "sn4", name: "Mixture Pack", description: "Savory blend of sev, nuts & fried lentils", price: 45, category: "snacks" },
+  { id: "sn5", name: "Butter Cookies", description: "Melt-in-mouth butter cookies, fresh baked", price: 50, category: "snacks" },
+  { id: "sn6", name: "Choco Chip Cookies", description: "Loaded with Belgian chocolate chips", price: 55, category: "snacks" },
+  { id: "sn7", name: "Millet Cookies", description: "Healthy millet-based cookies with jaggery", price: 60, category: "snacks", isNew: true },
+];
+
+export const combos: ComboItem[] = [
+  { id: "cb1", name: "Evening Chill Combo", description: "Perfect for unwinding after a long day", price: 60, originalPrice: 75, items: ["Masala Chai", "Murukulu Pack"], isPopular: true },
+  { id: "cb2", name: "Campus Break Combo", description: "Quick bite between lectures", price: 55, originalPrice: 70, items: ["Elaichi Chai", "Butter Cookies"] },
+  { id: "cb3", name: "Family Sip Combo", description: "Share the joy with your loved ones", price: 180, originalPrice: 220, items: ["4 Teas", "Murukulu", "Chekkalu", "Karam Boondi"] },
+  { id: "cb4", name: "Study Session Combo", description: "Fuel your exam prep", price: 100, originalPrice: 130, items: ["Exam Booster Chai", "Millet Cookies", "Mixture Pack"] },
+  { id: "cb5", name: "Date Night Combo", description: "Two teas, one love story", price: 90, originalPrice: 110, items: ["2 Kashmiri Pink Teas", "Choco Chip Cookies"] },
+];
