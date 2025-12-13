@@ -1,0 +1,433 @@
+import { useState, useEffect } from "react";
+import { useLocation, Link } from "react-router-dom";
+import { Layout } from "@/components/layout/Layout";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Badge } from "@/components/ui/badge";
+import { Check, Rocket, TrendingUp, Users, Lightbulb, Shield, Megaphone, Star, ArrowRight } from "lucide-react";
+import { franchiseModels, investmentRanges, locationTypes, franchiseModelOptions, occupations, timelineOptions } from "@/data/franchiseData";
+import { useToast } from "@/hooks/use-toast";
+
+const benefits = [
+  { icon: TrendingUp, title: "Low Entry Cost", description: "Start from just ₹1.5 Lakhs" },
+  { icon: Users, title: "Youth-Centric Brand", description: "Target the largest market segment" },
+  { icon: Lightbulb, title: "Simple Operations", description: "No chef needed, easy SOPs" },
+  { icon: Shield, title: "Strong Branding", description: "Instagram-worthy aesthetics included" },
+  { icon: Megaphone, title: "Marketing Support", description: "Launch campaigns & social templates" },
+  { icon: Star, title: "Local Flavors", description: "Telangana snacks = unique edge" },
+];
+
+const Franchise = () => {
+  const location = useLocation();
+  const { toast } = useToast();
+  const [formData, setFormData] = useState({
+    fullName: "",
+    age: "",
+    email: "",
+    phone: "",
+    city: "",
+    state: "",
+    locationType: "",
+    investment: "",
+    preferredModel: "",
+    occupation: "",
+    hasBusinessExperience: "",
+    timeline: "",
+    comments: "",
+  });
+  const [isSubmitted, setIsSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (location.hash === "#apply") {
+      const el = document.getElementById("apply");
+      if (el) {
+        setTimeout(() => el.scrollIntoView({ behavior: "smooth" }), 100);
+      }
+    }
+  }, [location]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    // In a real app, this would submit to a backend
+    setIsSubmitted(true);
+    toast({
+      title: "Application Submitted!",
+      description: "Our team will contact you shortly.",
+    });
+  };
+
+  if (isSubmitted) {
+    return (
+      <Layout>
+        <div className="min-h-[70vh] flex items-center justify-center px-4">
+          <Card className="max-w-lg w-full text-center p-8">
+            <div className="w-20 h-20 rounded-full gradient-bg flex items-center justify-center mx-auto mb-6">
+              <Check className="h-10 w-10 text-white" />
+            </div>
+            <h1 className="text-2xl font-bold mb-2">Thank You!</h1>
+            <p className="text-muted-foreground mb-6">
+              Thank you for your interest in becoming a LYKITT Franchise Partner. 
+              Our team will contact you shortly with the next steps.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-3 justify-center">
+              <Button asChild>
+                <Link to="/">Back to Home</Link>
+              </Button>
+              <Button variant="outline" asChild>
+                <Link to="/stories">Explore Success Stories</Link>
+              </Button>
+            </div>
+          </Card>
+        </div>
+      </Layout>
+    );
+  }
+
+  return (
+    <Layout>
+      {/* Hero */}
+      <section className="relative py-20 md:py-28 overflow-hidden">
+        <div className="absolute inset-0 bg-foreground" />
+        <div className="container mx-auto px-4 relative z-10 text-center text-background">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-background/10 text-background text-sm font-medium mb-4">
+            Franchise Opportunity
+          </span>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">
+            Bring LYKITT to Your City
+          </h1>
+          <p className="text-background/70 text-lg max-w-2xl mx-auto mb-8">
+            Low investment. High vibes. The perfect chai franchise for young entrepreneurs.
+          </p>
+          <Button size="lg" className="bg-background text-foreground hover:bg-background/90" asChild>
+            <a href="#apply">Start my Franchise Now</a>
+          </Button>
+        </div>
+      </section>
+
+      {/* Franchise Models */}
+      <section className="section-padding">
+        <div className="container mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+              Choose Your Model
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              Franchise <span className="gradient-text">Models & Pricing</span>
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {franchiseModels.map((model) => (
+              <Card
+                key={model.id}
+                className={`relative overflow-hidden ${model.recommended ? "ring-2 ring-primary" : ""}`}
+              >
+                {model.recommended && (
+                  <div className="absolute top-0 right-0 px-3 py-1 gradient-bg text-white text-xs font-medium rounded-bl-lg">
+                    Recommended
+                  </div>
+                )}
+                <CardHeader>
+                  <CardTitle className="text-xl">{model.name}</CardTitle>
+                  <CardDescription>{model.tagline}</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <div>
+                    <p className="text-sm text-muted-foreground">Investment</p>
+                    <p className="text-2xl font-bold gradient-text">{model.investment}</p>
+                  </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground mb-1">Ideal Locations</p>
+                    <div className="flex flex-wrap gap-1">
+                      {model.idealLocation.map((loc) => (
+                        <Badge key={loc} variant="secondary" className="text-xs">{loc}</Badge>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground">Space Required</p>
+                    <p className="font-medium">{model.spaceRequired}</p>
+                  </div>
+                  <div>
+                    <p className="text-sm text-muted-foreground mb-2">What's Included</p>
+                    <ul className="space-y-1">
+                      {model.features.slice(0, 4).map((feature, i) => (
+                        <li key={i} className="flex items-start gap-2 text-sm">
+                          <Check className="h-4 w-4 text-green-500 shrink-0 mt-0.5" />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                      {model.features.length > 4 && (
+                        <li className="text-sm text-muted-foreground">
+                          +{model.features.length - 4} more benefits
+                        </li>
+                      )}
+                    </ul>
+                  </div>
+                </CardContent>
+                <CardFooter>
+                  <Button variant="gradient" className="w-full" asChild>
+                    <a href="#apply">Apply for this Model</a>
+                  </Button>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Benefits */}
+      <section className="section-padding bg-muted/30">
+        <div className="container mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              What You <span className="gradient-text">Get</span>
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {benefits.map((benefit) => (
+              <div key={benefit.title} className="flex gap-4 p-4 rounded-2xl bg-background border border-border">
+                <div className="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center shrink-0">
+                  <benefit.icon className="h-6 w-6 text-white" />
+                </div>
+                <div>
+                  <h3 className="font-semibold mb-1">{benefit.title}</h3>
+                  <p className="text-muted-foreground text-sm">{benefit.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Application Form */}
+      <section id="apply" className="section-padding">
+        <div className="container mx-auto max-w-3xl">
+          <div className="text-center mb-10">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+              Apply Now
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              Start Your <span className="gradient-text">Franchise Journey</span>
+            </h2>
+            <p className="text-muted-foreground">
+              Fill in your details and our team will reach out within 48 hours.
+            </p>
+          </div>
+
+          <Card className="p-6 md:p-8">
+            <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Personal Info */}
+              <div className="space-y-4">
+                <h3 className="font-semibold text-lg">Personal Information</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="fullName">Full Name *</Label>
+                    <Input
+                      id="fullName"
+                      required
+                      value={formData.fullName}
+                      onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="age">Age *</Label>
+                    <Input
+                      id="age"
+                      type="number"
+                      min="18"
+                      max="70"
+                      required
+                      value={formData.age}
+                      onChange={(e) => setFormData({ ...formData, age: e.target.value })}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="email">Email *</Label>
+                    <Input
+                      id="email"
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="phone">Mobile Number *</Label>
+                    <Input
+                      id="phone"
+                      type="tel"
+                      required
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Location */}
+              <div className="space-y-4">
+                <h3 className="font-semibold text-lg">Location Details</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="city">City *</Label>
+                    <Input
+                      id="city"
+                      required
+                      value={formData.city}
+                      onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="state">State *</Label>
+                    <Input
+                      id="state"
+                      required
+                      value={formData.state}
+                      onChange={(e) => setFormData({ ...formData, state: e.target.value })}
+                    />
+                  </div>
+                  <div className="space-y-2 md:col-span-2">
+                    <Label>Preferred Location Type *</Label>
+                    <Select
+                      value={formData.locationType}
+                      onValueChange={(v) => setFormData({ ...formData, locationType: v })}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select location type" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {locationTypes.map((type) => (
+                          <SelectItem key={type} value={type}>{type}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+              </div>
+
+              {/* Franchise Preferences */}
+              <div className="space-y-4">
+                <h3 className="font-semibold text-lg">Franchise Preferences</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label>Available Investment Range *</Label>
+                    <Select
+                      value={formData.investment}
+                      onValueChange={(v) => setFormData({ ...formData, investment: v })}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select range" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {investmentRanges.map((range) => (
+                          <SelectItem key={range} value={range}>{range}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Preferred Model *</Label>
+                    <Select
+                      value={formData.preferredModel}
+                      onValueChange={(v) => setFormData({ ...formData, preferredModel: v })}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select model" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {franchiseModelOptions.map((model) => (
+                          <SelectItem key={model} value={model}>{model}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+              </div>
+
+              {/* Background */}
+              <div className="space-y-4">
+                <h3 className="font-semibold text-lg">Your Background</h3>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label>Current Occupation *</Label>
+                    <Select
+                      value={formData.occupation}
+                      onValueChange={(v) => setFormData({ ...formData, occupation: v })}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select occupation" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {occupations.map((occ) => (
+                          <SelectItem key={occ} value={occ}>{occ}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="space-y-2">
+                    <Label>How soon do you want to start? *</Label>
+                    <Select
+                      value={formData.timeline}
+                      onValueChange={(v) => setFormData({ ...formData, timeline: v })}
+                    >
+                      <SelectTrigger>
+                        <SelectValue placeholder="Select timeline" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {timelineOptions.map((opt) => (
+                          <SelectItem key={opt} value={opt}>{opt}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+                <div className="space-y-3">
+                  <Label>Have you run a business before? *</Label>
+                  <RadioGroup
+                    value={formData.hasBusinessExperience}
+                    onValueChange={(v) => setFormData({ ...formData, hasBusinessExperience: v })}
+                    className="flex gap-4"
+                  >
+                    <div className="flex items-center gap-2">
+                      <RadioGroupItem value="yes" id="exp-yes" />
+                      <Label htmlFor="exp-yes" className="font-normal">Yes</Label>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <RadioGroupItem value="no" id="exp-no" />
+                      <Label htmlFor="exp-no" className="font-normal">No</Label>
+                    </div>
+                  </RadioGroup>
+                </div>
+              </div>
+
+              {/* Comments */}
+              <div className="space-y-2">
+                <Label htmlFor="comments">Any Questions or Comments?</Label>
+                <Textarea
+                  id="comments"
+                  rows={4}
+                  value={formData.comments}
+                  onChange={(e) => setFormData({ ...formData, comments: e.target.value })}
+                  placeholder="Tell us about your goals, expectations, or any questions..."
+                />
+              </div>
+
+              <Button type="submit" variant="gradient" size="lg" className="w-full">
+                Submit Application
+                <Rocket className="h-5 w-5" />
+              </Button>
+            </form>
+          </Card>
+        </div>
+      </section>
+    </Layout>
+  );
+};
+
+export default Franchise;
