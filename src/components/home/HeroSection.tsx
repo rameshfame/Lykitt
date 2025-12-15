@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Coffee, Users, Sparkles } from "lucide-react";
-import heroImage from "@/assets/hero-lifestyle.jpg";
+import heroProducts from "@/assets/hero-products.jpg";
 import whiteCup from "@/assets/white-cup-mockup.png";
 import blackCup from "@/assets/black-cup-mockup.png";
 import logo from "@/assets/lykitt-logo.png";
@@ -9,15 +9,8 @@ import logo from "@/assets/lykitt-logo.png";
 export function HeroSection() {
   return (
     <section className="relative min-h-[90vh] flex items-center overflow-hidden">
-      {/* Background Image with Overlay */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src={heroImage}
-          alt="Young friends enjoying LYKITT chai together"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-background via-background/95 to-background/60 md:via-background/80 md:to-transparent" />
-      </div>
+      {/* Background Gradient */}
+      <div className="absolute inset-0 z-0 bg-gradient-to-br from-background via-muted/50 to-primary/10" />
 
       {/* Content */}
       <div className="container mx-auto px-4 relative z-10">
@@ -71,33 +64,24 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Right - Paper Cup Mockups */}
+          {/* Right - Product Showcase */}
           <div className="hidden lg:flex items-center justify-center relative animate-fade-in" style={{ animationDelay: "0.4s" }}>
-            <div className="relative w-full max-w-md">
-              {/* White Cup - Front */}
-              <div className="relative z-20 transform hover:scale-105 transition-transform duration-300">
+            <div className="relative w-full max-w-lg">
+              {/* Main Product Image */}
+              <div className="relative z-20 rounded-3xl overflow-hidden shadow-2xl">
                 <img 
-                  src={whiteCup} 
-                  alt="LYKITT White Paper Cup" 
-                  className="w-64 h-auto drop-shadow-2xl mx-auto"
-                />
-              </div>
-              
-              {/* Black Cup - Behind Left */}
-              <div className="absolute -left-8 top-8 z-10 transform -rotate-12 hover:rotate-0 transition-transform duration-300">
-                <img 
-                  src={blackCup} 
-                  alt="LYKITT Black Paper Cup" 
-                  className="w-56 h-auto drop-shadow-xl opacity-90"
+                  src={heroProducts} 
+                  alt="LYKITT branded tea glasses and snack packs" 
+                  className="w-full h-auto"
                 />
               </div>
               
               {/* Decorative Elements */}
-              <div className="absolute -top-4 -right-4 w-24 h-24 bg-primary/20 rounded-full blur-2xl" />
-              <div className="absolute -bottom-8 -left-8 w-32 h-32 bg-secondary/20 rounded-full blur-3xl" />
+              <div className="absolute -top-8 -right-8 w-32 h-32 bg-primary/20 rounded-full blur-3xl" />
+              <div className="absolute -bottom-8 -left-8 w-40 h-40 bg-secondary/20 rounded-full blur-3xl" />
               
               {/* Floating Badge */}
-              <div className="absolute -bottom-4 right-0 z-30 bg-background/90 backdrop-blur-sm rounded-2xl px-4 py-3 shadow-lg border border-border">
+              <div className="absolute -bottom-6 right-4 z-30 bg-background/90 backdrop-blur-sm rounded-2xl px-4 py-3 shadow-lg border border-border">
                 <div className="flex items-center gap-2">
                   <Sparkles className="h-5 w-5 text-primary" />
                   <div>
@@ -111,13 +95,15 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Mobile Cup Display */}
-      <div className="lg:hidden absolute bottom-24 right-4 z-10 animate-fade-in" style={{ animationDelay: "0.5s" }}>
-        <img 
-          src={whiteCup} 
-          alt="LYKITT Paper Cup" 
-          className="w-24 h-auto drop-shadow-xl opacity-80"
-        />
+      {/* Mobile Product Display */}
+      <div className="lg:hidden mt-8 px-4 animate-fade-in" style={{ animationDelay: "0.5s" }}>
+        <div className="rounded-2xl overflow-hidden shadow-xl">
+          <img 
+            src={heroProducts} 
+            alt="LYKITT branded tea glasses and snack packs" 
+            className="w-full h-auto"
+          />
+        </div>
       </div>
 
       {/* Decorative Elements */}
