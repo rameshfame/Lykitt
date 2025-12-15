@@ -51,14 +51,14 @@ export function HeroSection() {
             </div>
 
             {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 animate-slide-up" style={{ animationDelay: "0.3s" }}>
-              <Button variant="gradient" size="lg" asChild>
+            <div className="flex flex-col sm:flex-row gap-4 animate-slide-up relative z-20" style={{ animationDelay: "0.3s" }}>
+              <Button variant="gradient" size="lg" asChild className="cursor-pointer">
                 <Link to="/menu">
                   Order my Tea
                   <ArrowRight className="h-5 w-5" />
                 </Link>
               </Button>
-              <Button variant="outline" size="lg" asChild>
+              <Button variant="outline" size="lg" asChild className="cursor-pointer">
                 <Link to="/franchise#apply">Start my Franchise Now</Link>
               </Button>
             </div>
