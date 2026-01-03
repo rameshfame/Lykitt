@@ -54,12 +54,12 @@ export function HeroSection() {
             <div className="flex flex-col sm:flex-row gap-4 animate-slide-up relative z-20" style={{ animationDelay: "0.3s" }}>
               <Button variant="gradient" size="lg" asChild className="cursor-pointer">
                 <Link to="/menu">
-                  Order my Tea
+                  Explore Menu
                   <ArrowRight className="h-5 w-5" />
                 </Link>
               </Button>
               <Button variant="outline" size="lg" asChild className="cursor-pointer">
-                <Link to="/franchise#apply">Start my Franchise Now</Link>
+                <Link to="/franchise">Start my Franchise Now</Link>
               </Button>
             </div>
           </div>
