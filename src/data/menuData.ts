@@ -6,6 +6,7 @@ export interface MenuItem {
   category: string;
   isNew?: boolean;
   isPopular?: boolean;
+  image?: string;
 }
 
 export interface ComboItem {
@@ -47,9 +48,11 @@ export const snacks: MenuItem[] = [
   { id: "sn2", name: "Chekkalu Pack", description: "Crispy rice crackers with cumin & pepper", price: 35, category: "snacks" },
   { id: "sn3", name: "Karam Boondi", description: "Spicy gram flour balls, perfect with chai", price: 30, category: "snacks" },
   { id: "sn4", name: "Mixture Pack", description: "Savory blend of sev, nuts & fried lentils", price: 45, category: "snacks" },
-  { id: "sn5", name: "Butter Cookies", description: "Melt-in-mouth butter cookies, fresh baked", price: 50, category: "snacks" },
-  { id: "sn6", name: "Choco Chip Cookies", description: "Loaded with Belgian chocolate chips", price: 55, category: "snacks" },
-  { id: "sn7", name: "Millet Cookies", description: "Healthy millet-based cookies with jaggery", price: 60, category: "snacks", isNew: true },
+  { id: "sn5", name: "Sakinalu", description: "Traditional Telangana spiral rice crackers, festive specialty", price: 45, category: "snacks", isNew: true },
+  { id: "sn6", name: "Sarvapindi", description: "Fresh-made Telangana rice flour pancake, served hot", price: 55, category: "snacks", isPopular: true },
+  { id: "sn7", name: "Butter Cookies", description: "Melt-in-mouth butter cookies, fresh baked", price: 50, category: "cookies" },
+  { id: "sn8", name: "Choco Chip Cookies", description: "Loaded with Belgian chocolate chips", price: 55, category: "cookies" },
+  { id: "sn9", name: "Millet Cookies", description: "Healthy millet-based cookies with jaggery", price: 60, category: "cookies", isNew: true },
 ];
 
 export const combos: ComboItem[] = [

@@ -1,28 +1,26 @@
 import { Layout } from "@/components/layout/Layout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Flame, Sparkles, Coffee, Snowflake, Package, Cookie } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Flame, Sparkles, Coffee, Snowflake, Package, Cookie, ArrowRight } from "lucide-react";
 import { hotTeas, icedTeas, signatureDrinks, snacks, combos } from "@/data/menuData";
-import masalaChai from "@/assets/masala-chai.jpg";
-import kashmiriTea from "@/assets/kashmiri-tea.jpg";
-import icedTeaImg from "@/assets/iced-tea.jpg";
-import snacksImg from "@/assets/snacks-murukulu.jpg";
-import cookiesImg from "@/assets/cookies.jpg";
+import { Link } from "react-router-dom";
 
-const categoryImages: Record<string, string> = {
-  "hot-teas": masalaChai,
-  "iced-teas": icedTeaImg,
-  signature: kashmiriTea,
-  snacks: snacksImg,
-  cookies: cookiesImg,
-};
+// Import branded images
+import brandedTeaCup from "@/assets/branded-tea-cup.png";
+import brandedCoffeeCup from "@/assets/branded-coffee-cup.png";
+import brandedSnackPack from "@/assets/branded-snack-pack.png";
+import cuttingChaiGlass from "@/assets/cutting-chai-glass.png";
+import sakinalu from "@/assets/sakinalu.png";
+import sarvapindi from "@/assets/sarvapindi.png";
+import heroProducts from "@/assets/hero-products.jpg";
 
 const categories = [
-  { id: "hot-teas", name: "Hot Teas", icon: Coffee, items: hotTeas },
-  { id: "iced-teas", name: "Iced & Refreshing", icon: Snowflake, items: icedTeas },
-  { id: "signature", name: "Signature Drinks", icon: Sparkles, items: signatureDrinks },
-  { id: "snacks", name: "LYKITT Bites", icon: Package, items: snacks },
-  { id: "combos", name: "Value Combos", icon: Cookie, items: combos },
+  { id: "hot-teas", name: "Hot Teas", icon: Coffee },
+  { id: "iced-teas", name: "Iced & Refreshing", icon: Snowflake },
+  { id: "signature", name: "Signature Drinks", icon: Sparkles },
+  { id: "snacks", name: "LYKITT Bites", icon: Package },
+  { id: "combos", name: "Value Combos", icon: Cookie },
 ];
 
 const Menu = () => {
@@ -31,16 +29,56 @@ const Menu = () => {
       {/* Hero */}
       <section className="relative py-20 md:py-28 overflow-hidden">
         <div className="absolute inset-0 gradient-bg-soft" />
-        <div className="container mx-auto px-4 relative z-10 text-center">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
-            Our Menu
-          </span>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">
-            Sip. Munch. <span className="gradient-text">Repeat.</span>
-          </h1>
-          <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            From authentic cutting chai to experimental youth brews, paired with crunchy Telangana snacks.
-          </p>
+        <div className="container mx-auto px-4 relative z-10">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="text-center lg:text-left">
+              <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+                Our Menu
+              </span>
+              <h1 className="text-4xl md:text-5xl font-bold mb-4">
+                Sip. Munch. <span className="gradient-text">Repeat.</span>
+              </h1>
+              <p className="text-muted-foreground text-lg max-w-xl mb-6">
+                From authentic cutting chai to experimental youth brews, paired with crunchy Telangana snacks. All served in LYKITT branded cups & eco-friendly packaging.
+              </p>
+              <Button variant="gradient" asChild>
+                <Link to="/packages" className="inline-flex items-center gap-2">
+                  Explore Group Packages <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+            </div>
+            <div className="relative">
+              <img 
+                src={heroProducts} 
+                alt="LYKITT Tea and Snacks" 
+                className="rounded-2xl shadow-xl w-full"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Branded Products Showcase */}
+      <section className="bg-muted/50 py-8">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-wrap justify-center gap-8 items-center">
+            <div className="text-center">
+              <img src={cuttingChaiGlass} alt="LYKITT Cutting Chai" className="h-24 w-24 object-contain mx-auto mb-2" />
+              <p className="text-xs text-muted-foreground">Branded Glass</p>
+            </div>
+            <div className="text-center">
+              <img src={brandedTeaCup} alt="LYKITT Tea Cup" className="h-24 w-24 object-contain mx-auto mb-2" />
+              <p className="text-xs text-muted-foreground">Tea Cup</p>
+            </div>
+            <div className="text-center">
+              <img src={brandedCoffeeCup} alt="LYKITT Coffee Cup" className="h-24 w-24 object-contain mx-auto mb-2" />
+              <p className="text-xs text-muted-foreground">Coffee Cup</p>
+            </div>
+            <div className="text-center">
+              <img src={brandedSnackPack} alt="LYKITT Snack Pack" className="h-24 w-24 object-contain mx-auto mb-2" />
+              <p className="text-xs text-muted-foreground">Snack Pack</p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -70,21 +108,26 @@ const Menu = () => {
             </div>
             <div>
               <h2 className="text-2xl font-bold">Hot Teas</h2>
-              <p className="text-muted-foreground text-sm">Classic comfort in every sip</p>
+              <p className="text-muted-foreground text-sm">Classic comfort in every sip • Served in LYKITT cups</p>
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {hotTeas.map((item) => (
-              <Card key={item.id} hover className="p-4">
-                <div className="flex justify-between items-start mb-2">
-                  <h3 className="font-semibold">{item.name}</h3>
-                  <div className="flex gap-1">
-                    {item.isPopular && <Badge variant="default" className="text-xs">Popular</Badge>}
-                    {item.isNew && <Badge variant="secondary" className="text-xs">New</Badge>}
-                  </div>
+              <Card key={item.id} hover className="p-4 relative overflow-hidden">
+                <div className="absolute top-2 right-2 opacity-20">
+                  <img src={cuttingChaiGlass} alt="" className="h-16 w-16 object-contain" />
                 </div>
-                <p className="text-muted-foreground text-sm mb-3">{item.description}</p>
-                <span className="text-lg font-bold gradient-text">₹{item.price}</span>
+                <div className="relative z-10">
+                  <div className="flex justify-between items-start mb-2">
+                    <h3 className="font-semibold">{item.name}</h3>
+                    <div className="flex gap-1">
+                      {item.isPopular && <Badge variant="default" className="text-xs">Popular</Badge>}
+                      {item.isNew && <Badge variant="secondary" className="text-xs">New</Badge>}
+                    </div>
+                  </div>
+                  <p className="text-muted-foreground text-sm mb-3">{item.description}</p>
+                  <span className="text-lg font-bold gradient-text">₹{item.price}</span>
+                </div>
               </Card>
             ))}
           </div>
@@ -126,21 +169,26 @@ const Menu = () => {
             </div>
             <div>
               <h2 className="text-2xl font-bold">Signature Drinks</h2>
-              <p className="text-muted-foreground text-sm">Youth-favorite experimental brews</p>
+              <p className="text-muted-foreground text-sm">Youth-favorite experimental brews • Premium LYKITT cups</p>
             </div>
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {signatureDrinks.map((item) => (
-              <Card key={item.id} hover className="p-4 bg-gradient-to-br from-primary/5 to-secondary/5">
-                <div className="flex justify-between items-start mb-2">
-                  <h3 className="font-semibold">{item.name}</h3>
-                  <div className="flex gap-1">
-                    {item.isPopular && <Badge variant="default" className="text-xs">Popular</Badge>}
-                    {item.isNew && <Badge variant="secondary" className="text-xs">New</Badge>}
-                  </div>
+              <Card key={item.id} hover className="p-4 bg-gradient-to-br from-primary/5 to-secondary/5 relative overflow-hidden">
+                <div className="absolute top-2 right-2 opacity-20">
+                  <img src={brandedTeaCup} alt="" className="h-16 w-16 object-contain" />
                 </div>
-                <p className="text-muted-foreground text-sm mb-3">{item.description}</p>
-                <span className="text-lg font-bold gradient-text">₹{item.price}</span>
+                <div className="relative z-10">
+                  <div className="flex justify-between items-start mb-2">
+                    <h3 className="font-semibold">{item.name}</h3>
+                    <div className="flex gap-1">
+                      {item.isPopular && <Badge variant="default" className="text-xs">Popular</Badge>}
+                      {item.isNew && <Badge variant="secondary" className="text-xs">New</Badge>}
+                    </div>
+                  </div>
+                  <p className="text-muted-foreground text-sm mb-3">{item.description}</p>
+                  <span className="text-lg font-bold gradient-text">₹{item.price}</span>
+                </div>
               </Card>
             ))}
           </div>
@@ -154,11 +202,58 @@ const Menu = () => {
             </div>
             <div>
               <h2 className="text-2xl font-bold">LYKITT Bites</h2>
-              <p className="text-muted-foreground text-sm">Telangana snacks & fresh bakes</p>
+              <p className="text-muted-foreground text-sm">Telangana snacks & fresh bakes • Branded packaging</p>
             </div>
           </div>
+          
+          {/* Featured Snacks with Images */}
+          <div className="grid md:grid-cols-3 gap-6 mb-6">
+            <Card hover className="overflow-hidden">
+              <div className="aspect-square bg-muted">
+                <img src={sakinalu} alt="Sakinalu" className="w-full h-full object-cover" />
+              </div>
+              <CardContent className="p-4">
+                <div className="flex justify-between items-start mb-2">
+                  <h3 className="font-semibold">Sakinalu</h3>
+                  <Badge variant="secondary" className="text-xs">New</Badge>
+                </div>
+                <p className="text-muted-foreground text-sm mb-2">Traditional Telangana spiral rice crackers</p>
+                <span className="text-lg font-bold gradient-text">₹45</span>
+              </CardContent>
+            </Card>
+            
+            <Card hover className="overflow-hidden">
+              <div className="aspect-square bg-muted">
+                <img src={sarvapindi} alt="Sarvapindi" className="w-full h-full object-cover" />
+              </div>
+              <CardContent className="p-4">
+                <div className="flex justify-between items-start mb-2">
+                  <h3 className="font-semibold">Sarvapindi</h3>
+                  <Badge variant="default" className="text-xs">Popular</Badge>
+                </div>
+                <p className="text-muted-foreground text-sm mb-2">Fresh-made Telangana rice flour pancake</p>
+                <span className="text-lg font-bold gradient-text">₹55</span>
+              </CardContent>
+            </Card>
+            
+            <Card hover className="overflow-hidden">
+              <div className="aspect-square bg-muted">
+                <img src={brandedSnackPack} alt="LYKITT Snack Pack" className="w-full h-full object-cover" />
+              </div>
+              <CardContent className="p-4">
+                <div className="flex justify-between items-start mb-2">
+                  <h3 className="font-semibold">Murukulu Pack</h3>
+                  <Badge variant="default" className="text-xs">Popular</Badge>
+                </div>
+                <p className="text-muted-foreground text-sm mb-2">Crunchy rice spirals in LYKITT packaging</p>
+                <span className="text-lg font-bold gradient-text">₹40</span>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Other Snacks Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {snacks.map((item) => (
+            {snacks.filter(item => !["sn5", "sn6", "sn1"].includes(item.id)).map((item) => (
               <Card key={item.id} hover className="p-4">
                 <div className="flex justify-between items-start mb-2">
                   <h3 className="font-semibold">{item.name}</h3>
@@ -215,6 +310,19 @@ const Menu = () => {
               </Card>
             ))}
           </div>
+        </section>
+
+        {/* Group Orders CTA */}
+        <section className="bg-gradient-to-br from-primary/10 to-secondary/10 rounded-2xl p-8 text-center">
+          <h2 className="text-2xl font-bold mb-4">Need More? Check Our Group Packages!</h2>
+          <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
+            Planning a party, corporate event, or family gathering? We have special packages for 5 to 500+ people with branded packaging & eco-friendly utensils.
+          </p>
+          <Button variant="gradient" size="lg" asChild>
+            <Link to="/packages" className="inline-flex items-center gap-2">
+              View Group Packages <ArrowRight className="h-5 w-5" />
+            </Link>
+          </Button>
         </section>
       </div>
     </Layout>
