@@ -7,6 +7,7 @@ import logo from "@/assets/lykitt-logo.png";
 const navLinks = [
   { name: "Home", path: "/" },
   { name: "Menu", path: "/menu" },
+  { name: "Packages", path: "/packages" },
   { name: "Franchise", path: "/franchise" },
   { name: "Blog", path: "/blog" },
   { name: "Stories", path: "/stories" },
