@@ -20,6 +20,11 @@ import kankanalu from "@/assets/kankanalu-pack.png";
 import teaCansImg from "@/assets/tea-cans-collection.png";
 import cookiesGiftBox from "@/assets/cookies-gift-box.png";
 import teaSampleKit from "@/assets/tea-sample-kit.png";
+// Sample pack images
+import hotTeasSamplePack from "@/assets/hot-teas-sample-pack.png";
+import icedTeasSamplePack from "@/assets/iced-teas-sample-pack.png";
+import signatureDrinksSamplePack from "@/assets/signature-drinks-sample-pack.png";
+import valueComboSamplePack from "@/assets/value-combo-sample-pack.png";
 
 const categories = [
   { id: "hot-teas", name: "Hot Teas", icon: Coffee },
@@ -118,6 +123,20 @@ const Menu = () => {
               <p className="text-muted-foreground text-sm">Classic comfort in every sip • Served in LYKITT cups</p>
             </div>
           </div>
+          {/* Sample Pack Card */}
+          <Card hover className="mb-6 overflow-hidden">
+            <div className="grid md:grid-cols-2 gap-0">
+              <div className="aspect-video md:aspect-auto bg-muted">
+                <img src={hotTeasSamplePack} alt="LYKITT Hot Teas Sample Pack" className="w-full h-full object-cover" />
+              </div>
+              <CardContent className="p-6 flex flex-col justify-center">
+                <Badge variant="default" className="w-fit mb-2">Sample Pack</Badge>
+                <h3 className="text-xl font-bold mb-2">Hot Teas Sample Kit</h3>
+                <p className="text-muted-foreground mb-4">Complete branded kit with tea cups, tea bags, sugar sachets & stirrers. Perfect for trying our range.</p>
+                <span className="text-2xl font-bold gradient-text">₹299</span>
+              </CardContent>
+            </div>
+          </Card>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {hotTeas.map((item) => (
               <Card key={item.id} hover className="p-4 relative overflow-hidden">
@@ -151,6 +170,20 @@ const Menu = () => {
               <p className="text-muted-foreground text-sm">Cool down with these chillers</p>
             </div>
           </div>
+          {/* Sample Pack Card */}
+          <Card hover className="mb-6 overflow-hidden">
+            <div className="grid md:grid-cols-2 gap-0">
+              <div className="aspect-video md:aspect-auto bg-muted">
+                <img src={icedTeasSamplePack} alt="LYKITT Iced Teas Sample Pack" className="w-full h-full object-cover" />
+              </div>
+              <CardContent className="p-6 flex flex-col justify-center">
+                <Badge variant="secondary" className="w-fit mb-2">Sample Pack</Badge>
+                <h3 className="text-xl font-bold mb-2">Iced Refreshments Kit</h3>
+                <p className="text-muted-foreground mb-4">Branded clear cups with colorful iced teas, straws & cooling accessories. Fresh & vibrant.</p>
+                <span className="text-2xl font-bold gradient-text">₹349</span>
+              </CardContent>
+            </div>
+          </Card>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {icedTeas.map((item) => (
               <Card key={item.id} hover className="p-4">
@@ -179,6 +212,20 @@ const Menu = () => {
               <p className="text-muted-foreground text-sm">Youth-favorite experimental brews • Premium LYKITT cups</p>
             </div>
           </div>
+          {/* Sample Pack Card */}
+          <Card hover className="mb-6 overflow-hidden bg-gradient-to-br from-primary/5 to-secondary/5">
+            <div className="grid md:grid-cols-2 gap-0">
+              <div className="aspect-video md:aspect-auto bg-muted">
+                <img src={signatureDrinksSamplePack} alt="LYKITT Signature Drinks Sample Pack" className="w-full h-full object-cover" />
+              </div>
+              <CardContent className="p-6 flex flex-col justify-center">
+                <Badge variant="default" className="w-fit mb-2">Premium Sample Pack</Badge>
+                <h3 className="text-xl font-bold mb-2">Signature Collection Kit</h3>
+                <p className="text-muted-foreground mb-4">Luxury branded cups, specialty drinks & fancy garnishes. Premium experience.</p>
+                <span className="text-2xl font-bold gradient-text">₹449</span>
+              </CardContent>
+            </div>
+          </Card>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {signatureDrinks.map((item) => (
               <Card key={item.id} hover className="p-4 bg-gradient-to-br from-primary/5 to-secondary/5 relative overflow-hidden">
@@ -397,6 +444,20 @@ const Menu = () => {
               <p className="text-muted-foreground text-sm">Best deals for your crew</p>
             </div>
           </div>
+          {/* Sample Pack Card */}
+          <Card hover className="mb-6 overflow-hidden">
+            <div className="grid md:grid-cols-2 gap-0">
+              <div className="aspect-video md:aspect-auto bg-muted">
+                <img src={valueComboSamplePack} alt="LYKITT Value Combo Sample Pack" className="w-full h-full object-cover" />
+              </div>
+              <CardContent className="p-6 flex flex-col justify-center">
+                <Badge variant="default" className="w-fit mb-2">Best Value</Badge>
+                <h3 className="text-xl font-bold mb-2">Value Combo Sample Pack</h3>
+                <p className="text-muted-foreground mb-4">Complete combo bundle with tea/coffee cups, snack packs & cookies. Great value for groups.</p>
+                <span className="text-2xl font-bold gradient-text">₹399</span>
+              </CardContent>
+            </div>
+          </Card>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {combos.map((combo) => (
               <Card key={combo.id} hover className="overflow-hidden">
