@@ -50,9 +50,27 @@ export const snacks: MenuItem[] = [
   { id: "sn4", name: "Mixture Pack", description: "Savory blend of sev, nuts & fried lentils", price: 45, category: "snacks" },
   { id: "sn5", name: "Sakinalu", description: "Traditional Telangana spiral rice crackers, festive specialty", price: 45, category: "snacks", isNew: true },
   { id: "sn6", name: "Sarvapindi", description: "Fresh-made Telangana rice flour pancake, served hot", price: 55, category: "snacks", isPopular: true },
+  { id: "sn10", name: "Chekodilu Pack (Small)", description: "Traditional Telangana sweet jaggery rings, LYKITT branded", price: 35, category: "snacks" },
+  { id: "sn11", name: "Chekodilu Pack (Medium)", description: "Traditional Telangana sweet jaggery rings, family size", price: 60, category: "snacks", isPopular: true },
+  { id: "sn12", name: "Karappalu Pack (Small)", description: "Spicy Telangana rice crackers, perfect with chai", price: 30, category: "snacks" },
+  { id: "sn13", name: "Karappalu Pack (Medium)", description: "Spicy Telangana rice crackers, sharing size", price: 55, category: "snacks" },
+  { id: "sn14", name: "Kankanalu (Small)", description: "Crispy small round snacks, ideal tea companion", price: 25, category: "snacks" },
+  { id: "sn15", name: "Kankanalu (Medium)", description: "Crispy round snacks, perfect for sharing", price: 45, category: "snacks", isNew: true },
   { id: "sn7", name: "Butter Cookies", description: "Melt-in-mouth butter cookies, fresh baked", price: 50, category: "cookies" },
   { id: "sn8", name: "Choco Chip Cookies", description: "Loaded with Belgian chocolate chips", price: 55, category: "cookies" },
   { id: "sn9", name: "Millet Cookies", description: "Healthy millet-based cookies with jaggery", price: 60, category: "cookies", isNew: true },
+  { id: "sn16", name: "Oats & Honey Cookies", description: "Wholesome oats cookies with natural honey", price: 55, category: "cookies" },
+  { id: "sn17", name: "Almond Biscotti", description: "Italian-style crunchy almond cookies", price: 65, category: "cookies", isNew: true },
+  { id: "sn18", name: "Cookies Gift Box", description: "Assorted premium cookies in LYKITT branded box", price: 150, category: "cookies", isPopular: true },
+];
+
+export const teaCans: MenuItem[] = [
+  { id: "tc1", name: "Masala Chai Can (100g)", description: "Premium masala chai blend in LYKITT branded tin", price: 199, category: "tea-cans", isPopular: true },
+  { id: "tc2", name: "Masala Chai Can (250g)", description: "Family size masala chai blend, gift pack", price: 449, category: "tea-cans" },
+  { id: "tc3", name: "Green Tea Can (100g)", description: "Pure green tea leaves in elegant tin", price: 249, category: "tea-cans", isNew: true },
+  { id: "tc4", name: "Herbal Tea Can (100g)", description: "Caffeine-free herbal blend, wellness pack", price: 279, category: "tea-cans" },
+  { id: "tc5", name: "Elaichi Tea Can (100g)", description: "Cardamom-infused premium tea blend", price: 229, category: "tea-cans" },
+  { id: "tc6", name: "Tea Taster Collection", description: "3 mini cans gift set: Masala, Green & Herbal", price: 599, category: "tea-cans", isPopular: true },
 ];
 
 export const combos: ComboItem[] = [
