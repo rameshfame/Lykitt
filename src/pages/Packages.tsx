@@ -33,6 +33,16 @@ import brandedCoffeeCup from "@/assets/branded-coffee-cup.png";
 import brandedSnackPack from "@/assets/branded-snack-pack.png";
 import brandedCarryBag from "@/assets/branded-carry-bag.png";
 import brandedUtensils from "@/assets/branded-utensils.png";
+// Package sample images
+import studentPackageSample from "@/assets/student-package-sample.png";
+import familyPackageSample from "@/assets/family-package-sample.png";
+import friendsPackageSample from "@/assets/friends-package-sample.png";
+// Corporate package images
+import startupStandupPackage from "@/assets/startup-standup-package.png";
+import departmentDelightsPackage from "@/assets/department-delights-package.png";
+import meetingRoomPackage from "@/assets/meeting-room-package.png";
+import corporateEventPackage from "@/assets/corporate-event-package.png";
+import enterprisePackage from "@/assets/enterprise-package.png";
 
 const Packages = () => {
   return (
@@ -112,6 +122,20 @@ const Packages = () => {
               <p className="text-muted-foreground">Budget-friendly packs for campus life</p>
             </div>
           </div>
+          {/* Sample Pack Card */}
+          <Card hover className="mb-8 overflow-hidden">
+            <div className="grid md:grid-cols-2 gap-0">
+              <div className="aspect-video md:aspect-auto bg-muted">
+                <img src={studentPackageSample} alt="LYKITT Student Package Sample" className="w-full h-full object-cover" />
+              </div>
+              <CardContent className="p-6 flex flex-col justify-center">
+                <Badge variant="default" className="w-fit mb-2">Student Sample Pack</Badge>
+                <h3 className="text-xl font-bold mb-2">Campus Starter Kit</h3>
+                <p className="text-muted-foreground mb-4">Budget-friendly branded tea cups, snack packs, and study-friendly items. Perfect for trying our student range.</p>
+                <span className="text-2xl font-bold gradient-text">₹199</span>
+              </CardContent>
+            </div>
+          </Card>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {studentPackages.map((pkg) => (
               <Card key={pkg.id} hover className="relative overflow-hidden">
@@ -162,6 +186,20 @@ const Packages = () => {
               <p className="text-muted-foreground">Perfect for home gatherings & celebrations</p>
             </div>
           </div>
+          {/* Sample Pack Card */}
+          <Card hover className="mb-8 overflow-hidden">
+            <div className="grid md:grid-cols-2 gap-0">
+              <div className="aspect-video md:aspect-auto bg-muted">
+                <img src={familyPackageSample} alt="LYKITT Family Package Sample" className="w-full h-full object-cover" />
+              </div>
+              <CardContent className="p-6 flex flex-col justify-center">
+                <Badge variant="secondary" className="w-fit mb-2">Family Sample Pack</Badge>
+                <h3 className="text-xl font-bold mb-2">Family Gathering Kit</h3>
+                <p className="text-muted-foreground mb-4">Multiple tea cups for family, large snack packs, and eco-friendly carry bag. Warm home celebration feel.</p>
+                <span className="text-2xl font-bold gradient-text">₹349</span>
+              </CardContent>
+            </div>
+          </Card>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {familyPackages.map((pkg) => (
               <Card key={pkg.id} hover className="relative overflow-hidden">
@@ -212,6 +250,20 @@ const Packages = () => {
               <p className="text-muted-foreground">For hangouts, parties & special moments</p>
             </div>
           </div>
+          {/* Sample Pack Card */}
+          <Card hover className="mb-8 overflow-hidden">
+            <div className="grid md:grid-cols-2 gap-0">
+              <div className="aspect-video md:aspect-auto bg-muted">
+                <img src={friendsPackageSample} alt="LYKITT Friends Package Sample" className="w-full h-full object-cover" />
+              </div>
+              <CardContent className="p-6 flex flex-col justify-center">
+                <Badge variant="default" className="w-fit mb-2">Friends Sample Pack</Badge>
+                <h3 className="text-xl font-bold mb-2">Party Vibes Kit</h3>
+                <p className="text-muted-foreground mb-4">Party-style tea cups, colorful snack packs with vibrant youth aesthetic. Perfect for hangouts with friends.</p>
+                <span className="text-2xl font-bold gradient-text">₹449</span>
+              </CardContent>
+            </div>
+          </Card>
           <div className="grid md:grid-cols-2 gap-6">
             {friendsPackages.map((pkg) => (
               <Card key={pkg.id} hover className="relative overflow-hidden">
@@ -269,6 +321,69 @@ const Packages = () => {
               alt="LYKITT Corporate Catering" 
               className="w-full rounded-2xl shadow-lg max-h-80 object-cover"
             />
+          </div>
+
+          {/* Corporate Sample Pack Cards */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+            <Card hover className="overflow-hidden">
+              <div className="aspect-video bg-muted">
+                <img src={startupStandupPackage} alt="Startup Stand Up Package" className="w-full h-full object-cover" />
+              </div>
+              <CardContent className="p-4">
+                <Badge variant="secondary" className="mb-2">20-30 People</Badge>
+                <h3 className="font-bold mb-1">Startup Stand Up</h3>
+                <p className="text-sm text-muted-foreground mb-2">Modern office-style setup for small teams</p>
+                <span className="font-bold gradient-text">₹2,999</span>
+              </CardContent>
+            </Card>
+            
+            <Card hover className="overflow-hidden">
+              <div className="aspect-video bg-muted">
+                <img src={departmentDelightsPackage} alt="Department Delights Package" className="w-full h-full object-cover" />
+              </div>
+              <CardContent className="p-4">
+                <Badge variant="default" className="mb-2">30-50 People</Badge>
+                <h3 className="font-bold mb-1">Department Delights</h3>
+                <p className="text-sm text-muted-foreground mb-2">Medium office catering for departments</p>
+                <span className="font-bold gradient-text">₹4,999</span>
+              </CardContent>
+            </Card>
+            
+            <Card hover className="overflow-hidden">
+              <div className="aspect-video bg-muted">
+                <img src={meetingRoomPackage} alt="Meeting Room Refresh Package" className="w-full h-full object-cover" />
+              </div>
+              <CardContent className="p-4">
+                <Badge variant="secondary" className="mb-2">10-20 People</Badge>
+                <h3 className="font-bold mb-1">Meeting Room Refresh</h3>
+                <p className="text-sm text-muted-foreground mb-2">Executive boardroom style setup</p>
+                <span className="font-bold gradient-text">₹1,999</span>
+              </CardContent>
+            </Card>
+            
+            <Card hover className="overflow-hidden">
+              <div className="aspect-video bg-muted">
+                <img src={corporateEventPackage} alt="Corporate Event Package" className="w-full h-full object-cover" />
+              </div>
+              <CardContent className="p-4">
+                <Badge variant="default" className="mb-2">100+ People</Badge>
+                <h3 className="font-bold mb-1">Corporate Event Package</h3>
+                <p className="text-sm text-muted-foreground mb-2">Large event & conference catering</p>
+                <span className="font-bold gradient-text">₹14,999</span>
+              </CardContent>
+            </Card>
+            
+            <Card hover className="overflow-hidden">
+              <div className="aspect-video bg-muted">
+                <img src={enterprisePackage} alt="Enterprise Extravaganza Package" className="w-full h-full object-cover" />
+              </div>
+              <CardContent className="p-4">
+                <Badge variant="default" className="mb-2">150+ People</Badge>
+                <h3 className="font-bold mb-1">Enterprise Extravaganza</h3>
+                <p className="text-sm text-muted-foreground mb-2">Massive corporate event setup</p>
+                <span className="font-bold gradient-text">₹24,999</span>
+              </CardContent>
+            </Card>
           </div>
 
           <div className="grid lg:grid-cols-2 gap-6">
