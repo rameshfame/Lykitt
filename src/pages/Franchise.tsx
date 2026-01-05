@@ -9,7 +9,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Badge } from "@/components/ui/badge";
-import { Check, Rocket, TrendingUp, Users, Lightbulb, Shield, Megaphone, Star, ArrowRight, Store } from "lucide-react";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Check, Rocket, TrendingUp, Users, Lightbulb, Shield, Megaphone, Star, ArrowRight, Store, IndianRupee, Maximize, Clock, Percent } from "lucide-react";
 import { franchiseModels, investmentRanges, locationTypes, franchiseModelOptions, occupations, timelineOptions } from "@/data/franchiseData";
 import { useToast } from "@/hooks/use-toast";
 
@@ -47,6 +48,49 @@ const modelOutlets = [
     description: "Mobile cart specially designed for colleges, universities, and campus events",
     image: campusCartStorefront,
     features: ["Mobile unit", "Student-friendly", "Event-ready"],
+  },
+];
+
+const franchiseComparison = [
+  {
+    model: "LYKITT Kiosk",
+    investment: "₹1.5 - 2.5 Lakhs",
+    space: "50 - 100 sq ft",
+    staff: "1-2 persons",
+    breakeven: "3-4 months",
+    monthlyRevenue: "₹1.5 - 2.5 Lakhs",
+    roi: "35-45%",
+    bestFor: "First-time entrepreneurs",
+  },
+  {
+    model: "LYKITT Express",
+    investment: "₹3 - 5 Lakhs",
+    space: "100 - 200 sq ft",
+    staff: "2-3 persons",
+    breakeven: "4-6 months",
+    monthlyRevenue: "₹3 - 5 Lakhs",
+    roi: "40-50%",
+    bestFor: "High-traffic locations",
+  },
+  {
+    model: "LYKITT Café Lounge",
+    investment: "₹8 - 12 Lakhs",
+    space: "300 - 500 sq ft",
+    staff: "4-6 persons",
+    breakeven: "8-12 months",
+    monthlyRevenue: "₹6 - 10 Lakhs",
+    roi: "45-55%",
+    bestFor: "Premium destinations",
+  },
+  {
+    model: "LYKITT Campus Cart",
+    investment: "₹1 - 1.5 Lakhs",
+    space: "Mobile Unit",
+    staff: "1 person",
+    breakeven: "2-3 months",
+    monthlyRevenue: "₹80K - 1.5 Lakhs",
+    roi: "50-60%",
+    bestFor: "Students & campuses",
   },
 ];
 
@@ -218,8 +262,142 @@ const Franchise = () => {
         </div>
       </section>
 
-      {/* Benefits */}
+      {/* Franchise Comparison Table */}
       <section className="section-padding bg-muted/30">
+        <div className="container mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+              Compare Models
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              Franchise <span className="gradient-text">Comparison</span>
+            </h2>
+            <p className="text-muted-foreground">
+              Side-by-side comparison of all franchise models to help you choose the best fit.
+            </p>
+          </div>
+
+          {/* Desktop Table */}
+          <div className="hidden lg:block overflow-x-auto">
+            <Card className="p-0 overflow-hidden">
+              <Table>
+                <TableHeader>
+                  <TableRow className="bg-muted/50">
+                    <TableHead className="font-bold text-foreground">Model</TableHead>
+                    <TableHead className="font-bold text-foreground">
+                      <div className="flex items-center gap-2">
+                        <IndianRupee className="h-4 w-4" />
+                        Investment
+                      </div>
+                    </TableHead>
+                    <TableHead className="font-bold text-foreground">
+                      <div className="flex items-center gap-2">
+                        <Maximize className="h-4 w-4" />
+                        Space Required
+                      </div>
+                    </TableHead>
+                    <TableHead className="font-bold text-foreground">
+                      <div className="flex items-center gap-2">
+                        <Users className="h-4 w-4" />
+                        Staff
+                      </div>
+                    </TableHead>
+                    <TableHead className="font-bold text-foreground">
+                      <div className="flex items-center gap-2">
+                        <Clock className="h-4 w-4" />
+                        Break-even
+                      </div>
+                    </TableHead>
+                    <TableHead className="font-bold text-foreground">Monthly Revenue</TableHead>
+                    <TableHead className="font-bold text-foreground">
+                      <div className="flex items-center gap-2">
+                        <Percent className="h-4 w-4" />
+                        ROI
+                      </div>
+                    </TableHead>
+                    <TableHead className="font-bold text-foreground">Best For</TableHead>
+                  </TableRow>
+                </TableHeader>
+                <TableBody>
+                  {franchiseComparison.map((item, index) => (
+                    <TableRow key={item.model} className={index % 2 === 0 ? "bg-background" : "bg-muted/20"}>
+                      <TableCell className="font-semibold">{item.model}</TableCell>
+                      <TableCell className="font-medium text-primary">{item.investment}</TableCell>
+                      <TableCell>{item.space}</TableCell>
+                      <TableCell>{item.staff}</TableCell>
+                      <TableCell>{item.breakeven}</TableCell>
+                      <TableCell>{item.monthlyRevenue}</TableCell>
+                      <TableCell>
+                        <Badge variant="secondary" className="bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
+                          {item.roi}
+                        </Badge>
+                      </TableCell>
+                      <TableCell className="text-muted-foreground">{item.bestFor}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </Card>
+          </div>
+
+          {/* Mobile Cards */}
+          <div className="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+            {franchiseComparison.map((item) => (
+              <Card key={item.model} className="p-5">
+                <h3 className="font-bold text-lg mb-4 gradient-text">{item.model}</h3>
+                <div className="space-y-3">
+                  <div className="flex justify-between items-center py-2 border-b border-border">
+                    <span className="text-muted-foreground flex items-center gap-2">
+                      <IndianRupee className="h-4 w-4" /> Investment
+                    </span>
+                    <span className="font-semibold text-primary">{item.investment}</span>
+                  </div>
+                  <div className="flex justify-between items-center py-2 border-b border-border">
+                    <span className="text-muted-foreground flex items-center gap-2">
+                      <Maximize className="h-4 w-4" /> Space
+                    </span>
+                    <span className="font-medium">{item.space}</span>
+                  </div>
+                  <div className="flex justify-between items-center py-2 border-b border-border">
+                    <span className="text-muted-foreground flex items-center gap-2">
+                      <Users className="h-4 w-4" /> Staff
+                    </span>
+                    <span className="font-medium">{item.staff}</span>
+                  </div>
+                  <div className="flex justify-between items-center py-2 border-b border-border">
+                    <span className="text-muted-foreground flex items-center gap-2">
+                      <Clock className="h-4 w-4" /> Break-even
+                    </span>
+                    <span className="font-medium">{item.breakeven}</span>
+                  </div>
+                  <div className="flex justify-between items-center py-2 border-b border-border">
+                    <span className="text-muted-foreground">Monthly Revenue</span>
+                    <span className="font-medium">{item.monthlyRevenue}</span>
+                  </div>
+                  <div className="flex justify-between items-center py-2 border-b border-border">
+                    <span className="text-muted-foreground flex items-center gap-2">
+                      <Percent className="h-4 w-4" /> ROI
+                    </span>
+                    <Badge variant="secondary" className="bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">
+                      {item.roi}
+                    </Badge>
+                  </div>
+                  <div className="flex justify-between items-center py-2">
+                    <span className="text-muted-foreground">Best For</span>
+                    <span className="font-medium text-right">{item.bestFor}</span>
+                  </div>
+                </div>
+                <Button variant="gradient" className="w-full mt-4" asChild>
+                  <a href="#apply">Apply Now</a>
+                </Button>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Benefits */}
+      <section className="section-padding">
         <div className="container mx-auto">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
