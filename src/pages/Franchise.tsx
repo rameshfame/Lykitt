@@ -9,9 +9,46 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Badge } from "@/components/ui/badge";
-import { Check, Rocket, TrendingUp, Users, Lightbulb, Shield, Megaphone, Star, ArrowRight } from "lucide-react";
+import { Check, Rocket, TrendingUp, Users, Lightbulb, Shield, Megaphone, Star, ArrowRight, Store } from "lucide-react";
 import { franchiseModels, investmentRanges, locationTypes, franchiseModelOptions, occupations, timelineOptions } from "@/data/franchiseData";
 import { useToast } from "@/hooks/use-toast";
+
+// Storefront images
+import kioskStorefront from "@/assets/kiosk-storefront.png";
+import expressStorefront from "@/assets/express-storefront.png";
+import cafeLoungeStorefront from "@/assets/cafe-lounge-storefront.png";
+import campusCartStorefront from "@/assets/campus-cart-storefront.png";
+
+const modelOutlets = [
+  {
+    id: "kiosk",
+    name: "LYKITT Kiosk",
+    description: "Compact and efficient setup perfect for malls, metro stations, and high-traffic areas",
+    image: kioskStorefront,
+    features: ["50-100 sq ft", "Quick service", "Mall/Metro ready"],
+  },
+  {
+    id: "express",
+    name: "LYKITT Express",
+    description: "Medium-sized outlet designed for food courts and busy high streets",
+    image: expressStorefront,
+    features: ["100-200 sq ft", "Counter service", "High visibility"],
+  },
+  {
+    id: "cafe-lounge",
+    name: "LYKITT Café Lounge",
+    description: "Premium full-service café with elegant seating and lounge ambiance",
+    image: cafeLoungeStorefront,
+    features: ["300-500 sq ft", "Dine-in seating", "Premium experience"],
+  },
+  {
+    id: "campus-cart",
+    name: "LYKITT Campus Cart",
+    description: "Mobile cart specially designed for colleges, universities, and campus events",
+    image: campusCartStorefront,
+    features: ["Mobile unit", "Student-friendly", "Event-ready"],
+  },
+];
 
 const benefits = [
   { icon: TrendingUp, title: "Low Entry Cost", description: "Start from just ₹1.5 Lakhs" },
@@ -424,6 +461,57 @@ const Franchise = () => {
               </Button>
             </form>
           </Card>
+        </div>
+      </section>
+
+      {/* Model Outlets Section */}
+      <section className="section-padding bg-muted/30">
+        <div className="container mx-auto">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-medium mb-4">
+              <Store className="inline-block h-4 w-4 mr-2" />
+              Demo Outlets
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              View Our <span className="gradient-text">Model Store Fronts</span>
+            </h2>
+            <p className="text-muted-foreground">
+              Explore our beautifully designed franchise outlets. Each model is crafted for maximum impact and operational efficiency.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            {modelOutlets.map((outlet) => (
+              <Card key={outlet.id} hover className="overflow-hidden">
+                <div className="aspect-video overflow-hidden">
+                  <img
+                    src={outlet.image}
+                    alt={`${outlet.name} Storefront`}
+                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                  />
+                </div>
+                <CardHeader>
+                  <CardTitle className="text-xl gradient-text">{outlet.name}</CardTitle>
+                  <CardDescription>{outlet.description}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex flex-wrap gap-2">
+                    {outlet.features.map((feature, i) => (
+                      <Badge key={i} variant="secondary">{feature}</Badge>
+                    ))}
+                  </div>
+                </CardContent>
+                <CardFooter>
+                  <Button variant="outline" className="w-full" asChild>
+                    <a href="#apply">
+                      Apply for {outlet.name}
+                      <ArrowRight className="h-4 w-4 ml-2" />
+                    </a>
+                  </Button>
+                </CardFooter>
+              </Card>
+            ))}
+          </div>
         </div>
       </section>
     </Layout>
