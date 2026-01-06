@@ -2,8 +2,8 @@ import { Layout } from "@/components/layout/Layout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Flame, Sparkles, Coffee, Snowflake, Package, Cookie, ArrowRight, Gift } from "lucide-react";
-import { hotTeas, icedTeas, signatureDrinks, snacks, combos, teaCans } from "@/data/menuData";
+import { Flame, Sparkles, Coffee, Snowflake, Package, Cookie, ArrowRight, Gift, Droplets } from "lucide-react";
+import { hotTeas, icedTeas, signatureDrinks, snacks, combos, teaCans, waterBottles, freeWaterOffers } from "@/data/menuData";
 import { Link } from "react-router-dom";
 
 // Import branded images
@@ -25,11 +25,18 @@ import hotTeasSamplePack from "@/assets/hot-teas-sample-pack.png";
 import icedTeasSamplePack from "@/assets/iced-teas-sample-pack.png";
 import signatureDrinksSamplePack from "@/assets/signature-drinks-sample-pack.png";
 import valueComboSamplePack from "@/assets/value-combo-sample-pack.png";
+// Water bottle images
+import waterBottlesCollection from "@/assets/water-bottles-collection.png";
+import waterBottle250ml from "@/assets/water-bottle-250ml.png";
+import waterBottle500ml from "@/assets/water-bottle-500ml.png";
+import waterBottle1liter from "@/assets/water-bottle-1liter.png";
+import waterBottle2liter from "@/assets/water-bottle-2liter.png";
 
 const categories = [
   { id: "hot-teas", name: "Hot Teas", icon: Coffee },
   { id: "iced-teas", name: "Iced & Refreshing", icon: Snowflake },
   { id: "signature", name: "Signature Drinks", icon: Sparkles },
+  { id: "water-plus", name: "Water Plus+", icon: Droplets },
   { id: "tea-cans", name: "Tea Cans", icon: Gift },
   { id: "snacks", name: "LYKITT Bites", icon: Package },
   { id: "combos", name: "Value Combos", icon: Cookie },
@@ -245,6 +252,137 @@ const Menu = () => {
                 </div>
               </Card>
             ))}
+          </div>
+        </section>
+
+        {/* Water Plus+ Mineral Water */}
+        <section id="water-plus">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center">
+              <Droplets className="h-6 w-6 text-white" />
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold">Water Plus+ <span className="text-primary">💧</span></h2>
+              <p className="text-muted-foreground text-sm">Healthy water for healthy life • Enriched with Zinc & Copper</p>
+            </div>
+          </div>
+
+          {/* Water Bottles Collection Banner */}
+          <Card hover className="mb-6 overflow-hidden bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-cyan-950/20 dark:to-blue-950/20">
+            <div className="grid md:grid-cols-2 gap-0">
+              <div className="aspect-video md:aspect-auto bg-muted">
+                <img src={waterBottlesCollection} alt="LYKITT Water Plus+ Collection" className="w-full h-full object-cover" />
+              </div>
+              <CardContent className="p-6 flex flex-col justify-center">
+                <Badge variant="default" className="w-fit mb-2 bg-cyan-600">NEW PRODUCT</Badge>
+                <h3 className="text-xl font-bold mb-2">Water Plus+ Collection</h3>
+                <p className="text-muted-foreground mb-4">
+                  Premium mineral water enriched with <span className="font-semibold text-cyan-600">Zinc</span> & <span className="font-semibold text-orange-600">Copper</span>. 
+                  Available in 250ml to 2L sizes. LYKITT branded bottles with our tagline "Sip A Jurrrrr..."
+                </p>
+                <div className="flex flex-wrap gap-2 mb-4">
+                  <span className="px-3 py-1 rounded-full bg-cyan-100 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-300 text-sm font-medium">Zinc Enriched</span>
+                  <span className="px-3 py-1 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 text-sm font-medium">Copper Enriched</span>
+                  <span className="px-3 py-1 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 text-sm font-medium">Healthy Hydration</span>
+                </div>
+              </CardContent>
+            </div>
+          </Card>
+
+          {/* Free Water Offers Banner */}
+          <Card className="mb-6 p-6 bg-gradient-to-r from-primary/10 via-cyan-500/10 to-blue-500/10 border-primary/20">
+            <h3 className="text-lg font-bold mb-4 flex items-center gap-2">
+              <Gift className="h-5 w-5 text-primary" />
+              FREE Water Plus+ with Every Order!
+            </h3>
+            <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+              <div className="text-center p-3 rounded-xl bg-background/80">
+                <p className="text-xs text-muted-foreground mb-1">Orders above</p>
+                <p className="font-bold text-primary">₹249</p>
+                <p className="text-xs font-medium mt-1">FREE 250ml</p>
+              </div>
+              <div className="text-center p-3 rounded-xl bg-background/80">
+                <p className="text-xs text-muted-foreground mb-1">Orders above</p>
+                <p className="font-bold text-primary">₹499</p>
+                <p className="text-xs font-medium mt-1">FREE 500ml</p>
+              </div>
+              <div className="text-center p-3 rounded-xl bg-background/80">
+                <p className="text-xs text-muted-foreground mb-1">Orders above</p>
+                <p className="font-bold text-primary">₹599</p>
+                <p className="text-xs font-medium mt-1">FREE 750ml</p>
+              </div>
+              <div className="text-center p-3 rounded-xl bg-background/80">
+                <p className="text-xs text-muted-foreground mb-1">Orders above</p>
+                <p className="font-bold text-primary">₹799</p>
+                <p className="text-xs font-medium mt-1">FREE 1L</p>
+              </div>
+              <div className="text-center p-3 rounded-xl bg-background/80 col-span-2 md:col-span-1">
+                <p className="text-xs text-muted-foreground mb-1">Orders above</p>
+                <p className="font-bold text-primary">₹999</p>
+                <p className="text-xs font-medium mt-1">FREE 2L + 1L</p>
+              </div>
+            </div>
+          </Card>
+
+          {/* Water Bottle Variants */}
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 mb-6">
+            <Card hover className="overflow-hidden">
+              <div className="aspect-square bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-cyan-950/20 dark:to-blue-950/20 p-4">
+                <img src={waterBottle250ml} alt="Water Plus+ 250ml" className="w-full h-full object-contain" />
+              </div>
+              <CardContent className="p-4">
+                <Badge variant="secondary" className="text-xs mb-2">New</Badge>
+                <h3 className="font-semibold text-sm">250ml</h3>
+                <p className="text-muted-foreground text-xs mb-2">Perfect grab-and-go</p>
+                <span className="text-lg font-bold gradient-text">₹20</span>
+              </CardContent>
+            </Card>
+
+            <Card hover className="overflow-hidden">
+              <div className="aspect-square bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-cyan-950/20 dark:to-blue-950/20 p-4">
+                <img src={waterBottle500ml} alt="Water Plus+ 500ml" className="w-full h-full object-contain" />
+              </div>
+              <CardContent className="p-4">
+                <Badge variant="default" className="text-xs mb-2">Popular</Badge>
+                <h3 className="font-semibold text-sm">500ml</h3>
+                <p className="text-muted-foreground text-xs mb-2">Ideal for meetings</p>
+                <span className="text-lg font-bold gradient-text">₹30</span>
+              </CardContent>
+            </Card>
+
+            <Card hover className="overflow-hidden">
+              <div className="aspect-square bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-cyan-950/20 dark:to-blue-950/20 p-4">
+                <img src={waterBottle1liter} alt="Water Plus+ 750ml" className="w-full h-full object-contain" />
+              </div>
+              <CardContent className="p-4">
+                <h3 className="font-semibold text-sm">750ml</h3>
+                <p className="text-muted-foreground text-xs mb-2">Workout & travel</p>
+                <span className="text-lg font-bold gradient-text">₹40</span>
+              </CardContent>
+            </Card>
+
+            <Card hover className="overflow-hidden">
+              <div className="aspect-square bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-cyan-950/20 dark:to-blue-950/20 p-4">
+                <img src={waterBottle1liter} alt="Water Plus+ 1L" className="w-full h-full object-contain" />
+              </div>
+              <CardContent className="p-4">
+                <Badge variant="default" className="text-xs mb-2">Popular</Badge>
+                <h3 className="font-semibold text-sm">1 Liter</h3>
+                <p className="text-muted-foreground text-xs mb-2">Family favorite</p>
+                <span className="text-lg font-bold gradient-text">₹50</span>
+              </CardContent>
+            </Card>
+
+            <Card hover className="overflow-hidden col-span-2 md:col-span-1">
+              <div className="aspect-square bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-cyan-950/20 dark:to-blue-950/20 p-4">
+                <img src={waterBottle2liter} alt="Water Plus+ 2L" className="w-full h-full object-contain" />
+              </div>
+              <CardContent className="p-4">
+                <h3 className="font-semibold text-sm">2 Liter</h3>
+                <p className="text-muted-foreground text-xs mb-2">Large family size</p>
+                <span className="text-lg font-bold gradient-text">₹80</span>
+              </CardContent>
+            </Card>
           </div>
         </section>
 

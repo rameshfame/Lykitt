@@ -35,7 +35,8 @@ export const studentPackages: PackageItem[] = [
       "2 Murukulu Packs",
       "1 Mixture Pack",
       "Eco-friendly spoons & plates",
-      "LYKITT carry bag"
+      "LYKITT carry bag",
+      "FREE Water Plus+ 250ml"
     ],
     category: "student",
     isPopular: true
@@ -44,7 +45,7 @@ export const studentPackages: PackageItem[] = [
     id: "sp2",
     name: "Hostel Party Pack",
     description: "Fuel your hostel gatherings with authentic chai",
-    price: 449,
+    price: 499,
     servings: 10,
     includes: [
       "10 Hot Masala/Elaichi Chai (mix)",
@@ -52,7 +53,8 @@ export const studentPackages: PackageItem[] = [
       "2 Chekkalu Packs",
       "2 Sakinalu Packs",
       "Eco-friendly utensils set",
-      "LYKITT carry bags (2)"
+      "LYKITT carry bags (2)",
+      "FREE Water Plus+ 500ml"
     ],
     category: "student"
   },
@@ -60,7 +62,7 @@ export const studentPackages: PackageItem[] = [
     id: "sp3",
     name: "Campus Event Pack",
     description: "For college events, club meetings & seminars",
-    price: 849,
+    price: 999,
     servings: 20,
     includes: [
       "20 Hot Teas (variety)",
@@ -70,7 +72,8 @@ export const studentPackages: PackageItem[] = [
       "2 Mixture Packs",
       "Complete eco-friendly utensils",
       "LYKITT branded plates & spoons",
-      "Insulated thermal packaging"
+      "Insulated thermal packaging",
+      "FREE Water Plus+ 2L + 1L"
     ],
     category: "student",
     isNew: true
@@ -91,7 +94,8 @@ export const familyPackages: PackageItem[] = [
       "1 Murukulu Pack",
       "1 Fresh Sarvapindi (serves 2)",
       "LYKITT branded cups with lids",
-      "Eco-friendly carry bag"
+      "Eco-friendly carry bag",
+      "FREE Water Plus+ 250ml"
     ],
     category: "family",
     isPopular: true
@@ -100,7 +104,7 @@ export const familyPackages: PackageItem[] = [
     id: "fp2",
     name: "Family Reunion Pack",
     description: "Bring everyone together over authentic chai",
-    price: 549,
+    price: 599,
     servings: 10,
     includes: [
       "10 Hot Teas (Masala, Elaichi, Kashmiri mix)",
@@ -109,7 +113,8 @@ export const familyPackages: PackageItem[] = [
       "2 Fresh Sarvapindi",
       "Premium LYKITT cups",
       "Branded plates & spoons",
-      "Thermal carry bags"
+      "Thermal carry bags",
+      "FREE Water Plus+ 750ml"
     ],
     category: "family"
   },
@@ -126,7 +131,8 @@ export const familyPackages: PackageItem[] = [
       "4 Fresh Sarvapindi",
       "Premium branded cups",
       "Complete eco-friendly dining set",
-      "Festive LYKITT gift bags"
+      "Festive LYKITT gift bags",
+      "FREE Water Plus+ 2L + 1L"
     ],
     category: "family",
     isNew: true
@@ -146,7 +152,8 @@ export const friendsPackages: PackageItem[] = [
       "2 Choco Chip Cookie Packs",
       "1 Millet Cookie Pack",
       "Premium pink LYKITT cups",
-      "Cute eco-friendly carry bag"
+      "Cute eco-friendly carry bag",
+      "FREE Water Plus+ 250ml"
     ],
     category: "friends",
     isPopular: true
@@ -163,7 +170,8 @@ export const friendsPackages: PackageItem[] = [
       "2 Murukulu Packs",
       "2 Sakinalu Packs",
       "Trendy LYKITT cups",
-      "Branded carry bags"
+      "Branded carry bags",
+      "FREE Water Plus+ 500ml"
     ],
     category: "friends"
   },
@@ -171,7 +179,7 @@ export const friendsPackages: PackageItem[] = [
     id: "frp3",
     name: "Party Starter Pack",
     description: "Get the party started right!",
-    price: 899,
+    price: 799,
     servings: 20,
     includes: [
       "20 Mixed Drinks (Hot & Iced)",
@@ -180,7 +188,8 @@ export const friendsPackages: PackageItem[] = [
       "3 Fresh Sarvapindi",
       "Party-size LYKITT cups",
       "Complete party supplies",
-      "Premium carry bags"
+      "Premium carry bags",
+      "FREE Water Plus+ 1L"
     ],
     category: "friends"
   },
@@ -198,7 +207,8 @@ export const friendsPackages: PackageItem[] = [
       "Premium cups with lids",
       "Complete eco-friendly utensils",
       "Thermal insulated carriers",
-      "LYKITT branded everything!"
+      "LYKITT branded everything!",
+      "FREE Water Plus+ 2L (x2) + 1L (x2)"
     ],
     category: "friends",
     isPopular: true
@@ -220,7 +230,8 @@ export const corporatePackages: CorporatePackage[] = [
       "3 Cookie Packs",
       "Professional LYKITT cups",
       "Eco-friendly utensils",
-      "On-time delivery guarantee"
+      "On-time delivery guarantee",
+      "FREE Water Plus+ 1L"
     ],
     isPopular: true
   },
@@ -238,7 +249,8 @@ export const corporatePackages: CorporatePackage[] = [
       "4 Fresh Sarvapindi",
       "Premium branded cups",
       "Meeting-ready setup",
-      "Professional presentation"
+      "Professional presentation",
+      "FREE Water Plus+ 2L + 1L"
     ]
   },
   {
@@ -255,7 +267,8 @@ export const corporatePackages: CorporatePackage[] = [
       "8 Fresh Sarvapindi",
       "Premium cups with corporate branding option",
       "Complete catering setup",
-      "Dedicated service staff (optional)"
+      "Dedicated service staff (optional)",
+      "FREE Water Plus+ 2L (x2) + 1L (x2)"
     ],
     addOns: [
       "Custom cup branding (+₹500)",
@@ -278,7 +291,8 @@ export const corporatePackages: CorporatePackage[] = [
       "VIP branded cups",
       "Full catering team",
       "Live chai station (optional)",
-      "Thermal carriers for hot beverages"
+      "Thermal carriers for hot beverages",
+      "FREE Water Plus+ 2L (x4) + 1L (x4)"
     ],
     addOns: [
       "Live chai preparation (+₹2000)",
@@ -301,7 +315,8 @@ export const corporatePackages: CorporatePackage[] = [
       "Fully branded experience",
       "Complete catering team",
       "Multiple chai stations",
-      "Hot beverage guarantee (1-2 hrs)"
+      "Hot beverage guarantee (1-2 hrs)",
+      "FREE Water Plus+ 2L (x6) + 1L (x6)"
     ],
     addOns: [
       "Multiple x50 pack orders",

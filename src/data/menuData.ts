@@ -17,6 +17,7 @@ export interface ComboItem {
   originalPrice: number;
   items: string[];
   isPopular?: boolean;
+  isNew?: boolean;
 }
 
 export const hotTeas: MenuItem[] = [
@@ -73,10 +74,30 @@ export const teaCans: MenuItem[] = [
   { id: "tc6", name: "Tea Taster Collection", description: "3 mini cans gift set: Masala, Green & Herbal", price: 599, category: "tea-cans", isPopular: true },
 ];
 
+// Water Plus+ Mineral Water - Healthy water for healthy life
+export const waterBottles: MenuItem[] = [
+  { id: "wb1", name: "Water Plus+ 250ml", description: "Mineral enriched with Zinc & Copper, perfect grab-and-go size", price: 20, category: "water", isNew: true },
+  { id: "wb2", name: "Water Plus+ 500ml", description: "Mineral enriched water, ideal for meetings & outings", price: 30, category: "water", isPopular: true },
+  { id: "wb3", name: "Water Plus+ 750ml", description: "Zinc & Copper enriched, perfect for workouts & travel", price: 40, category: "water" },
+  { id: "wb4", name: "Water Plus+ 1 Liter", description: "Family favorite mineral water with health benefits", price: 50, category: "water", isPopular: true },
+  { id: "wb5", name: "Water Plus+ 2 Liter", description: "Large family size, Zinc & Copper enriched for daily wellness", price: 80, category: "water" },
+];
+
+// Free Water Bottle Thresholds
+export const freeWaterOffers = {
+  tier1: { minOrder: 249, bottle: "Water Plus+ 250ml", description: "FREE 250ml Water Plus+" },
+  tier2: { minOrder: 499, bottle: "Water Plus+ 500ml", description: "FREE 500ml Water Plus+" },
+  tier3: { minOrder: 599, bottle: "Water Plus+ 750ml", description: "FREE 750ml Water Plus+" },
+  tier4: { minOrder: 799, bottle: "Water Plus+ 1 Liter", description: "FREE 1L Water Plus+" },
+  tier5: { minOrder: 999, bottle: "Water Plus+ 2L + 1L", description: "FREE 2L + 1L Water Plus+" },
+};
+
 export const combos: ComboItem[] = [
   { id: "cb1", name: "Evening Chill Combo", description: "Perfect for unwinding after a long day", price: 60, originalPrice: 75, items: ["Masala Chai", "Murukulu Pack"], isPopular: true },
   { id: "cb2", name: "Campus Break Combo", description: "Quick bite between lectures", price: 55, originalPrice: 70, items: ["Elaichi Chai", "Butter Cookies"] },
-  { id: "cb3", name: "Family Sip Combo", description: "Share the joy with your loved ones", price: 180, originalPrice: 220, items: ["4 Teas", "Murukulu", "Chekkalu", "Karam Boondi"] },
+  { id: "cb3", name: "Family Sip Combo", description: "Share the joy with your loved ones + FREE 250ml Water Plus+", price: 249, originalPrice: 290, items: ["4 Teas", "Murukulu", "Chekkalu", "Karam Boondi", "FREE 250ml Water Plus+"], isPopular: true },
   { id: "cb4", name: "Study Session Combo", description: "Fuel your exam prep", price: 100, originalPrice: 130, items: ["Exam Booster Chai", "Millet Cookies", "Mixture Pack"] },
   { id: "cb5", name: "Date Night Combo", description: "Two teas, one love story", price: 90, originalPrice: 110, items: ["2 Kashmiri Pink Teas", "Choco Chip Cookies"] },
+  { id: "cb6", name: "Hydration Hero Combo", description: "Stay refreshed all day long + FREE 500ml Water Plus+", price: 499, originalPrice: 580, items: ["3 Signature Drinks", "2 Snack Packs", "Cookie Pack", "FREE 500ml Water Plus+"], isPopular: true },
+  { id: "cb7", name: "Ultimate Party Pack", description: "Perfect for celebrations + FREE 2L & 1L Water Plus+", price: 999, originalPrice: 1150, items: ["10 Hot Teas", "5 Snack Packs", "3 Cookie Packs", "FREE 2L + 1L Water Plus+"], isNew: true },
 ];
