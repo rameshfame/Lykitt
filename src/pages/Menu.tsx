@@ -31,6 +31,7 @@ import waterBottle250ml from "@/assets/water-bottle-250ml.png";
 import waterBottle500ml from "@/assets/water-bottle-500ml.png";
 import waterBottle1liter from "@/assets/water-bottle-1liter.png";
 import waterBottle2liter from "@/assets/water-bottle-2liter.png";
+import waterBottle5liter from "@/assets/water-bottle-5liter.png";
 
 const categories = [
   { id: "hot-teas", name: "Hot Teas", icon: Coffee },
@@ -295,32 +296,14 @@ const Menu = () => {
               <Gift className="h-5 w-5 text-primary" />
               FREE Water Plus+ with Every Order!
             </h3>
-            <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-              <div className="text-center p-3 rounded-xl bg-background/80">
-                <p className="text-xs text-muted-foreground mb-1">Orders above</p>
-                <p className="font-bold text-primary">₹249</p>
-                <p className="text-xs font-medium mt-1">FREE 250ml</p>
-              </div>
-              <div className="text-center p-3 rounded-xl bg-background/80">
-                <p className="text-xs text-muted-foreground mb-1">Orders above</p>
-                <p className="font-bold text-primary">₹499</p>
-                <p className="text-xs font-medium mt-1">FREE 500ml</p>
-              </div>
-              <div className="text-center p-3 rounded-xl bg-background/80">
-                <p className="text-xs text-muted-foreground mb-1">Orders above</p>
-                <p className="font-bold text-primary">₹599</p>
-                <p className="text-xs font-medium mt-1">FREE 750ml</p>
-              </div>
-              <div className="text-center p-3 rounded-xl bg-background/80">
-                <p className="text-xs text-muted-foreground mb-1">Orders above</p>
-                <p className="font-bold text-primary">₹799</p>
-                <p className="text-xs font-medium mt-1">FREE 1L</p>
-              </div>
-              <div className="text-center p-3 rounded-xl bg-background/80 col-span-2 md:col-span-1">
-                <p className="text-xs text-muted-foreground mb-1">Orders above</p>
-                <p className="font-bold text-primary">₹999</p>
-                <p className="text-xs font-medium mt-1">FREE 2L + 1L</p>
-              </div>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+              {freeWaterOffers.map((offer, index) => (
+                <div key={index} className="text-center p-3 rounded-xl bg-background/80">
+                  <p className="text-xs text-muted-foreground mb-1">Orders above</p>
+                  <p className="font-bold text-primary">₹{offer.minOrder.toLocaleString()}</p>
+                  <p className="text-xs font-medium mt-1">{offer.description.replace('Water Plus+', '')}</p>
+                </div>
+              ))}
             </div>
           </Card>
 
@@ -373,7 +356,7 @@ const Menu = () => {
               </CardContent>
             </Card>
 
-            <Card hover className="overflow-hidden col-span-2 md:col-span-1">
+            <Card hover className="overflow-hidden">
               <div className="aspect-square bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-cyan-950/20 dark:to-blue-950/20 p-4">
                 <img src={waterBottle2liter} alt="Water Plus+ 2L" className="w-full h-full object-contain" />
               </div>
@@ -381,6 +364,18 @@ const Menu = () => {
                 <h3 className="font-semibold text-sm">2 Liter</h3>
                 <p className="text-muted-foreground text-xs mb-2">Large family size</p>
                 <span className="text-lg font-bold gradient-text">₹80</span>
+              </CardContent>
+            </Card>
+
+            <Card hover className="overflow-hidden col-span-2 md:col-span-1">
+              <div className="aspect-square bg-gradient-to-br from-cyan-50 to-blue-50 dark:from-cyan-950/20 dark:to-blue-950/20 p-4">
+                <img src={waterBottle5liter} alt="Water Plus+ 5L" className="w-full h-full object-contain" />
+              </div>
+              <CardContent className="p-4">
+                <Badge variant="secondary" className="text-xs mb-2">New</Badge>
+                <h3 className="font-semibold text-sm">5 Liter</h3>
+                <p className="text-muted-foreground text-xs mb-2">Bulk party size</p>
+                <span className="text-lg font-bold gradient-text">₹150</span>
               </CardContent>
             </Card>
           </div>
