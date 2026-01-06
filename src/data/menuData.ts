@@ -81,16 +81,24 @@ export const waterBottles: MenuItem[] = [
   { id: "wb3", name: "Water Plus+ 750ml", description: "Zinc & Copper enriched, perfect for workouts & travel", price: 40, category: "water" },
   { id: "wb4", name: "Water Plus+ 1 Liter", description: "Family favorite mineral water with health benefits", price: 50, category: "water", isPopular: true },
   { id: "wb5", name: "Water Plus+ 2 Liter", description: "Large family size, Zinc & Copper enriched for daily wellness", price: 80, category: "water" },
+  { id: "wb6", name: "Water Plus+ 5 Liter", description: "Bulk party size, premium Zinc & Copper enriched mineral water", price: 150, category: "water", isNew: true },
 ];
 
 // Free Water Bottle Thresholds
-export const freeWaterOffers = {
-  tier1: { minOrder: 249, bottle: "Water Plus+ 250ml", description: "FREE 250ml Water Plus+" },
-  tier2: { minOrder: 499, bottle: "Water Plus+ 500ml", description: "FREE 500ml Water Plus+" },
-  tier3: { minOrder: 599, bottle: "Water Plus+ 750ml", description: "FREE 750ml Water Plus+" },
-  tier4: { minOrder: 799, bottle: "Water Plus+ 1 Liter", description: "FREE 1L Water Plus+" },
-  tier5: { minOrder: 999, bottle: "Water Plus+ 2L + 1L", description: "FREE 2L + 1L Water Plus+" },
-};
+export const freeWaterOffers = [
+  { minOrder: 249, description: "FREE 250ml Water Plus+" },
+  { minOrder: 499, description: "FREE 500ml Water Plus+" },
+  { minOrder: 599, description: "FREE 750ml Water Plus+" },
+  { minOrder: 799, description: "FREE 1L Water Plus+" },
+  { minOrder: 999, description: "FREE 2L + 1L Water Plus+" },
+  { minOrder: 1499, description: "FREE 2L × 2 Water Plus+" },
+  { minOrder: 1999, description: "FREE 5L Water Plus+" },
+  { minOrder: 2999, description: "FREE 5L × 2 Water Plus+" },
+  { minOrder: 4999, description: "FREE 5L × 3 Water Plus+" },
+  { minOrder: 7499, description: "FREE 5L × 4 Water Plus+" },
+  { minOrder: 14999, description: "FREE 5L × 4 Water Plus+" },
+  { minOrder: 24999, description: "FREE 5L × 4 Water Plus+" },
+];
 
 export const combos: ComboItem[] = [
   { id: "cb1", name: "Evening Chill Combo", description: "Perfect for unwinding after a long day", price: 60, originalPrice: 75, items: ["Masala Chai", "Murukulu Pack"], isPopular: true },
