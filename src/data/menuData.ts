@@ -100,6 +100,34 @@ export const freeWaterOffers = [
   { minOrder: 24999, description: "FREE 5L × 4 Water Plus+" },
 ];
 
+// Cold Pressed Organic Fruit Juices - No Sugar, No Water, No Colors
+export const fruitJuices: MenuItem[] = [
+  { id: "fj1", name: "Pomegranate Punch", description: "Cold pressed organic pomegranate juice, antioxidant rich", price: 50, category: "cold-beverages", isPopular: true },
+  { id: "fj2", name: "Pineapple Paradise", description: "Cold pressed organic pineapple juice, tropical refreshment", price: 50, category: "cold-beverages", isNew: true },
+  { id: "fj3", name: "Mango Magic", description: "Cold pressed organic mango juice, naturally sweet", price: 50, category: "cold-beverages", isPopular: true },
+  { id: "fj4", name: "Beetroot Bliss", description: "Cold pressed organic beetroot juice, detox powerhouse", price: 50, category: "cold-beverages", isNew: true },
+  { id: "fj5", name: "Grape Glory", description: "Cold pressed organic grape juice, rich in vitamins", price: 50, category: "cold-beverages" },
+];
+
+// LYKITT Ice Creams - Made with Pure Country Milk
+export const iceCreams: MenuItem[] = [
+  // Kids Favorites
+  { id: "ic1", name: "Kiddo Berry Blast", description: "Strawberry swirl with sprinkles, kids' all-time favorite", price: 60, category: "ice-creams", isPopular: true },
+  { id: "ic2", name: "Choco Rocket", description: "Rich chocolate brownie chunks for the chocolate lover", price: 70, category: "ice-creams", isPopular: true },
+  { id: "ic3", name: "Rainbow Magic", description: "Colorful tutti-frutti with candy bits, fun for kids", price: 55, category: "ice-creams", isNew: true },
+  // Youth Favorites
+  { id: "ic4", name: "Mango Tango", description: "Creamy mango kulfi with alphonso pulp, summer special", price: 65, category: "ice-creams", isPopular: true },
+  { id: "ic5", name: "Butterscotch Craze", description: "Crunchy butterscotch with caramel swirl, youth's choice", price: 65, category: "ice-creams" },
+  { id: "ic6", name: "Coffee Kick", description: "Strong espresso ice cream for coffee addicts", price: 70, category: "ice-creams", isNew: true },
+  // Couples Favorites
+  { id: "ic7", name: "Rose Romance", description: "Delicate rose & vanilla with real petals, made for two", price: 80, category: "ice-creams", isNew: true },
+  { id: "ic8", name: "Midnight Velvet", description: "Dark chocolate with cherry swirl, indulgent delight", price: 85, category: "ice-creams" },
+  // Family Favorites
+  { id: "ic9", name: "Malai Bliss", description: "Traditional malai kulfi, grandma's recipe with pistachios", price: 70, category: "ice-creams", isPopular: true },
+  { id: "ic10", name: "Family Sundae Tub", description: "Large 500ml tub with assorted flavors, share the joy", price: 199, category: "ice-creams", isPopular: true },
+  { id: "ic11", name: "Kesar Pista Delight", description: "Rich saffron & pistachio blend, celebration special", price: 90, category: "ice-creams" },
+];
+
 export const combos: ComboItem[] = [
   { id: "cb1", name: "Evening Chill Combo", description: "Perfect for unwinding after a long day", price: 60, originalPrice: 75, items: ["Masala Chai", "Murukulu Pack"], isPopular: true },
   { id: "cb2", name: "Campus Break Combo", description: "Quick bite between lectures", price: 55, originalPrice: 70, items: ["Elaichi Chai", "Butter Cookies"] },

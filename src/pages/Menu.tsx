@@ -2,8 +2,8 @@ import { Layout } from "@/components/layout/Layout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Flame, Sparkles, Coffee, Snowflake, Package, Cookie, ArrowRight, Gift, Droplets } from "lucide-react";
-import { hotTeas, icedTeas, signatureDrinks, snacks, combos, teaCans, waterBottles, freeWaterOffers } from "@/data/menuData";
+import { Flame, Sparkles, Coffee, Snowflake, Package, Cookie, ArrowRight, Gift, Droplets, Apple, IceCream } from "lucide-react";
+import { hotTeas, icedTeas, signatureDrinks, snacks, combos, teaCans, waterBottles, freeWaterOffers, fruitJuices, iceCreams } from "@/data/menuData";
 import { Link } from "react-router-dom";
 
 // Import branded images
@@ -32,11 +32,28 @@ import waterBottle500ml from "@/assets/water-bottle-500ml.png";
 import waterBottle1liter from "@/assets/water-bottle-1liter.png";
 import waterBottle2liter from "@/assets/water-bottle-2liter.png";
 import waterBottle5liter from "@/assets/water-bottle-5liter.png";
+// Fruit juice images
+import juicesCollection from "@/assets/juices-collection.png";
+import juicePomegranate from "@/assets/juice-pomegranate.png";
+import juicePineapple from "@/assets/juice-pineapple.png";
+import juiceMango from "@/assets/juice-mango.png";
+import juiceBeetroot from "@/assets/juice-beetroot.png";
+import juiceGrapes from "@/assets/juice-grapes.png";
+// Ice cream images
+import icecreamCollection from "@/assets/icecream-collection.png";
+import icecreamKiddoBerry from "@/assets/icecream-kiddo-berry.png";
+import icecreamChocoRocket from "@/assets/icecream-choco-rocket.png";
+import icecreamMangoTango from "@/assets/icecream-mango-tango.png";
+import icecreamRoseRomance from "@/assets/icecream-rose-romance.png";
+import icecreamFamilyMalai from "@/assets/icecream-family-malai.png";
+import icecreamButterscotch from "@/assets/icecream-butterscotch.png";
 
 const categories = [
   { id: "hot-teas", name: "Hot Teas", icon: Coffee },
   { id: "iced-teas", name: "Iced & Refreshing", icon: Snowflake },
   { id: "signature", name: "Signature Drinks", icon: Sparkles },
+  { id: "cold-beverages", name: "Cold Beverages", icon: Apple },
+  { id: "ice-creams", name: "Ice Creams", icon: IceCream },
   { id: "water-plus", name: "Water Plus+", icon: Droplets },
   { id: "tea-cans", name: "Tea Cans", icon: Gift },
   { id: "snacks", name: "LYKITT Bites", icon: Package },
@@ -253,6 +270,270 @@ const Menu = () => {
                 </div>
               </Card>
             ))}
+          </div>
+        </section>
+
+        {/* Cold Beverages - Organic Fruit Juices */}
+        <section id="cold-beverages">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center">
+              <Apple className="h-6 w-6 text-white" />
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold">Cold Beverages <span className="text-primary">🍹</span></h2>
+              <p className="text-muted-foreground text-sm">Cold Pressed Organic Juices • No Sugar • No Water • No Colors</p>
+            </div>
+          </div>
+
+          {/* Juices Collection Banner */}
+          <Card hover className="mb-6 overflow-hidden bg-gradient-to-br from-red-50 to-orange-50 dark:from-red-950/20 dark:to-orange-950/20">
+            <div className="grid md:grid-cols-2 gap-0">
+              <div className="aspect-video md:aspect-auto bg-muted">
+                <img src={juicesCollection} alt="LYKITT Cold Pressed Juices Collection" className="w-full h-full object-cover" />
+              </div>
+              <CardContent className="p-6 flex flex-col justify-center">
+                <Badge variant="default" className="w-fit mb-2 bg-red-600">NEW PRODUCT</Badge>
+                <h3 className="text-xl font-bold mb-2">Fresh Organic Juice Collection</h3>
+                <p className="text-muted-foreground mb-4">
+                  Cold pressed instant juices served in glass bottles. Made fresh with <span className="font-semibold text-green-600">100% organic fruits</span>. 
+                  No sugar, no water, no colors added. Pure natural goodness in every sip!
+                </p>
+                <div className="flex flex-wrap gap-2 mb-4">
+                  <span className="px-3 py-1 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 text-sm font-medium">100% Organic</span>
+                  <span className="px-3 py-1 rounded-full bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 text-sm font-medium">No Sugar</span>
+                  <span className="px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 text-sm font-medium">No Water</span>
+                  <span className="px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-sm font-medium">No Colors</span>
+                </div>
+                <span className="text-2xl font-bold gradient-text">250ml • ₹50 each</span>
+              </CardContent>
+            </div>
+          </Card>
+
+          {/* Fruit Juice Variants */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-4 mb-6">
+            <Card hover className="overflow-hidden">
+              <div className="aspect-square bg-gradient-to-br from-red-50 to-pink-50 dark:from-red-950/20 dark:to-pink-950/20 p-4">
+                <img src={juicePomegranate} alt="Pomegranate Punch" className="w-full h-full object-contain" />
+              </div>
+              <CardContent className="p-4">
+                <Badge variant="default" className="text-xs mb-2 bg-red-600">Popular</Badge>
+                <h3 className="font-semibold text-sm">Pomegranate</h3>
+                <p className="text-muted-foreground text-xs mb-2">Antioxidant rich</p>
+                <span className="text-lg font-bold gradient-text">₹50</span>
+              </CardContent>
+            </Card>
+
+            <Card hover className="overflow-hidden">
+              <div className="aspect-square bg-gradient-to-br from-yellow-50 to-amber-50 dark:from-yellow-950/20 dark:to-amber-950/20 p-4">
+                <img src={juicePineapple} alt="Pineapple Paradise" className="w-full h-full object-contain" />
+              </div>
+              <CardContent className="p-4">
+                <Badge variant="secondary" className="text-xs mb-2">New</Badge>
+                <h3 className="font-semibold text-sm">Pineapple</h3>
+                <p className="text-muted-foreground text-xs mb-2">Tropical refreshment</p>
+                <span className="text-lg font-bold gradient-text">₹50</span>
+              </CardContent>
+            </Card>
+
+            <Card hover className="overflow-hidden">
+              <div className="aspect-square bg-gradient-to-br from-orange-50 to-yellow-50 dark:from-orange-950/20 dark:to-yellow-950/20 p-4">
+                <img src={juiceMango} alt="Mango Magic" className="w-full h-full object-contain" />
+              </div>
+              <CardContent className="p-4">
+                <Badge variant="default" className="text-xs mb-2 bg-orange-500">Popular</Badge>
+                <h3 className="font-semibold text-sm">Mango</h3>
+                <p className="text-muted-foreground text-xs mb-2">Naturally sweet</p>
+                <span className="text-lg font-bold gradient-text">₹50</span>
+              </CardContent>
+            </Card>
+
+            <Card hover className="overflow-hidden">
+              <div className="aspect-square bg-gradient-to-br from-pink-50 to-fuchsia-50 dark:from-pink-950/20 dark:to-fuchsia-950/20 p-4">
+                <img src={juiceBeetroot} alt="Beetroot Bliss" className="w-full h-full object-contain" />
+              </div>
+              <CardContent className="p-4">
+                <Badge variant="secondary" className="text-xs mb-2">New</Badge>
+                <h3 className="font-semibold text-sm">Beetroot</h3>
+                <p className="text-muted-foreground text-xs mb-2">Detox powerhouse</p>
+                <span className="text-lg font-bold gradient-text">₹50</span>
+              </CardContent>
+            </Card>
+
+            <Card hover className="overflow-hidden col-span-2 sm:col-span-1">
+              <div className="aspect-square bg-gradient-to-br from-purple-50 to-violet-50 dark:from-purple-950/20 dark:to-violet-950/20 p-4">
+                <img src={juiceGrapes} alt="Grape Glory" className="w-full h-full object-contain" />
+              </div>
+              <CardContent className="p-4">
+                <h3 className="font-semibold text-sm">Grapes</h3>
+                <p className="text-muted-foreground text-xs mb-2">Rich in vitamins</p>
+                <span className="text-lg font-bold gradient-text">₹50</span>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
+        {/* Ice Creams */}
+        <section id="ice-creams">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-pink-400 to-purple-500 flex items-center justify-center">
+              <IceCream className="h-6 w-6 text-white" />
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold">LYKITT Ice Creams <span className="text-primary">🍦</span></h2>
+              <p className="text-muted-foreground text-sm">Made with Pure Country Milk • Own Branded Flavors</p>
+            </div>
+          </div>
+
+          {/* Ice Cream Collection Banner */}
+          <Card hover className="mb-6 overflow-hidden bg-gradient-to-br from-pink-50 to-purple-50 dark:from-pink-950/20 dark:to-purple-950/20">
+            <div className="grid md:grid-cols-2 gap-0">
+              <div className="aspect-video md:aspect-auto bg-muted">
+                <img src={icecreamCollection} alt="LYKITT Ice Cream Collection" className="w-full h-full object-cover" />
+              </div>
+              <CardContent className="p-6 flex flex-col justify-center">
+                <Badge variant="default" className="w-fit mb-2 bg-pink-500">NEW PRODUCT</Badge>
+                <h3 className="text-xl font-bold mb-2">LYKITT Premium Ice Creams</h3>
+                <p className="text-muted-foreground mb-4">
+                  Handcrafted ice creams made with <span className="font-semibold text-pink-600">pure country milk</span>. 
+                  Unique flavors designed for Kids, Youth, Couples & Families. Served in branded cups!
+                </p>
+                <div className="flex flex-wrap gap-2 mb-4">
+                  <span className="px-3 py-1 rounded-full bg-pink-100 dark:bg-pink-900/30 text-pink-700 dark:text-pink-300 text-sm font-medium">Pure Country Milk</span>
+                  <span className="px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-sm font-medium">Own Branded</span>
+                  <span className="px-3 py-1 rounded-full bg-yellow-100 dark:bg-yellow-900/30 text-yellow-700 dark:text-yellow-300 text-sm font-medium">Premium Quality</span>
+                </div>
+              </CardContent>
+            </div>
+          </Card>
+
+          {/* Kids Favorites */}
+          <div className="mb-6">
+            <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+              <span className="text-2xl">👶</span> Kids Favorites
+            </h3>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              <Card hover className="overflow-hidden">
+                <div className="aspect-square bg-gradient-to-br from-pink-50 to-red-50 dark:from-pink-950/20 dark:to-red-950/20 p-4">
+                  <img src={icecreamKiddoBerry} alt="Kiddo Berry Blast" className="w-full h-full object-contain" />
+                </div>
+                <CardContent className="p-4">
+                  <Badge variant="default" className="text-xs mb-2 bg-pink-500">Popular</Badge>
+                  <h3 className="font-semibold text-sm">Kiddo Berry Blast</h3>
+                  <p className="text-muted-foreground text-xs mb-2">Strawberry swirl with sprinkles</p>
+                  <span className="text-lg font-bold gradient-text">₹60</span>
+                </CardContent>
+              </Card>
+
+              <Card hover className="overflow-hidden">
+                <div className="aspect-square bg-gradient-to-br from-amber-50 to-yellow-50 dark:from-amber-950/20 dark:to-yellow-950/20 p-4">
+                  <img src={icecreamChocoRocket} alt="Choco Rocket" className="w-full h-full object-contain" />
+                </div>
+                <CardContent className="p-4">
+                  <Badge variant="default" className="text-xs mb-2 bg-amber-700">Popular</Badge>
+                  <h3 className="font-semibold text-sm">Choco Rocket</h3>
+                  <p className="text-muted-foreground text-xs mb-2">Rich chocolate brownie chunks</p>
+                  <span className="text-lg font-bold gradient-text">₹70</span>
+                </CardContent>
+              </Card>
+
+              <Card hover className="overflow-hidden col-span-2 md:col-span-1">
+                <CardContent className="p-4 h-full flex flex-col justify-center items-center bg-gradient-to-br from-pink-50 to-purple-50 dark:from-pink-950/20 dark:to-purple-950/20">
+                  <Badge variant="secondary" className="text-xs mb-2">New</Badge>
+                  <h3 className="font-semibold text-sm text-center">Rainbow Magic</h3>
+                  <p className="text-muted-foreground text-xs mb-2 text-center">Colorful tutti-frutti with candy bits</p>
+                  <span className="text-lg font-bold gradient-text">₹55</span>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+
+          {/* Youth Favorites */}
+          <div className="mb-6">
+            <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+              <span className="text-2xl">🎓</span> Youth Favorites
+            </h3>
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+              <Card hover className="overflow-hidden">
+                <div className="aspect-square bg-gradient-to-br from-orange-50 to-yellow-50 dark:from-orange-950/20 dark:to-yellow-950/20 p-4">
+                  <img src={icecreamMangoTango} alt="Mango Tango" className="w-full h-full object-contain" />
+                </div>
+                <CardContent className="p-4">
+                  <Badge variant="default" className="text-xs mb-2 bg-orange-500">Popular</Badge>
+                  <h3 className="font-semibold text-sm">Mango Tango</h3>
+                  <p className="text-muted-foreground text-xs mb-2">Creamy mango kulfi</p>
+                  <span className="text-lg font-bold gradient-text">₹65</span>
+                </CardContent>
+              </Card>
+
+              <Card hover className="overflow-hidden">
+                <div className="aspect-square bg-gradient-to-br from-yellow-50 to-amber-50 dark:from-yellow-950/20 dark:to-amber-950/20 p-4">
+                  <img src={icecreamButterscotch} alt="Butterscotch Craze" className="w-full h-full object-contain" />
+                </div>
+                <CardContent className="p-4">
+                  <h3 className="font-semibold text-sm">Butterscotch Craze</h3>
+                  <p className="text-muted-foreground text-xs mb-2">Crunchy butterscotch & caramel</p>
+                  <span className="text-lg font-bold gradient-text">₹65</span>
+                </CardContent>
+              </Card>
+
+              <Card hover className="overflow-hidden col-span-2 md:col-span-1">
+                <CardContent className="p-4 h-full flex flex-col justify-center items-center bg-gradient-to-br from-amber-50 to-brown-50 dark:from-amber-950/20 dark:to-stone-950/20">
+                  <Badge variant="secondary" className="text-xs mb-2">New</Badge>
+                  <h3 className="font-semibold text-sm text-center">Coffee Kick</h3>
+                  <p className="text-muted-foreground text-xs mb-2 text-center">Strong espresso for coffee addicts</p>
+                  <span className="text-lg font-bold gradient-text">₹70</span>
+                </CardContent>
+              </Card>
+            </div>
+          </div>
+
+          {/* Couples & Family Favorites */}
+          <div className="mb-6">
+            <h3 className="text-lg font-semibold mb-4 flex items-center gap-2">
+              <span className="text-2xl">💑</span> Couples & Family Favorites
+            </h3>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              <Card hover className="overflow-hidden">
+                <div className="aspect-square bg-gradient-to-br from-pink-50 to-rose-50 dark:from-pink-950/20 dark:to-rose-950/20 p-4">
+                  <img src={icecreamRoseRomance} alt="Rose Romance" className="w-full h-full object-contain" />
+                </div>
+                <CardContent className="p-4">
+                  <Badge variant="secondary" className="text-xs mb-2">New</Badge>
+                  <h3 className="font-semibold text-sm">Rose Romance</h3>
+                  <p className="text-muted-foreground text-xs mb-2">Rose & vanilla with petals</p>
+                  <span className="text-lg font-bold gradient-text">₹80</span>
+                </CardContent>
+              </Card>
+
+              <Card hover className="overflow-hidden">
+                <CardContent className="p-4 h-full flex flex-col justify-center items-center bg-gradient-to-br from-slate-100 to-red-50 dark:from-slate-950/20 dark:to-red-950/20">
+                  <h3 className="font-semibold text-sm text-center">Midnight Velvet</h3>
+                  <p className="text-muted-foreground text-xs mb-2 text-center">Dark chocolate with cherry</p>
+                  <span className="text-lg font-bold gradient-text">₹85</span>
+                </CardContent>
+              </Card>
+
+              <Card hover className="overflow-hidden">
+                <div className="aspect-square bg-gradient-to-br from-cream-50 to-yellow-50 dark:from-stone-950/20 dark:to-yellow-950/20 p-4">
+                  <img src={icecreamFamilyMalai} alt="Malai Bliss" className="w-full h-full object-contain" />
+                </div>
+                <CardContent className="p-4">
+                  <Badge variant="default" className="text-xs mb-2">Popular</Badge>
+                  <h3 className="font-semibold text-sm">Malai Bliss</h3>
+                  <p className="text-muted-foreground text-xs mb-2">Traditional malai kulfi</p>
+                  <span className="text-lg font-bold gradient-text">₹70</span>
+                </CardContent>
+              </Card>
+
+              <Card hover className="overflow-hidden">
+                <CardContent className="p-4 h-full flex flex-col justify-center items-center bg-gradient-to-br from-green-50 to-yellow-50 dark:from-green-950/20 dark:to-yellow-950/20">
+                  <Badge variant="default" className="text-xs mb-2">Popular</Badge>
+                  <h3 className="font-semibold text-sm text-center">Family Sundae Tub</h3>
+                  <p className="text-muted-foreground text-xs mb-2 text-center">500ml assorted flavors</p>
+                  <span className="text-lg font-bold gradient-text">₹199</span>
+                </CardContent>
+              </Card>
+            </div>
           </div>
         </section>
 
