@@ -47,6 +47,10 @@ import icecreamMangoTango from "@/assets/icecream-mango-tango.png";
 import icecreamRoseRomance from "@/assets/icecream-rose-romance.png";
 import icecreamFamilyMalai from "@/assets/icecream-family-malai.png";
 import icecreamButterscotch from "@/assets/icecream-butterscotch.png";
+import icecreamRainbowMagic from "@/assets/icecream-rainbow-magic.png";
+import icecreamCoffeeKick from "@/assets/icecream-coffee-kick.png";
+import icecreamMidnightVelvet from "@/assets/icecream-midnight-velvet.png";
+import icecreamFamilySundae from "@/assets/icecream-family-sundae.png";
 
 const categories = [
   { id: "hot-teas", name: "Hot Teas", icon: Coffee },
@@ -437,10 +441,13 @@ const Menu = () => {
               </Card>
 
               <Card hover className="overflow-hidden col-span-2 md:col-span-1">
-                <CardContent className="p-4 h-full flex flex-col justify-center items-center bg-gradient-to-br from-pink-50 to-purple-50 dark:from-pink-950/20 dark:to-purple-950/20">
+                <div className="aspect-square bg-gradient-to-br from-pink-50 to-purple-50 dark:from-pink-950/20 dark:to-purple-950/20 p-4">
+                  <img src={icecreamRainbowMagic} alt="Rainbow Magic" className="w-full h-full object-contain" />
+                </div>
+                <CardContent className="p-4">
                   <Badge variant="secondary" className="text-xs mb-2">New</Badge>
-                  <h3 className="font-semibold text-sm text-center">Rainbow Magic</h3>
-                  <p className="text-muted-foreground text-xs mb-2 text-center">Colorful tutti-frutti with candy bits</p>
+                  <h3 className="font-semibold text-sm">Rainbow Magic</h3>
+                  <p className="text-muted-foreground text-xs mb-2">Colorful tutti-frutti with candy bits</p>
                   <span className="text-lg font-bold gradient-text">₹55</span>
                 </CardContent>
               </Card>
@@ -477,10 +484,13 @@ const Menu = () => {
               </Card>
 
               <Card hover className="overflow-hidden col-span-2 md:col-span-1">
-                <CardContent className="p-4 h-full flex flex-col justify-center items-center bg-gradient-to-br from-amber-50 to-brown-50 dark:from-amber-950/20 dark:to-stone-950/20">
+                <div className="aspect-square bg-gradient-to-br from-amber-50 to-brown-50 dark:from-amber-950/20 dark:to-stone-950/20 p-4">
+                  <img src={icecreamCoffeeKick} alt="Coffee Kick" className="w-full h-full object-contain" />
+                </div>
+                <CardContent className="p-4">
                   <Badge variant="secondary" className="text-xs mb-2">New</Badge>
-                  <h3 className="font-semibold text-sm text-center">Coffee Kick</h3>
-                  <p className="text-muted-foreground text-xs mb-2 text-center">Strong espresso for coffee addicts</p>
+                  <h3 className="font-semibold text-sm">Coffee Kick</h3>
+                  <p className="text-muted-foreground text-xs mb-2">Strong espresso for coffee addicts</p>
                   <span className="text-lg font-bold gradient-text">₹70</span>
                 </CardContent>
               </Card>
@@ -506,9 +516,12 @@ const Menu = () => {
               </Card>
 
               <Card hover className="overflow-hidden">
-                <CardContent className="p-4 h-full flex flex-col justify-center items-center bg-gradient-to-br from-slate-100 to-red-50 dark:from-slate-950/20 dark:to-red-950/20">
-                  <h3 className="font-semibold text-sm text-center">Midnight Velvet</h3>
-                  <p className="text-muted-foreground text-xs mb-2 text-center">Dark chocolate with cherry</p>
+                <div className="aspect-square bg-gradient-to-br from-slate-100 to-purple-50 dark:from-slate-950/20 dark:to-purple-950/20 p-4">
+                  <img src={icecreamMidnightVelvet} alt="Midnight Velvet" className="w-full h-full object-contain" />
+                </div>
+                <CardContent className="p-4">
+                  <h3 className="font-semibold text-sm">Midnight Velvet</h3>
+                  <p className="text-muted-foreground text-xs mb-2">Dark chocolate with cherry</p>
                   <span className="text-lg font-bold gradient-text">₹85</span>
                 </CardContent>
               </Card>
@@ -526,10 +539,13 @@ const Menu = () => {
               </Card>
 
               <Card hover className="overflow-hidden">
-                <CardContent className="p-4 h-full flex flex-col justify-center items-center bg-gradient-to-br from-green-50 to-yellow-50 dark:from-green-950/20 dark:to-yellow-950/20">
+                <div className="aspect-square bg-gradient-to-br from-yellow-50 to-amber-50 dark:from-yellow-950/20 dark:to-amber-950/20 p-4">
+                  <img src={icecreamFamilySundae} alt="Family Sundae Tub" className="w-full h-full object-contain" />
+                </div>
+                <CardContent className="p-4">
                   <Badge variant="default" className="text-xs mb-2">Popular</Badge>
-                  <h3 className="font-semibold text-sm text-center">Family Sundae Tub</h3>
-                  <p className="text-muted-foreground text-xs mb-2 text-center">500ml assorted flavors</p>
+                  <h3 className="font-semibold text-sm">Family Sundae Tub</h3>
+                  <p className="text-muted-foreground text-xs mb-2">500ml assorted flavors</p>
                   <span className="text-lg font-bold gradient-text">₹199</span>
                 </CardContent>
               </Card>
