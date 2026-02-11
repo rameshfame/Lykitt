@@ -3,7 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Flame, Sparkles, Coffee, Snowflake, Package, Cookie, ArrowRight, Gift, Droplets, Apple, IceCream } from "lucide-react";
-import { hotTeas, icedTeas, signatureDrinks, snacks, combos, teaCans, waterBottles, freeWaterOffers, fruitJuices, iceCreams } from "@/data/menuData";
+import { hotTeas, icedTeas, signatureDrinks, snacks, combos, teaCans, waterBottles, freeWaterOffers, fruitJuices, iceCreams, fruitIceCreams } from "@/data/menuData";
 import { Link } from "react-router-dom";
 
 // Import branded images
@@ -51,6 +51,15 @@ import icecreamRainbowMagic from "@/assets/icecream-rainbow-magic.png";
 import icecreamCoffeeKick from "@/assets/icecream-coffee-kick.png";
 import icecreamMidnightVelvet from "@/assets/icecream-midnight-velvet.png";
 import icecreamFamilySundae from "@/assets/icecream-family-sundae.png";
+// Natural Fruit Ice Cream images
+import icecreamCustardApple from "@/assets/icecream-custard-apple.png";
+import icecreamAllaNeredu from "@/assets/icecream-alla-neredu.png";
+import icecreamGuava from "@/assets/icecream-guava.png";
+import icecreamMangoFruit from "@/assets/icecream-mango-fruit.png";
+import icecreamWatermelon from "@/assets/icecream-watermelon.png";
+import icecreamLemonSweet from "@/assets/icecream-lemon-sweet.png";
+import icecreamPomegranate from "@/assets/icecream-pomegranate.png";
+import icecreamOrange from "@/assets/icecream-orange.png";
 
 const categories = [
   { id: "hot-teas", name: "Hot Teas", icon: Coffee },
@@ -58,6 +67,7 @@ const categories = [
   { id: "signature", name: "Signature Drinks", icon: Sparkles },
   { id: "cold-beverages", name: "Cold Beverages", icon: Apple },
   { id: "ice-creams", name: "Ice Creams", icon: IceCream },
+  { id: "fruit-ice-creams", name: "Fruit Ice Creams", icon: Apple },
   { id: "water-plus", name: "Water Plus+", icon: Droplets },
   { id: "tea-cans", name: "Tea Cans", icon: Gift },
   { id: "snacks", name: "LYKITT Bites", icon: Package },
@@ -550,6 +560,66 @@ const Menu = () => {
                 </CardContent>
               </Card>
             </div>
+          </div>
+        </section>
+
+        {/* Natural Fruit Ice Creams */}
+        <section id="fruit-ice-creams">
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-green-400 to-emerald-600 flex items-center justify-center">
+              <Apple className="h-6 w-6 text-white" />
+            </div>
+            <div>
+              <h2 className="text-2xl font-bold">Natural Fruit Ice Creams <span className="text-primary">🍈</span></h2>
+              <p className="text-muted-foreground text-sm">India & Telangana Sourced Fruits • Pure Country Milk • Own Branded</p>
+            </div>
+          </div>
+
+          {/* Collection Banner */}
+          <Card hover className="mb-6 overflow-hidden bg-gradient-to-br from-green-50 via-yellow-50 to-orange-50 dark:from-green-950/20 dark:via-yellow-950/10 dark:to-orange-950/20">
+            <CardContent className="p-6 md:p-8">
+              <Badge variant="default" className="w-fit mb-3 bg-green-600">NEW CATEGORY</Badge>
+              <h3 className="text-xl font-bold mb-2">🌿 Farm Fresh Fruit Flavours</h3>
+              <p className="text-muted-foreground mb-4 max-w-2xl">
+                Crafted from <span className="font-semibold text-green-600">real Indian & Telangana fruits</span> sourced directly from local farms. 
+                Made with pure country milk. No artificial flavors, no preservatives — just nature's sweetness in every scoop!
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <span className="px-3 py-1 rounded-full bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 text-sm font-medium">🌾 Farm Sourced</span>
+                <span className="px-3 py-1 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 text-sm font-medium">🥛 Pure Country Milk</span>
+                <span className="px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 text-sm font-medium">🍃 100% Natural</span>
+                <span className="px-3 py-1 rounded-full bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 text-sm font-medium">🏷️ LYKITT Branded</span>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* Fruit Ice Cream Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+            {[
+              { item: fruitIceCreams[0], img: icecreamCustardApple, gradient: "from-lime-50 to-green-50 dark:from-lime-950/20 dark:to-green-950/20", badgeColor: "bg-lime-600" },
+              { item: fruitIceCreams[1], img: icecreamAllaNeredu, gradient: "from-indigo-50 to-purple-50 dark:from-indigo-950/20 dark:to-purple-950/20", badgeColor: "bg-indigo-600" },
+              { item: fruitIceCreams[2], img: icecreamGuava, gradient: "from-pink-50 to-green-50 dark:from-pink-950/20 dark:to-green-950/20", badgeColor: "bg-pink-500" },
+              { item: fruitIceCreams[3], img: icecreamMangoFruit, gradient: "from-yellow-50 to-orange-50 dark:from-yellow-950/20 dark:to-orange-950/20", badgeColor: "bg-yellow-600" },
+              { item: fruitIceCreams[4], img: icecreamWatermelon, gradient: "from-red-50 to-green-50 dark:from-red-950/20 dark:to-green-950/20", badgeColor: "bg-red-500" },
+              { item: fruitIceCreams[5], img: icecreamLemonSweet, gradient: "from-yellow-50 to-lime-50 dark:from-yellow-950/20 dark:to-lime-950/20", badgeColor: "bg-yellow-500" },
+              { item: fruitIceCreams[6], img: icecreamPomegranate, gradient: "from-rose-50 to-red-50 dark:from-rose-950/20 dark:to-red-950/20", badgeColor: "bg-rose-600" },
+              { item: fruitIceCreams[7], img: icecreamOrange, gradient: "from-orange-50 to-amber-50 dark:from-orange-950/20 dark:to-amber-950/20", badgeColor: "bg-orange-500" },
+            ].map(({ item, img, gradient, badgeColor }) => (
+              <Card key={item.id} hover className="overflow-hidden">
+                <div className={`aspect-square bg-gradient-to-br ${gradient} p-4`}>
+                  <img src={img} alt={item.name} className="w-full h-full object-contain" />
+                </div>
+                <CardContent className="p-4">
+                  <div className="flex gap-1 mb-2">
+                    {item.isPopular && <Badge variant="default" className={`text-xs ${badgeColor}`}>Popular</Badge>}
+                    {item.isNew && <Badge variant="secondary" className="text-xs">New</Badge>}
+                  </div>
+                  <h3 className="font-semibold text-sm">{item.name}</h3>
+                  <p className="text-muted-foreground text-xs mb-2 line-clamp-2">{item.description}</p>
+                  <span className="text-lg font-bold gradient-text">₹{item.price}</span>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </section>
 

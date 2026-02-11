@@ -128,6 +128,18 @@ export const iceCreams: MenuItem[] = [
   { id: "ic11", name: "Kesar Pista Delight", description: "Rich saffron & pistachio blend, celebration special", price: 90, category: "ice-creams" },
 ];
 
+// LYKITT Natural Fruit Ice Creams - India & Telangana Sourced Fruits
+export const fruitIceCreams: MenuItem[] = [
+  { id: "fic1", name: "Sitaphal Dream", description: "Creamy custard apple ice cream, Telangana farm fresh sitaphal", price: 75, category: "fruit-ice-creams", isPopular: true },
+  { id: "fic2", name: "Alla Neredu Rush", description: "Wild blueberry of Telangana, tangy-sweet with deep purple hue", price: 75, category: "fruit-ice-creams", isNew: true },
+  { id: "fic3", name: "Amrood Fresh", description: "Pink guava ice cream with real fruit bits, desi refreshment", price: 65, category: "fruit-ice-creams", isPopular: true },
+  { id: "fic4", name: "Aam Ras Swirl", description: "Golden mango pulp ice cream, Banganapalli mango goodness", price: 70, category: "fruit-ice-creams", isPopular: true },
+  { id: "fic5", name: "Tarbooz Chill", description: "Refreshing watermelon ice cream with real fruit chunks", price: 60, category: "fruit-ice-creams", isNew: true },
+  { id: "fic6", name: "Nimbu Sweet Zing", description: "Sweet lemon ice cream with tangy twist, summer cooler", price: 60, category: "fruit-ice-creams" },
+  { id: "fic7", name: "Anar Sparkle", description: "Ruby pomegranate ice cream with crunchy seed bits", price: 75, category: "fruit-ice-creams", isNew: true },
+  { id: "fic8", name: "Santra Burst", description: "Juicy Nagpur orange ice cream, citrus explosion", price: 65, category: "fruit-ice-creams" },
+];
+
 export const combos: ComboItem[] = [
   { id: "cb1", name: "Evening Chill Combo", description: "Perfect for unwinding after a long day", price: 60, originalPrice: 75, items: ["Masala Chai", "Murukulu Pack"], isPopular: true },
   { id: "cb2", name: "Campus Break Combo", description: "Quick bite between lectures", price: 55, originalPrice: 70, items: ["Elaichi Chai", "Butter Cookies"] },
@@ -136,4 +148,5 @@ export const combos: ComboItem[] = [
   { id: "cb5", name: "Date Night Combo", description: "Two teas, one love story", price: 90, originalPrice: 110, items: ["2 Kashmiri Pink Teas", "Choco Chip Cookies"] },
   { id: "cb6", name: "Hydration Hero Combo", description: "Stay refreshed all day long + FREE 500ml Water Plus+", price: 499, originalPrice: 580, items: ["3 Signature Drinks", "2 Snack Packs", "Cookie Pack", "FREE 500ml Water Plus+"], isPopular: true },
   { id: "cb7", name: "Ultimate Party Pack", description: "Perfect for celebrations + FREE 2L & 1L Water Plus+", price: 999, originalPrice: 1150, items: ["10 Hot Teas", "5 Snack Packs", "3 Cookie Packs", "FREE 2L + 1L Water Plus+"], isNew: true },
+  { id: "cb8", name: "Ice Cream Party Pack", description: "Birthday parties & celebrations! Assorted LYKITT ice creams for the whole gang 🎂🍦", price: 1299, originalPrice: 1550, items: ["6 Classic Flavors", "4 Fruit Flavors", "Family Sundae Tub", "Sprinkles & Toppings", "LYKITT Party Cups"], isNew: true },
 ];
