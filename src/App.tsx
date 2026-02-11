@@ -10,6 +10,7 @@ import Franchise from "./pages/Franchise";
 import Blog from "./pages/Blog";
 import Stories from "./pages/Stories";
 import Contact from "./pages/Contact";
+import Air from "./pages/Air";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -28,6 +29,7 @@ const App = () => (
           <Route path="/blog" element={<Blog />} />
           <Route path="/stories" element={<Stories />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/air" element={<Air />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>
