@@ -9,6 +9,7 @@ const navLinks = [
   { name: "Menu", path: "/menu" },
   { name: "Packages", path: "/packages" },
   { name: "Franchise", path: "/franchise" },
+  { name: "E-Commerce & Gifting", path: "/air" },
   { name: "Blog", path: "/blog" },
   { name: "Stories", path: "/stories" },
   { name: "Contact", path: "/contact" },
