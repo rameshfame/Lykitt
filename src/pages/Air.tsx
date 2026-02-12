@@ -3,10 +3,11 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "react-router-dom";
+import { useCart } from "@/contexts/CartContext";
 import {
   Gift, Package, Sparkles, Star, Truck, Heart, Crown,
   PartyPopper, Building2, Calendar, Box, ShoppingBag,
-  Users, Palette, ArrowRight, Check
+  Users, Palette, ArrowRight, Check, Trophy
 } from "lucide-react";
 
 import heroBanner from "@/assets/air-hero-banner.png";
@@ -22,6 +23,7 @@ import cookiesGiftBox from "@/assets/cookies-gift-box.png";
 import icecreamCollection from "@/assets/icecream-collection.png";
 
 const Air = () => {
+  const { addItem } = useCart();
   return (
     <AirLayout>
       {/* Hero Section */}
@@ -49,8 +51,10 @@ const Air = () => {
               <Button variant="gradient" size="xl" onClick={() => document.getElementById("gift-hampers")?.scrollIntoView({ behavior: "smooth" })}>
                 <Gift className="h-5 w-5 mr-2" /> Explore Gifts
               </Button>
-              <Button variant="outline" size="xl" className="border-white text-white hover:bg-white/10 hover:text-white" onClick={() => document.getElementById("custom-gift")?.scrollIntoView({ behavior: "smooth" })}>
-                <Box className="h-5 w-5 mr-2" /> Build Your Box
+              <Button variant="outline" size="xl" className="border-white text-white hover:bg-white/10 hover:text-white" asChild>
+                <Link to="/air/build">
+                  <Box className="h-5 w-5 mr-2" /> Build Your Box
+                </Link>
               </Button>
             </div>
           </div>
@@ -120,7 +124,7 @@ const Air = () => {
                   </ul>
                   <div className="flex items-center justify-between">
                     <span className="text-2xl font-bold gradient-text">{item.price}</span>
-                    <Button variant="gradient" size="sm">
+                    <Button variant="gradient" size="sm" onClick={() => addItem({ id: item.name, name: item.name, price: parseInt(item.price.replace(/[^\d]/g, "")), image: item.img, category: "Gift Hamper" })}>
                       <ShoppingBag className="h-4 w-4 mr-1" /> Add to Cart
                     </Button>
                   </div>
@@ -193,31 +197,31 @@ const Air = () => {
               LYKITT AIR <span className="gradient-text">Merch</span>
             </h2>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Wear it, carry it, sip from it — show your LYKITT love everywhere.
+              Trendy merch for every age — Kids, Teens, Youth & Adults. Colorful variants for boys, girls & everyone!
             </p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            <img src={merchandise} alt="LYKITT AIR Merchandise" className="rounded-2xl shadow-xl w-full" />
-            <div className="space-y-6">
-              {[
-                { name: "LYKITT AIR T-Shirt", price: "₹499", desc: "Premium cotton, vibrant LYKITT AIR print, available in 5 colors" },
-                { name: "Reusable Chai Tumbler", price: "₹349", desc: "Double-walled stainless steel, keeps chai hot for 6 hours" },
-                { name: "LYKITT Tote Bag", price: "₹249", desc: "Eco-friendly canvas, perfect for daily use or gifting" },
-                { name: "Sticker Pack (10 pcs)", price: "₹149", desc: "Waterproof vinyl stickers with fun LYKITT designs" },
-                { name: "LYKITT AIR Cap", price: "₹399", desc: "Adjustable snapback with embroidered logo" },
-              ].map((item) => (
-                <div key={item.name} className="flex items-center gap-4 p-4 rounded-xl border border-border hover:border-primary/30 hover:bg-muted/50 transition-all">
-                  <div className="flex-1">
-                    <h4 className="font-semibold">{item.name}</h4>
-                    <p className="text-sm text-muted-foreground">{item.desc}</p>
-                  </div>
-                  <div className="text-right">
-                    <div className="font-bold text-primary">{item.price}</div>
-                    <Button variant="ghost" size="sm" className="mt-1 text-xs">Add <ArrowRight className="h-3 w-3 ml-1" /></Button>
-                  </div>
-                </div>
-              ))}
-            </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+            {[
+              { emoji: "🧒", label: "Kids (5-12)", desc: "Fun rainbow tees, backpacks, glitter sippers" },
+              { emoji: "🎒", label: "Teens (13-19)", desc: "Streetwear hoodies, crop tops, snapbacks" },
+              { emoji: "🔥", label: "Youth (19-25)", desc: "Premium tees, joggers, crossbody bags" },
+              { emoji: "👔", label: "Adults (25-45)", desc: "Executive polos, silk scarves, leather goods" },
+            ].map((cat) => (
+              <Card key={cat.label} hover variant="elevated">
+                <CardContent className="p-6 text-center">
+                  <div className="text-4xl mb-3">{cat.emoji}</div>
+                  <h4 className="font-bold text-sm">{cat.label}</h4>
+                  <p className="text-xs text-muted-foreground mt-1">{cat.desc}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+          <div className="text-center">
+            <Button variant="gradient" size="xl" asChild>
+              <Link to="/air/merch">
+                <ShoppingBag className="h-5 w-5 mr-2" /> Explore All Merch
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
@@ -370,12 +374,30 @@ const Air = () => {
                   </div>
                 ))}
               </div>
-              <Button variant="gradient" size="xl">
-                <Box className="h-5 w-5 mr-2" /> Start Building Your Box
+              <Button variant="gradient" size="xl" asChild>
+                <Link to="/air/build">
+                  <Box className="h-5 w-5 mr-2" /> Start Building Your Box
+                </Link>
               </Button>
             </div>
             <img src={customGift} alt="Build Your Box" className="rounded-2xl shadow-xl w-full" />
           </div>
+        </div>
+      </section>
+
+      {/* Loyalty Rewards CTA */}
+      <section className="section-padding gradient-bg-soft">
+        <div className="container mx-auto text-center">
+          <Trophy className="h-12 w-12 mx-auto mb-4 text-primary" />
+          <h2 className="text-3xl md:text-5xl font-bold mb-3">LYKITT <span className="gradient-text">Rewards</span></h2>
+          <p className="text-muted-foreground max-w-xl mx-auto mb-6">
+            Earn points with every purchase. Unlock tiers. Redeem for free goodies, merch & exclusive gifts!
+          </p>
+          <Button variant="gradient" size="xl" asChild>
+            <Link to="/air/rewards">
+              <Crown className="h-5 w-5 mr-2" /> Join Rewards Program
+            </Link>
+          </Button>
         </div>
       </section>
 
