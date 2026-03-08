@@ -16,6 +16,12 @@ import merchSportLeggings from "@/assets/merch-sport-leggings.png";
 import merchFloralDress from "@/assets/merch-floral-dress.png";
 import merchDinoTee from "@/assets/merch-dino-tee.png";
 import merchRainbowTee from "@/assets/merch-rainbow-tee.png";
+import merchGogglesKids from "@/assets/merch-goggles-kids.png";
+import merchGogglesSport from "@/assets/merch-goggles-sport.png";
+import merchGogglesFashion from "@/assets/merch-goggles-fashion.png";
+import merchGogglesSwim from "@/assets/merch-goggles-swim.png";
+import merchGogglesNight from "@/assets/merch-goggles-night.png";
+import merchGogglesSunprotect from "@/assets/merch-goggles-sunprotect.png";
 
 export type SeasonType = "summer" | "winter" | "sports" | "allseason";
 
@@ -137,6 +143,39 @@ export const merchItems: MerchItem[] = [
   { id: "ma14", name: "LYKITT Leather Wallet", price: 649, desc: "Genuine leather wallet with embossed LYKITT logo", colors: ["Brown", "Black", "Tan", "Navy"], sizes: ["One Size"], category: "adults", gender: "men", season: "allseason", image: merchToteBag },
   { id: "ma15", name: "LYKITT Canvas Weekender", price: 1299, desc: "Premium canvas + leather weekender bag", colors: ["Khaki", "Charcoal", "Navy", "Tan"], sizes: ["One Size"], category: "adults", gender: "unisex", tag: "Premium", season: "allseason", image: merchToteBag },
   { id: "ma16", name: "LYKITT Earrings Set", price: 449, desc: "3-pair set: chai cup studs, LYKITT hoops, Telangana motif drops", colors: ["Gold", "Silver", "Rose Gold"], sizes: ["One Size"], category: "adults", gender: "women", tag: "Cute", season: "allseason", image: merchTumbler },
+
+  // ============== GOGGLES (All Categories) ==============
+  // Kids Goggles
+  { id: "gk1", name: "LYKITT Rainbow Fun Shades", price: 299, desc: "Colorful UV-protection sunglasses for kids, flexible frame", colors: ["Rainbow", "Pink", "Blue", "Green"], sizes: ["Kids S", "Kids M", "Kids L"], category: "kids", gender: "unisex", tag: "Fun", season: "summer", image: merchGogglesKids },
+  { id: "gk2", name: "LYKITT Splash Swim Goggles", price: 349, desc: "Anti-fog swim goggles with soft silicone seal, pool-ready", colors: ["Aqua", "Pink", "Orange", "Purple"], sizes: ["Kids S", "Kids M", "Kids L"], category: "kids", gender: "unisex", tag: "Swim", season: "sports", image: merchGogglesSwim },
+  { id: "gk3", name: "LYKITT Sport Shield Kids", price: 279, desc: "Wraparound sport goggles for outdoor play, impact-resistant", colors: ["Red", "Blue", "Neon Green", "Black"], sizes: ["Kids S", "Kids M", "Kids L"], category: "kids", gender: "boys", tag: "Sports", season: "sports", image: merchGogglesSport },
+  { id: "gk4", name: "LYKITT Sparkle Shades Girls", price: 319, desc: "Glitter-accented cat-eye sunglasses for little fashionistas", colors: ["Pink Glitter", "Purple Glitter", "Gold Glitter", "Silver Glitter"], sizes: ["Kids S", "Kids M", "Kids L"], category: "kids", gender: "girls", tag: "Sparkle", season: "summer", image: merchGogglesFashion },
+  { id: "gk5", name: "LYKITT Sun Guard Kids", price: 349, desc: "Polarized UV400 protection sunglasses, durable kids frame", colors: ["Black", "Navy", "Red", "White"], sizes: ["Kids S", "Kids M", "Kids L"], category: "kids", gender: "unisex", tag: "UV Protection", season: "allseason", image: merchGogglesSunprotect },
+
+  // Teens Goggles
+  { id: "gt1", name: "LYKITT Vibe Shades", price: 449, desc: "Trendy oversized sunglasses with gradient LYKITT lens", colors: ["Black/Smoke", "Tortoise", "Pink/Mirror", "Blue/Mirror"], sizes: ["One Size"], category: "teens", gender: "girls", tag: "Trending", season: "summer", image: merchGogglesFashion },
+  { id: "gt2", name: "LYKITT Sport Wraparound", price: 499, desc: "Aerodynamic sport goggles with anti-slip grip, cycling-ready", colors: ["Matte Black", "White/Blue", "Red/Black", "Neon Yellow"], sizes: ["One Size"], category: "teens", gender: "boys", tag: "Sports", season: "sports", image: merchGogglesSport },
+  { id: "gt3", name: "LYKITT Aqua Pro Swim", price: 449, desc: "Competition-grade swim goggles, anti-fog UV protection", colors: ["Clear/Aqua", "Smoke/Black", "Blue/White", "Pink/Clear"], sizes: ["One Size"], category: "teens", gender: "unisex", tag: "Swim", season: "sports", image: merchGogglesSwim },
+  { id: "gt4", name: "LYKITT Night Rider Teens", price: 399, desc: "Yellow-tint night driving glasses, anti-glare coating", colors: ["Matte Black", "Gunmetal", "Navy", "Brown"], sizes: ["One Size"], category: "teens", gender: "unisex", tag: "Night Vision", season: "allseason", image: merchGogglesNight },
+  { id: "gt5", name: "LYKITT UV Shield Teens", price: 449, desc: "Polarized sunglasses with 100% UV400 protection, all-day wear", colors: ["Black", "Tortoise", "White", "Blue"], sizes: ["One Size"], category: "teens", gender: "unisex", tag: "Sun Protect", season: "summer", image: merchGogglesSunprotect },
+
+  // Youth Goggles
+  { id: "gy1", name: "LYKITT Retro Aviator", price: 599, desc: "Classic aviator with polarized lenses, gold-tone LYKITT frame", colors: ["Gold/Green", "Gold/Brown", "Silver/Blue", "Rose Gold/Pink"], sizes: ["One Size"], category: "youth", gender: "unisex", tag: "Classic", season: "summer", image: merchGogglesSunprotect },
+  { id: "gy2", name: "LYKITT Glam Cat-Eye", price: 649, desc: "Oversized cat-eye sunglasses, premium acetate LYKITT frame", colors: ["Rose", "Tortoise", "Black", "Ivory"], sizes: ["One Size"], category: "youth", gender: "girls", tag: "Fashion", season: "summer", image: merchGogglesFashion },
+  { id: "gy3", name: "LYKITT Enduro Sport", price: 699, desc: "High-performance sport goggles with interchangeable lenses", colors: ["Matte Black/Red", "White/Blue", "Grey/Neon", "Black/Gold"], sizes: ["One Size"], category: "youth", gender: "boys", tag: "Performance", season: "sports", image: merchGogglesSport },
+  { id: "gy4", name: "LYKITT Deep Dive Swim", price: 549, desc: "Professional swim goggles with wide panoramic view", colors: ["Smoke/Black", "Clear/Blue", "Mirror/Gold", "Teal/White"], sizes: ["One Size"], category: "youth", gender: "unisex", tag: "Swim Pro", season: "sports", image: merchGogglesSwim },
+  { id: "gy5", name: "LYKITT Night Hawk", price: 549, desc: "Premium night driving glasses with HD yellow polarized lenses", colors: ["Matte Black", "Gunmetal", "Carbon", "Titanium"], sizes: ["One Size"], category: "youth", gender: "unisex", tag: "Night Vision", season: "allseason", image: merchGogglesNight },
+  { id: "gy6", name: "LYKITT Festival Shades", price: 449, desc: "Holographic party sunglasses with LYKITT glow logo", colors: ["Holographic", "Neon Pink", "Electric Blue", "Rainbow"], sizes: ["One Size"], category: "youth", gender: "girls", tag: "Party", season: "summer", image: merchGogglesKids },
+
+  // Adults Goggles
+  { id: "ga1", name: "LYKITT Executive Aviator", price: 899, desc: "Premium titanium aviator, polarized TAC lenses, boardroom-ready", colors: ["Gold/Dark", "Silver/Grey", "Gunmetal/Green", "Rose Gold/Brown"], sizes: ["One Size"], category: "adults", gender: "men", tag: "Premium", season: "summer", image: merchGogglesSunprotect },
+  { id: "ga2", name: "LYKITT Diva Cat-Eye", price: 949, desc: "Luxury acetate cat-eye with gradient lenses, LYKITT gold inlay", colors: ["Black/Gold", "Burgundy/Rose", "Tortoise/Amber", "Navy/Silver"], sizes: ["One Size"], category: "adults", gender: "women", tag: "Luxury", season: "summer", image: merchGogglesFashion },
+  { id: "ga3", name: "LYKITT Pro Sport Shield", price: 799, desc: "Professional sport sunglasses, photochromic lenses, cycling/running", colors: ["Matte Black", "White/Red", "Carbon/Yellow", "Navy/Orange"], sizes: ["One Size"], category: "adults", gender: "men", tag: "Pro Sport", season: "sports", image: merchGogglesSport },
+  { id: "ga4", name: "LYKITT Active Fit Women", price: 749, desc: "Lightweight sport sunglasses designed for women's face shape", colors: ["Black/Pink", "White/Teal", "Berry/Silver", "Grey/Rose"], sizes: ["One Size"], category: "adults", gender: "women", tag: "Active", season: "sports", image: merchGogglesSport },
+  { id: "ga5", name: "LYKITT Lap Master Swim", price: 649, desc: "Elite competition swim goggles, anti-fog mirrored lenses", colors: ["Mirror/Gold", "Smoke/Black", "Blue/Silver", "Clear/Teal"], sizes: ["One Size"], category: "adults", gender: "unisex", tag: "Swim Elite", season: "sports", image: merchGogglesSwim },
+  { id: "ga6", name: "LYKITT Night Drive Pro", price: 699, desc: "Premium anti-glare night driving glasses, TAC polarized yellow lens", colors: ["Matte Black", "Gunmetal", "Titanium", "Carbon Fiber"], sizes: ["One Size"], category: "adults", gender: "unisex", tag: "Night Vision", season: "allseason", image: merchGogglesNight },
+  { id: "ga7", name: "LYKITT Ultra UV Shield", price: 849, desc: "Maximum UV400 protection, photochromic lenses adapt to light", colors: ["Black", "Tortoise", "Navy", "Champagne"], sizes: ["One Size"], category: "adults", gender: "unisex", tag: "Sun Protect", season: "allseason", image: merchGogglesSunprotect },
+  { id: "ga8", name: "LYKITT Kids Splash Guard", price: 399, desc: "Family swim goggles set — great for pool time with kids", colors: ["Aqua/Clear", "Pink/White", "Blue/Yellow", "Green/Orange"], sizes: ["Kids S", "Kids M", "Adult"], category: "adults", gender: "unisex", tag: "Family Swim", season: "sports", image: merchGogglesSwim },
 ];
 
 export const snackPacks = [
