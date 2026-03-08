@@ -15,6 +15,9 @@ import Air from "./pages/Air";
 import AirGiftBuilder from "./pages/AirGiftBuilder";
 import AirLoyalty from "./pages/AirLoyalty";
 import AirMerch from "./pages/AirMerch";
+import AirGiftHampers from "./pages/AirGiftHampers";
+import AirPartyPacks from "./pages/AirPartyPacks";
+import AirCorporate from "./pages/AirCorporate";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
