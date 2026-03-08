@@ -185,9 +185,18 @@ export const merchItems: MerchItem[] = [
   { id: "ga8", name: "LYKITT Kids Splash Guard", price: 399, desc: "Family swim goggles set — great for pool time with kids", colors: ["Aqua/Clear", "Pink/White", "Blue/Yellow", "Green/Orange"], sizes: ["Kids S", "Kids M", "Adult"], category: "adults", gender: "unisex", tag: "Family Swim", season: "sports", image: merchGogglesSwim },
 ];
 
-export const snackPacks = [
-  { id: "sp1", name: "Telangana Classics Pack", price: 399, desc: "Murukulu, Chekkalu, Chekodilu — the OG trio", items: ["Murukulu 200g", "Chekkalu 200g", "Chekodilu 200g", "LYKITT Masala Chai x2"] },
-  { id: "sp2", name: "Spice Trail Pack", price: 499, desc: "For those who love it hot & crunchy", items: ["Karappalu 200g", "Sakinalu 200g", "Sarvapindi 200g", "Ginger Tea x2", "Chilli Murukulu 150g"] },
-  { id: "sp3", name: "Festival Feast Pack", price: 699, desc: "The complete Telangana snack experience", items: ["Murukulu 200g", "Chekkalu 200g", "Chekodilu 200g", "Sakinalu 200g", "Sarvapindi 200g", "Karappalu 200g", "LYKITT Special Tea x3"] },
-  { id: "sp4", name: "Mini Munch Pack", price: 249, desc: "Quick snack starter — great for gifting", items: ["Chekkalu 100g", "Murukulu 100g", "Masala Tea x1"] },
+export interface SnackPack {
+  id: string;
+  name: string;
+  price: number;
+  desc: string;
+  items: string[];
+  image: string;
+}
+
+export const snackPacks: SnackPack[] = [
+  { id: "sp1", name: "Telangana Classics Pack", price: 399, desc: "Murukulu, Chekkalu, Chekodilu — the OG trio", items: ["Murukulu 200g", "Chekkalu 200g", "Chekodilu 200g", "LYKITT Masala Chai x2"], image: snackPackClassics },
+  { id: "sp2", name: "Spice Trail Pack", price: 499, desc: "For those who love it hot & crunchy", items: ["Karappalu 200g", "Sakinalu 200g", "Sarvapindi 200g", "Ginger Tea x2", "Chilli Murukulu 150g"], image: snackPackSpice },
+  { id: "sp3", name: "Festival Feast Pack", price: 699, desc: "The complete Telangana snack experience", items: ["Murukulu 200g", "Chekkalu 200g", "Chekodilu 200g", "Sakinalu 200g", "Sarvapindi 200g", "Karappalu 200g", "LYKITT Special Tea x3"], image: snackPackFestival },
+  { id: "sp4", name: "Mini Munch Pack", price: 249, desc: "Quick snack starter — great for gifting", items: ["Chekkalu 100g", "Murukulu 100g", "Masala Tea x1"], image: snackPackMini },
 ];
