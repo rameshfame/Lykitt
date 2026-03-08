@@ -103,8 +103,14 @@ const AirGiftBuilder = () => {
                   const selected = selectedProducts.find((s) => s.id === product.id);
                   return (
                     <Card key={product.id} hover className={`cursor-pointer transition-all ${selected ? "ring-2 ring-primary" : ""}`} onClick={() => toggleProduct(product)}>
+                      <div className={`h-32 bg-gradient-to-br ${builderCategories.find((c) => c.id === product.category)?.color || "from-muted to-muted"} flex items-center justify-center overflow-hidden rounded-t-lg p-2`}>
+                        {product.image ? (
+                          <img src={product.image} alt={product.name} className="h-full w-full object-contain" />
+                        ) : (
+                          <span className="text-3xl">{builderCategories.find((c) => c.id === product.category)?.emoji}</span>
+                        )}
+                      </div>
                       <CardContent className="p-4 text-center">
-                        <div className={`text-3xl mb-2`}>{builderCategories.find((c) => c.id === product.category)?.emoji}</div>
                         <h4 className="font-semibold text-sm">{product.name}</h4>
                         <p className="text-primary font-bold mt-1">₹{product.price}</p>
                         {selected && (
