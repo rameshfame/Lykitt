@@ -33,6 +33,8 @@ import merchBeachShorts from "@/assets/merch-beach-shorts.png";
 import merchTrackPants from "@/assets/merch-track-pants.png";
 import merchTracksuitSet from "@/assets/merch-tracksuit-set.png";
 import merchActiveLeggings from "@/assets/merch-active-leggings.png";
+import merchSilkScarf from "@/assets/merch-silk-scarf.png";
+import merchChiffonSaree from "@/assets/merch-chiffon-saree.png";
 
 export type SeasonType = "summer" | "winter" | "sports" | "allseason";
 
@@ -138,12 +140,12 @@ export const merchItems: MerchItem[] = [
   { id: "ma1", name: "LYKITT Executive Polo", price: 799, desc: "Premium polo with subtle LYKITT crest, office-ready", colors: ["White", "Navy", "Charcoal", "Burgundy"], sizes: ["S", "M", "L", "XL", "XXL", "3XL"], category: "adults", gender: "men", tag: "Classic", season: "summer", image: merchAdultPolo },
   { id: "ma2", name: "LYKITT Linen Shirt", price: 999, desc: "Breathable linen shirt with LYKITT monogram", colors: ["White", "Sky Blue", "Sage", "Peach"], sizes: ["S", "M", "L", "XL", "XXL", "3XL"], category: "adults", gender: "men", tag: "Summer", season: "summer", image: merchAdultPolo },
   { id: "ma3", name: "LYKITT Kurti Collection", price: 899, desc: "Handblock-print kurti with LYKITT motifs, Telangana-inspired", colors: ["Indigo", "Turmeric", "Pomegranate", "Ivory"], sizes: ["S", "M", "L", "XL", "XXL", "3XL"], category: "adults", gender: "women", tag: "Ethnic", season: "summer", image: merchKurti },
-  { id: "ma4", name: "LYKITT Chiffon Saree", price: 1499, desc: "Elegant chiffon saree with LYKITT embroidered border", colors: ["Rose", "Teal", "Ivory", "Midnight"], sizes: ["Free Size"], category: "adults", gender: "women", tag: "Luxury", season: "summer", image: merchKurti },
+  { id: "ma4", name: "LYKITT Chiffon Saree", price: 1499, desc: "Elegant chiffon saree with LYKITT embroidered border", colors: ["Rose", "Teal", "Ivory", "Midnight"], sizes: ["Free Size"], category: "adults", gender: "women", tag: "Luxury", season: "summer", image: merchChiffonSaree },
   // Winter
   { id: "ma5", name: "LYKITT Premium Overcoat", price: 2499, desc: "Wool-blend overcoat with LYKITT lining, boardroom-ready", colors: ["Charcoal", "Camel", "Navy", "Black"], sizes: ["S", "M", "L", "XL", "XXL", "3XL"], category: "adults", gender: "men", tag: "Premium", season: "winter", image: merchWinterJacket },
   { id: "ma6", name: "LYKITT Cashmere Sweater", price: 1799, desc: "Soft cashmere pullover with LYKITT crest embroidery", colors: ["Cream", "Wine", "Navy", "Grey"], sizes: ["S", "M", "L", "XL", "XXL", "3XL"], category: "adults", gender: "women", tag: "Luxury", season: "winter", image: merchTeensHoodie },
   { id: "ma7", name: "LYKITT Quilted Jacket", price: 1299, desc: "Diamond-quilted jacket with LYKITT patch, lightweight warmth", colors: ["Olive", "Black", "Navy", "Tan"], sizes: ["S", "M", "L", "XL", "XXL", "3XL"], category: "adults", gender: "unisex", tag: "Winter", season: "winter", image: merchWinterJacket },
-  { id: "ma8", name: "LYKITT Silk Scarf", price: 699, desc: "Luxury silk scarf with LYKITT paisley-chai pattern", colors: ["Rose", "Teal", "Gold", "Midnight"], sizes: ["One Size"], category: "adults", gender: "women", tag: "Luxury", season: "winter", image: merchKurti },
+  { id: "ma8", name: "LYKITT Silk Scarf", price: 699, desc: "Luxury silk scarf with LYKITT paisley-chai pattern", colors: ["Rose", "Teal", "Gold", "Midnight"], sizes: ["One Size"], category: "adults", gender: "women", tag: "Luxury", season: "winter", image: merchSilkScarf },
   // Sports
   { id: "ma9", name: "LYKITT Performance Polo", price: 899, desc: "Dry-fit performance polo with LYKITT sport crest", colors: ["White", "Navy", "Black", "Red"], sizes: ["S", "M", "L", "XL", "XXL", "3XL"], category: "adults", gender: "men", tag: "Golf", season: "sports", image: merchAdultPolo },
   { id: "ma10", name: "LYKITT Active Leggings", price: 799, desc: "Sculpt high-rise leggings with LYKITT waistband logo", colors: ["Black", "Wine", "Navy", "Forest"], sizes: ["S", "M", "L", "XL", "XXL", "3XL"], category: "adults", gender: "women", tag: "Active", season: "sports", image: merchActiveLeggings },
