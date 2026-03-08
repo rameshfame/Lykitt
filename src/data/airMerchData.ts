@@ -155,8 +155,8 @@ export const merchItems: MerchItem[] = [
   { id: "ma12", name: "LYKITT Sports Tank", price: 549, desc: "Breathable racerback tank with LYKITT logo", colors: ["Black", "Pink", "Teal", "Grey"], sizes: ["S", "M", "L", "XL", "XXL", "3XL"], category: "adults", gender: "women", tag: "Active", season: "sports", image: merchSportsTank },
   // All-season
   { id: "ma13", name: "LYKITT Thermal Travel Mug", price: 599, desc: "Leak-proof 450ml travel mug, premium matte finish", colors: ["Matte Black", "White Marble", "Rose Gold", "Midnight Blue"], sizes: ["450ml"], category: "adults", gender: "unisex", season: "allseason", image: merchTumbler },
-  { id: "ma14", name: "LYKITT Leather Wallet", price: 649, desc: "Genuine leather wallet with embossed LYKITT logo", colors: ["Brown", "Black", "Tan", "Navy"], sizes: ["One Size"], category: "adults", gender: "men", season: "allseason", image: merchToteBag },
-  { id: "ma15", name: "LYKITT Canvas Weekender", price: 1299, desc: "Premium canvas + leather weekender bag", colors: ["Khaki", "Charcoal", "Navy", "Tan"], sizes: ["One Size"], category: "adults", gender: "unisex", tag: "Premium", season: "allseason", image: merchToteBag },
+  { id: "ma14", name: "LYKITT Leather Wallet", price: 649, desc: "Genuine leather wallet with embossed LYKITT logo", colors: ["Brown", "Black", "Tan", "Navy"], sizes: ["One Size"], category: "adults", gender: "men", season: "allseason", image: merchLeatherWallet },
+  { id: "ma15", name: "LYKITT Canvas Weekender", price: 1299, desc: "Premium canvas + leather weekender bag", colors: ["Khaki", "Charcoal", "Navy", "Tan"], sizes: ["One Size"], category: "adults", gender: "unisex", tag: "Premium", season: "allseason", image: merchCanvasWeekender },
   { id: "ma16", name: "LYKITT Earrings Set", price: 449, desc: "3-pair set: chai cup studs, LYKITT hoops, Telangana motif drops", colors: ["Gold", "Silver", "Rose Gold"], sizes: ["One Size"], category: "adults", gender: "women", tag: "Cute", season: "allseason", image: merchTumbler },
 
   // ============== GOGGLES (All Categories) ==============
