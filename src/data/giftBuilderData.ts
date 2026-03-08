@@ -1,3 +1,26 @@
+import masalaChai from "@/assets/masala-chai.jpg";
+import kashmiriTea from "@/assets/kashmiri-tea.jpg";
+import icedTea from "@/assets/iced-tea.jpg";
+import snacksMurukulu from "@/assets/snacks-murukulu.jpg";
+import chekodilu from "@/assets/chekodilu-pack.png";
+import sakinalu from "@/assets/sakinalu.png";
+import sarvapindi from "@/assets/sarvapindi.png";
+import karappalu from "@/assets/karappalu-pack.png";
+import kankanalu from "@/assets/kankanalu-pack.png";
+import cookies from "@/assets/cookies.jpg";
+import cookiesGiftBox from "@/assets/cookies-gift-box.png";
+import iceMangoTango from "@/assets/icecream-mango-tango.png";
+import iceAllaNeredu from "@/assets/icecream-alla-neredu.png";
+import iceCustardApple from "@/assets/icecream-custard-apple.png";
+import iceRoseRomance from "@/assets/icecream-rose-romance.png";
+import iceMidnightVelvet from "@/assets/icecream-midnight-velvet.png";
+import juiceMango from "@/assets/juice-mango.png";
+import juicePomegranate from "@/assets/juice-pomegranate.png";
+import waterBottle500 from "@/assets/water-bottle-500ml.png";
+import brandedCup from "@/assets/branded-coffee-cup.png";
+import toteBag from "@/assets/merch-tote-bag.png";
+import teaCans from "@/assets/tea-cans-collection.png";
+
 export interface BuilderProduct {
   id: string;
   name: string;
@@ -17,43 +40,43 @@ export const builderCategories = [
 
 export const builderProducts: BuilderProduct[] = [
   // Teas
-  { id: "bp1", name: "Masala Chai (5 pack)", price: 149, category: "teas" },
-  { id: "bp2", name: "Elaichi Special (5 pack)", price: 169, category: "teas" },
-  { id: "bp3", name: "Kashmiri Kahwa (5 pack)", price: 199, category: "teas" },
-  { id: "bp4", name: "Ginger Tulsi (5 pack)", price: 159, category: "teas" },
-  { id: "bp5", name: "Rose Chai (5 pack)", price: 179, category: "teas" },
-  { id: "bp6", name: "Lemon Iced Tea (3 pack)", price: 189, category: "teas" },
+  { id: "bp1", name: "Masala Chai (5 pack)", price: 149, category: "teas", image: masalaChai },
+  { id: "bp2", name: "Elaichi Special (5 pack)", price: 169, category: "teas", image: teaCans },
+  { id: "bp3", name: "Kashmiri Kahwa (5 pack)", price: 199, category: "teas", image: kashmiriTea },
+  { id: "bp4", name: "Ginger Tulsi (5 pack)", price: 159, category: "teas", image: masalaChai },
+  { id: "bp5", name: "Rose Chai (5 pack)", price: 179, category: "teas", image: kashmiriTea },
+  { id: "bp6", name: "Lemon Iced Tea (3 pack)", price: 189, category: "teas", image: icedTea },
 
   // Snacks
-  { id: "bp7", name: "Murukulu 200g", price: 129, category: "snacks" },
-  { id: "bp8", name: "Chekkalu 200g", price: 119, category: "snacks" },
-  { id: "bp9", name: "Chekodilu 200g", price: 109, category: "snacks" },
-  { id: "bp10", name: "Sakinalu 200g", price: 139, category: "snacks" },
-  { id: "bp11", name: "Sarvapindi 200g", price: 149, category: "snacks" },
-  { id: "bp12", name: "Karappalu 200g", price: 119, category: "snacks" },
+  { id: "bp7", name: "Murukulu 200g", price: 129, category: "snacks", image: snacksMurukulu },
+  { id: "bp8", name: "Chekkalu 200g", price: 119, category: "snacks", image: kankanalu },
+  { id: "bp9", name: "Chekodilu 200g", price: 109, category: "snacks", image: chekodilu },
+  { id: "bp10", name: "Sakinalu 200g", price: 139, category: "snacks", image: sakinalu },
+  { id: "bp11", name: "Sarvapindi 200g", price: 149, category: "snacks", image: sarvapindi },
+  { id: "bp12", name: "Karappalu 200g", price: 119, category: "snacks", image: karappalu },
 
   // Cookies
-  { id: "bp13", name: "Butter Cookies Box", price: 199, category: "cookies" },
-  { id: "bp14", name: "Choco Chip Cookies", price: 219, category: "cookies" },
-  { id: "bp15", name: "Dry Fruit Biscotti", price: 249, category: "cookies" },
-  { id: "bp16", name: "Pista Cookies", price: 229, category: "cookies" },
+  { id: "bp13", name: "Butter Cookies Box", price: 199, category: "cookies", image: cookies },
+  { id: "bp14", name: "Choco Chip Cookies", price: 219, category: "cookies", image: cookiesGiftBox },
+  { id: "bp15", name: "Dry Fruit Biscotti", price: 249, category: "cookies", image: cookies },
+  { id: "bp16", name: "Pista Cookies", price: 229, category: "cookies", image: cookiesGiftBox },
 
   // Ice Cream
-  { id: "bp17", name: "Mango Tango Tub", price: 149, category: "icecream" },
-  { id: "bp18", name: "Alla Neredu Rush", price: 169, category: "icecream" },
-  { id: "bp19", name: "Sitaphal Dream", price: 159, category: "icecream" },
-  { id: "bp20", name: "Rose Romance", price: 149, category: "icecream" },
-  { id: "bp21", name: "Midnight Velvet", price: 169, category: "icecream" },
+  { id: "bp17", name: "Mango Tango Tub", price: 149, category: "icecream", image: iceMangoTango },
+  { id: "bp18", name: "Alla Neredu Rush", price: 169, category: "icecream", image: iceAllaNeredu },
+  { id: "bp19", name: "Sitaphal Dream", price: 159, category: "icecream", image: iceCustardApple },
+  { id: "bp20", name: "Rose Romance", price: 149, category: "icecream", image: iceRoseRomance },
+  { id: "bp21", name: "Midnight Velvet", price: 169, category: "icecream", image: iceMidnightVelvet },
 
   // Drinks
-  { id: "bp22", name: "Mango Juice 300ml", price: 89, category: "drinks" },
-  { id: "bp23", name: "Pomegranate Juice 300ml", price: 99, category: "drinks" },
-  { id: "bp24", name: "Water Plus+ 500ml", price: 30, category: "drinks" },
+  { id: "bp22", name: "Mango Juice 300ml", price: 89, category: "drinks", image: juiceMango },
+  { id: "bp23", name: "Pomegranate Juice 300ml", price: 99, category: "drinks", image: juicePomegranate },
+  { id: "bp24", name: "Water Plus+ 500ml", price: 30, category: "drinks", image: waterBottle500 },
 
   // Merch
-  { id: "bp25", name: "LYKITT Mug", price: 249, category: "merch" },
-  { id: "bp26", name: "LYKITT Sticker Pack", price: 149, category: "merch" },
-  { id: "bp27", name: "LYKITT Tote Bag", price: 249, category: "merch" },
+  { id: "bp25", name: "LYKITT Mug", price: 249, category: "merch", image: brandedCup },
+  { id: "bp26", name: "LYKITT Sticker Pack", price: 149, category: "merch", image: brandedCup },
+  { id: "bp27", name: "LYKITT Tote Bag", price: 249, category: "merch", image: toteBag },
 ];
 
 export const packagingOptions = [
