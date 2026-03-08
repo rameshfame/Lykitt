@@ -72,7 +72,7 @@ export function Footer() {
               </li>
               <li className="flex items-start gap-3 text-sm text-background/70">
                 <Phone className="h-5 w-5 shrink-0 mt-0.5" />
-                <span>+91 98765 43210</span>
+                <span>+91 9666097164</span>
               </li>
               <li className="flex items-start gap-3 text-sm text-background/70">
                 <MapPin className="h-5 w-5 shrink-0 mt-0.5" />
