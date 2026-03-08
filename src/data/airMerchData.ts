@@ -29,6 +29,10 @@ import snackPackClassics from "@/assets/snack-pack-classics.png";
 import snackPackSpice from "@/assets/snack-pack-spice.png";
 import snackPackFestival from "@/assets/snack-pack-festival.png";
 import snackPackMini from "@/assets/snack-pack-mini.png";
+import merchBeachShorts from "@/assets/merch-beach-shorts.png";
+import merchTrackPants from "@/assets/merch-track-pants.png";
+import merchTracksuitSet from "@/assets/merch-tracksuit-set.png";
+import merchActiveLeggings from "@/assets/merch-active-leggings.png";
 
 export type SeasonType = "summer" | "winter" | "sports" | "allseason";
 
@@ -94,14 +98,14 @@ export const merchItems: MerchItem[] = [
   // Summer
   { id: "mt1", name: "LYKITT Crop Top", price: 449, desc: "Trendy crop top with minimal LYKITT embroidery", colors: ["White", "Lavender", "Peach", "Mint"], sizes: ["XS", "S", "M", "L", "XL"], category: "teens", gender: "girls", tag: "Popular", season: "summer", image: merchCropTop },
   { id: "mt2", name: "LYKITT Skater Tee", price: 499, desc: "Relaxed fit tee with skateboard LYKITT graphic", colors: ["Washed Black", "Tie-Dye", "White", "Teal"], sizes: ["XS", "S", "M", "L", "XL"], category: "teens", gender: "boys", tag: "Cool", season: "summer", image: merchKidsTee },
-  { id: "mt3", name: "LYKITT Beach Shorts", price: 449, desc: "Board shorts with LYKITT wave pattern print", colors: ["Aqua", "Coral", "Navy", "Lime"], sizes: ["XS", "S", "M", "L", "XL"], category: "teens", gender: "boys", tag: "Beach", season: "summer", image: merchJoggers },
+  { id: "mt3", name: "LYKITT Beach Shorts", price: 449, desc: "Board shorts with LYKITT wave pattern print", colors: ["Aqua", "Coral", "Navy", "Lime"], sizes: ["XS", "S", "M", "L", "XL"], category: "teens", gender: "boys", tag: "Beach", season: "summer", image: merchBeachShorts },
   { id: "mt4", name: "LYKITT Flowy Tank", price: 399, desc: "Breezy tank top with LYKITT boho prints", colors: ["White", "Blush", "Sky Blue", "Peach"], sizes: ["XS", "S", "M", "L", "XL"], category: "teens", gender: "girls", tag: "Summer", season: "summer", image: merchCropTop },
   // Winter
   { id: "mt5", name: "LYKITT Vibe Check Hoodie", price: 899, desc: "Oversized streetwear hoodie with gradient LYKITT logo", colors: ["Charcoal", "Dusty Rose", "Ocean Blue", "Sage"], sizes: ["XS", "S", "M", "L", "XL"], category: "teens", gender: "girls", tag: "Trending", season: "winter", image: merchTeensHoodie },
   { id: "mt6", name: "LYKITT Street Cred Hoodie", price: 899, desc: "Boxy fit hoodie with graffiti-style LYKITT print", colors: ["Black", "Grey", "Olive", "Burgundy"], sizes: ["XS", "S", "M", "L", "XL"], category: "teens", gender: "boys", tag: "Hot", season: "winter", image: merchTeensHoodie },
   { id: "mt7", name: "LYKITT Sherpa Zip-Up", price: 999, desc: "Cozy sherpa-lined zip jacket with LYKITT patch", colors: ["Cream", "Brown", "Sage", "Black"], sizes: ["XS", "S", "M", "L", "XL"], category: "teens", gender: "unisex", tag: "Winter Fave", season: "winter", image: merchWinterJacket },
   // Sports
-  { id: "mt8", name: "LYKITT Track Pants", price: 649, desc: "Sporty track pants with LYKITT side stripe", colors: ["Black", "Navy", "Grey", "Maroon"], sizes: ["XS", "S", "M", "L", "XL"], category: "teens", gender: "boys", tag: "Sports", season: "sports", image: merchJoggers },
+  { id: "mt8", name: "LYKITT Track Pants", price: 649, desc: "Sporty track pants with LYKITT side stripe", colors: ["Black", "Navy", "Grey", "Maroon"], sizes: ["XS", "S", "M", "L", "XL"], category: "teens", gender: "boys", tag: "Sports", season: "sports", image: merchTrackPants },
   { id: "mt9", name: "LYKITT Sports Bra Top", price: 449, desc: "Medium support sports bra with LYKITT logo band", colors: ["Black", "Pink", "Teal", "Lavender"], sizes: ["XS", "S", "M", "L", "XL"], category: "teens", gender: "girls", tag: "Active", season: "sports", image: merchCropTop },
   { id: "mt10", name: "LYKITT Dri-Fit Tee", price: 499, desc: "Performance dry-fit tee with LYKITT athletic crest", colors: ["White", "Black", "Royal Blue", "Red"], sizes: ["XS", "S", "M", "L", "XL"], category: "teens", gender: "unisex", tag: "Sport", season: "sports", image: merchSportsTank },
   // All-season
@@ -142,8 +146,8 @@ export const merchItems: MerchItem[] = [
   { id: "ma8", name: "LYKITT Silk Scarf", price: 699, desc: "Luxury silk scarf with LYKITT paisley-chai pattern", colors: ["Rose", "Teal", "Gold", "Midnight"], sizes: ["One Size"], category: "adults", gender: "women", tag: "Luxury", season: "winter", image: merchKurti },
   // Sports
   { id: "ma9", name: "LYKITT Performance Polo", price: 899, desc: "Dry-fit performance polo with LYKITT sport crest", colors: ["White", "Navy", "Black", "Red"], sizes: ["S", "M", "L", "XL", "XXL", "3XL"], category: "adults", gender: "men", tag: "Golf", season: "sports", image: merchAdultPolo },
-  { id: "ma10", name: "LYKITT Active Leggings", price: 799, desc: "Sculpt high-rise leggings with LYKITT waistband logo", colors: ["Black", "Wine", "Navy", "Forest"], sizes: ["S", "M", "L", "XL", "XXL", "3XL"], category: "adults", gender: "women", tag: "Active", season: "sports", image: merchJoggers },
-  { id: "ma11", name: "LYKITT Track Suit Set", price: 1599, desc: "Full track suit with LYKITT embroidery, zip jacket + pants", colors: ["Black", "Navy", "Charcoal", "Olive"], sizes: ["S", "M", "L", "XL", "XXL", "3XL"], category: "adults", gender: "men", tag: "Sports", season: "sports", image: merchJoggers },
+  { id: "ma10", name: "LYKITT Active Leggings", price: 799, desc: "Sculpt high-rise leggings with LYKITT waistband logo", colors: ["Black", "Wine", "Navy", "Forest"], sizes: ["S", "M", "L", "XL", "XXL", "3XL"], category: "adults", gender: "women", tag: "Active", season: "sports", image: merchActiveLeggings },
+  { id: "ma11", name: "LYKITT Track Suit Set", price: 1599, desc: "Full track suit with LYKITT embroidery, zip jacket + pants", colors: ["Black", "Navy", "Charcoal", "Olive"], sizes: ["S", "M", "L", "XL", "XXL", "3XL"], category: "adults", gender: "men", tag: "Sports", season: "sports", image: merchTracksuitSet },
   { id: "ma12", name: "LYKITT Sports Tank", price: 549, desc: "Breathable racerback tank with LYKITT logo", colors: ["Black", "Pink", "Teal", "Grey"], sizes: ["S", "M", "L", "XL", "XXL", "3XL"], category: "adults", gender: "women", tag: "Active", season: "sports", image: merchSportsTank },
   // All-season
   { id: "ma13", name: "LYKITT Thermal Travel Mug", price: 599, desc: "Leak-proof 450ml travel mug, premium matte finish", colors: ["Matte Black", "White Marble", "Rose Gold", "Midnight Blue"], sizes: ["450ml"], category: "adults", gender: "unisex", season: "allseason", image: merchTumbler },
