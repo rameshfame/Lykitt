@@ -60,8 +60,8 @@ export const genderFilters = [
 export const merchItems: MerchItem[] = [
   // ============== KIDS (5-12) ==============
   // Summer
-  { id: "mk1", name: "LYKITT Rainbow Tee", price: 349, desc: "Soft cotton tee with rainbow LYKITT print, fun & vibrant", colors: ["Pink", "Sky Blue", "Yellow", "Mint"], sizes: ["4Y", "6Y", "8Y", "10Y", "12Y"], category: "kids", gender: "girls", tag: "Bestseller", season: "summer", image: merchRainbowTee },
-  { id: "mk2", name: "LYKITT Dino Explorer Tee", price: 349, desc: "Cool dinosaur holding chai design, adventure-ready", colors: ["Navy", "Green", "Orange", "White"], sizes: ["4Y", "6Y", "8Y", "10Y", "12Y"], category: "kids", gender: "boys", tag: "Fun", season: "summer", image: merchKidsTee },
+  { id: "mk1", name: "LYKITT Rainbow Tee", price: 349, desc: "Soft cotton tee with rainbow LYKITT print, fun & vibrant", colors: ["Pink", "Sky Blue", "Yellow", "Mint"], sizes: ["4Y", "6Y", "8Y", "10Y", "12Y"], category: "kids", gender: "girls", tag: "Bestseller", season: "summer", image: merchRainbowbowTee },
+  { id: "mk2", name: "LYKITT Dino Explorer Tee", price: 349, desc: "Cool dinosaur holding chai design, adventure-ready", colors: ["Navy", "Green", "Orange", "White"], sizes: ["4Y", "6Y", "8Y", "10Y", "12Y"], category: "kids", gender: "boys", tag: "Fun", season: "summer", image: meDinoidsTee },
   { id: "mk3", name: "LYKITT Floral Summer Dress", price: 499, desc: "Light cotton dress with LYKITT floral prints, perfect for summer", colors: ["Peach", "Lavender", "Lemon", "Sky Blue"], sizes: ["4Y", "6Y", "8Y", "10Y", "12Y"], category: "kids", gender: "girls", tag: "Summer Pick", season: "summer", image: merchKidsTee },
   { id: "mk4", name: "LYKITT Cargo Shorts", price: 399, desc: "Cool cargo shorts with LYKITT patch, adventure-ready", colors: ["Khaki", "Navy", "Olive", "Grey"], sizes: ["4Y", "6Y", "8Y", "10Y", "12Y"], category: "kids", gender: "boys", tag: "Summer", season: "summer", image: merchKidsTee },
   // Winter
