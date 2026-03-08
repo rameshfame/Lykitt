@@ -10,6 +10,12 @@ import merchKurti from "@/assets/merch-kurti.png";
 import merchKidsBackpack from "@/assets/merch-kids-backpack.png";
 import merchTumbler from "@/assets/merch-tumbler.png";
 import merchJoggers from "@/assets/merch-joggers.png";
+import merchCargoShorts from "@/assets/merch-cargo-shorts.png";
+import merchSportsShorts from "@/assets/merch-sports-shorts.png";
+import merchSportLeggings from "@/assets/merch-sport-leggings.png";
+import merchFloralDress from "@/assets/merch-floral-dress.png";
+import merchDinoTee from "@/assets/merch-dino-tee.png";
+import merchRainbowTee from "@/assets/merch-rainbow-tee.png";
 
 export type SeasonType = "summer" | "winter" | "sports" | "allseason";
 
