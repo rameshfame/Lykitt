@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useState, useRef, useCallback } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Plus } from "lucide-react";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
+import { Plus, ZoomIn, ZoomOut, RotateCcw, Search } from "lucide-react";
 import { useCart } from "@/contexts/CartContext";
 import { type MerchItem } from "@/data/airMerchData";
 
