@@ -1,6 +1,8 @@
-import { useMemo } from "react";
-import { builderProducts, colorThemes, packagingOptions } from "@/data/giftBuilderData";
-import { Sparkles } from "lucide-react";
+import { Suspense, useMemo, useRef } from "react";
+import { Canvas, useFrame, useLoader } from "@react-three/fiber";
+import { OrbitControls, Text, RoundedBox, Environment } from "@react-three/drei";
+import * as THREE from "three";
+import { builderProducts, colorThemes } from "@/data/giftBuilderData";
 
 interface SelectedProduct {
   id: string;
@@ -15,38 +17,197 @@ interface GiftBoxPreviewProps {
   colorTheme: string;
 }
 
-const packagingStyles: Record<string, { border: string; bg: string; lid: string; label: string }> = {
-  standard: {
-    border: "border-amber-700/40",
-    bg: "bg-gradient-to-br from-amber-100 to-amber-200",
-    lid: "bg-gradient-to-br from-amber-200 to-amber-300",
-    label: "Kraft Box",
-  },
-  premium: {
-    border: "border-primary/40",
-    bg: "bg-gradient-to-br from-primary/10 to-primary/20",
-    lid: "bg-gradient-to-br from-primary/20 to-primary/30",
-    label: "Premium Box",
-  },
-  luxury: {
-    border: "border-amber-500/50",
-    bg: "bg-gradient-to-br from-amber-900/80 to-amber-800/70",
-    lid: "bg-gradient-to-br from-amber-800/80 to-amber-700/60",
-    label: "Luxury Wood",
-  },
-  eco: {
-    border: "border-green-600/40",
-    bg: "bg-gradient-to-br from-green-50 to-emerald-100",
-    lid: "bg-gradient-to-br from-green-100 to-emerald-200",
-    label: "Eco Wrap",
-  },
+const packagingColors: Record<string, { box: string; lid: string; ribbon: string; inner: string }> = {
+  standard: { box: "#C4956A", lid: "#D4A574", ribbon: "#8B4513", inner: "#F5E6D3" },
+  premium: { box: "#2D1B69", lid: "#3D2B79", ribbon: "#D946EF", inner: "#E8E0F0" },
+  luxury: { box: "#1A0F00", lid: "#2A1F10", ribbon: "#DAA520", inner: "#FFF8DC" },
+  eco: { box: "#5D7A3A", lid: "#6D8A4A", ribbon: "#2D5016", inner: "#F0F5E8" },
 };
 
-export const GiftBoxPreview = ({ selectedProducts, packaging, colorTheme }: GiftBoxPreviewProps) => {
+function ProductCard({ position, image, name }: { position: [number, number, number]; image?: string; name: string }) {
+  const meshRef = useRef<THREE.Mesh>(null);
+  const texture = image ? useLoader(THREE.TextureLoader, image) : null;
+
+  useFrame((state) => {
+    if (meshRef.current) {
+      meshRef.current.position.y = position[1] + Math.sin(state.clock.elapsedTime * 1.5 + position[0] * 2) * 0.03;
+    }
+  });
+
+  return (
+    <mesh ref={meshRef} position={position}>
+      <boxGeometry args={[0.4, 0.4, 0.05]} />
+      <meshStandardMaterial
+        color="#ffffff"
+        map={texture}
+        roughness={0.3}
+        metalness={0.05}
+      />
+    </mesh>
+  );
+}
+
+function GiftBox({ packaging, colorTheme, productImages }: {
+  packaging: string;
+  colorTheme: string;
+  productImages: { id: string; name: string; image?: string }[];
+}) {
+  const boxRef = useRef<THREE.Group>(null);
+  const lidRef = useRef<THREE.Group>(null);
+  const colors = packagingColors[packaging] || packagingColors.standard;
   const theme = colorThemes.find((c) => c.id === colorTheme);
-  const pkgStyle = packagingStyles[packaging] || packagingStyles.standard;
+  const ribbonColor = theme?.colors[0] || colors.ribbon;
+
+  useFrame((state) => {
+    if (boxRef.current) {
+      boxRef.current.rotation.y = Math.sin(state.clock.elapsedTime * 0.3) * 0.1 - 0.3;
+    }
+    if (lidRef.current) {
+      // Gentle lid breathing
+      lidRef.current.rotation.x = -0.6 + Math.sin(state.clock.elapsedTime * 0.5) * 0.05;
+    }
+  });
+
+  // Arrange products in grid inside box
+  const gridPositions: [number, number, number][] = useMemo(() => {
+    const cols = Math.min(3, productImages.length);
+    const rows = Math.ceil(productImages.length / cols);
+    const positions: [number, number, number][] = [];
+    for (let i = 0; i < productImages.length && i < 9; i++) {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      const x = (col - (cols - 1) / 2) * 0.5;
+      const z = (row - (rows - 1) / 2) * 0.5;
+      positions.push([x, 0.15, z]);
+    }
+    return positions;
+  }, [productImages.length]);
+
   const isLuxury = packaging === "luxury";
 
+  return (
+    <group ref={boxRef} position={[0, -0.3, 0]}>
+      {/* Box base */}
+      <RoundedBox args={[2, 0.8, 1.4]} radius={0.05} position={[0, 0, 0]}>
+        <meshStandardMaterial color={colors.box} roughness={isLuxury ? 0.2 : 0.6} metalness={isLuxury ? 0.3 : 0.05} />
+      </RoundedBox>
+
+      {/* Inner floor */}
+      <mesh position={[0, 0.15, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[1.85, 1.25]} />
+        <meshStandardMaterial color={colors.inner} roughness={0.8} />
+      </mesh>
+
+      {/* Inner walls - front/back */}
+      {[0.6, -0.6].map((z, i) => (
+        <mesh key={`fb-${i}`} position={[0, 0.15, z]}>
+          <planeGeometry args={[1.85, 0.55]} />
+          <meshStandardMaterial color={colors.inner} roughness={0.8} side={THREE.DoubleSide} />
+        </mesh>
+      ))}
+
+      {/* Inner walls - left/right */}
+      {[0.9, -0.9].map((x, i) => (
+        <mesh key={`lr-${i}`} position={[x, 0.15, 0]} rotation={[0, Math.PI / 2, 0]}>
+          <planeGeometry args={[1.25, 0.55]} />
+          <meshStandardMaterial color={colors.inner} roughness={0.8} side={THREE.DoubleSide} />
+        </mesh>
+      ))}
+
+      {/* Ribbon horizontal */}
+      <RoundedBox args={[2.02, 0.06, 0.12]} radius={0.01} position={[0, 0.41, 0]}>
+        <meshStandardMaterial color={ribbonColor} roughness={0.3} metalness={0.2} />
+      </RoundedBox>
+
+      {/* Ribbon vertical */}
+      <RoundedBox args={[0.12, 0.06, 1.42]} radius={0.01} position={[0, 0.41, 0]}>
+        <meshStandardMaterial color={ribbonColor} roughness={0.3} metalness={0.2} />
+      </RoundedBox>
+
+      {/* Ribbon bow on top */}
+      <group position={[0, 0.47, 0]}>
+        <mesh rotation={[0, 0, Math.PI / 6]}>
+          <torusGeometry args={[0.08, 0.025, 8, 16, Math.PI]} />
+          <meshStandardMaterial color={ribbonColor} roughness={0.3} metalness={0.2} />
+        </mesh>
+        <mesh rotation={[0, 0, -Math.PI / 6 + Math.PI]}>
+          <torusGeometry args={[0.08, 0.025, 8, 16, Math.PI]} />
+          <meshStandardMaterial color={ribbonColor} roughness={0.3} metalness={0.2} />
+        </mesh>
+        <mesh>
+          <sphereGeometry args={[0.04, 8, 8]} />
+          <meshStandardMaterial color={ribbonColor} roughness={0.3} metalness={0.3} />
+        </mesh>
+      </group>
+
+      {/* Lid - hinged open */}
+      <group position={[0, 0.4, -0.7]} ref={lidRef}>
+        <RoundedBox args={[2.05, 0.15, 1.45]} radius={0.05} position={[0, 0, 0.725]}>
+          <meshStandardMaterial color={colors.lid} roughness={isLuxury ? 0.2 : 0.5} metalness={isLuxury ? 0.3 : 0.05} />
+        </RoundedBox>
+        {/* Lid inner */}
+        <mesh position={[0, -0.05, 0.725]} rotation={[Math.PI / 2, 0, 0]}>
+          <planeGeometry args={[1.9, 1.3]} />
+          <meshStandardMaterial color={colors.inner} roughness={0.8} />
+        </mesh>
+        {/* Brand text on lid inner */}
+        <Text
+          position={[0, -0.06, 0.725]}
+          rotation={[Math.PI / 2, Math.PI, 0]}
+          fontSize={0.14}
+          color={ribbonColor}
+          font="https://fonts.gstatic.com/s/poppins/v21/pxiByp8kv8JHgFVrLCz7Z1xlFd2JQEk.woff2"
+          anchorX="center"
+          anchorY="middle"
+          letterSpacing={0.15}
+        >
+          LYKITT
+        </Text>
+        <Text
+          position={[0, -0.06, 0.4]}
+          rotation={[Math.PI / 2, Math.PI, 0]}
+          fontSize={0.06}
+          color={ribbonColor}
+          font="https://fonts.gstatic.com/s/poppins/v21/pxiByp8kv8JHgFVrLCz7Z1xlFd2JQEk.woff2"
+          anchorX="center"
+          anchorY="middle"
+          letterSpacing={0.25}
+        >
+          ✦ MAGIC BOX ✦
+        </Text>
+      </group>
+
+      {/* Products inside box */}
+      <Suspense fallback={null}>
+        {productImages.map((product, i) => (
+          gridPositions[i] && (
+            <ProductCard
+              key={product.id}
+              position={gridPositions[i]}
+              image={product.image}
+              name={product.name}
+            />
+          )
+        ))}
+      </Suspense>
+
+      {/* Brand text on front of box */}
+      <Text
+        position={[0, 0.05, 0.71]}
+        fontSize={0.1}
+        color={ribbonColor}
+        font="https://fonts.gstatic.com/s/poppins/v21/pxiByp8kv8JHgFVrLCz7Z1xlFd2JQEk.woff2"
+        anchorX="center"
+        anchorY="middle"
+        letterSpacing={0.2}
+      >
+        LYKITT MAGIC BOX
+      </Text>
+    </group>
+  );
+}
+
+export const GiftBoxPreview = ({ selectedProducts, packaging, colorTheme }: GiftBoxPreviewProps) => {
   const productImages = useMemo(() => {
     return selectedProducts.slice(0, 9).map((sp) => {
       const full = builderProducts.find((bp) => bp.id === sp.id);
@@ -54,188 +215,54 @@ export const GiftBoxPreview = ({ selectedProducts, packaging, colorTheme }: Gift
     });
   }, [selectedProducts]);
 
-  const accentGradient = theme
-    ? `linear-gradient(135deg, ${theme.colors[0]}, ${theme.colors[1]}, ${theme.colors[2]})`
-    : undefined;
+  const theme = colorThemes.find((c) => c.id === colorTheme);
 
   return (
-    <div className="relative w-full max-w-md mx-auto mb-8" style={{ perspective: "900px" }}>
-      {/* Floating sparkles */}
-      <div className="absolute -top-3 -right-3 z-20 animate-pulse">
-        <Sparkles className="h-6 w-6 text-primary" />
-      </div>
-      <div className="absolute -bottom-2 -left-2 z-20 animate-pulse" style={{ animationDelay: "0.5s" }}>
-        <Sparkles className="h-5 w-5 text-primary/60" />
-      </div>
-
-      {/* 3D Box Container */}
-      <div
-        className="relative transition-transform duration-700 ease-out"
-        style={{
-          transformStyle: "preserve-3d",
-          transform: "rotateX(12deg) rotateY(-8deg)",
-        }}
-      >
-        {/* Lid (tilted open) */}
-        <div
-          className={`absolute -top-1 left-0 right-0 h-14 rounded-t-xl ${pkgStyle.lid} ${pkgStyle.border} border-2 border-b-0 z-10`}
-          style={{
-            transformOrigin: "bottom center",
-            transform: "rotateX(-55deg) translateZ(4px)",
-            boxShadow: "0 -8px 20px -6px rgba(0,0,0,0.15)",
-          }}
+    <div className="w-full max-w-lg mx-auto mb-8">
+      <div className="relative rounded-2xl overflow-hidden border border-border bg-gradient-to-b from-muted/30 to-background" style={{ height: "380px" }}>
+        <Canvas
+          camera={{ position: [2.5, 2, 2.5], fov: 35 }}
+          shadows
+          gl={{ antialias: true, alpha: true }}
         >
-          {/* Lid ribbon accent */}
-          <div
-            className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-3 opacity-70 rounded-sm mx-4"
-            style={{ background: accentGradient }}
+          <ambientLight intensity={0.5} />
+          <directionalLight position={[5, 8, 5]} intensity={1} castShadow />
+          <directionalLight position={[-3, 4, -2]} intensity={0.3} />
+          <pointLight position={[0, 3, 0]} intensity={0.4} color={theme?.colors[0] || "#ffffff"} />
+
+          <Suspense fallback={null}>
+            <GiftBox packaging={packaging} colorTheme={colorTheme} productImages={productImages} />
+            <Environment preset="studio" />
+          </Suspense>
+
+          {/* Ground shadow */}
+          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.72, 0]} receiveShadow>
+            <planeGeometry args={[6, 6]} />
+            <shadowMaterial opacity={0.15} />
+          </mesh>
+
+          <OrbitControls
+            enableZoom={true}
+            enablePan={false}
+            minPolarAngle={0.3}
+            maxPolarAngle={Math.PI / 2.2}
+            minDistance={3}
+            maxDistance={7}
+            autoRotate
+            autoRotateSpeed={0.8}
           />
-          {/* Brand text on lid */}
-          <div className="absolute inset-0 flex items-end justify-center pb-1">
-            <span
-              className="text-[8px] font-bold tracking-[0.2em] uppercase opacity-40"
-              style={{ color: theme?.colors[0] }}
-            >
-              LYKITT
-            </span>
-          </div>
+        </Canvas>
+
+        {/* Overlay badge */}
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-background/80 backdrop-blur-sm px-3 py-1.5 rounded-full border border-border shadow-sm">
+          {theme?.colors.map((c) => (
+            <div key={c} className="h-3 w-3 rounded-full" style={{ backgroundColor: c }} />
+          ))}
+          <span className="text-xs font-semibold text-muted-foreground">
+            {selectedProducts.length} items • Drag to rotate
+          </span>
         </div>
-
-        {/* Main Box */}
-        <div
-          className={`relative rounded-xl ${pkgStyle.bg} ${pkgStyle.border} border-2 overflow-hidden`}
-          style={{
-            minHeight: "280px",
-            boxShadow: `0 20px 50px -12px rgba(0,0,0,0.25), 0 8px 20px -8px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.3)`,
-          }}
-        >
-          {/* Inner shadow for depth */}
-          <div className="absolute inset-0 rounded-xl" style={{ boxShadow: "inset 0 4px 16px rgba(0,0,0,0.08)" }} />
-
-          {/* Ribbon / accent stripe */}
-          <div
-            className="absolute top-0 left-1/2 -translate-x-1/2 w-10 h-full opacity-20 z-0"
-            style={{ background: accentGradient }}
-          />
-          <div
-            className="absolute top-1/2 -translate-y-1/2 left-0 w-full h-10 opacity-20 z-0"
-            style={{ background: accentGradient }}
-          />
-
-          {/* Brand header inside box */}
-          <div className="relative z-10 pt-4 pb-2 text-center">
-            <h3
-              className="text-lg font-extrabold tracking-widest uppercase"
-              style={{
-                background: accentGradient,
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}
-            >
-              LYKITT
-            </h3>
-            <p
-              className="text-[10px] font-bold tracking-[0.3em] uppercase mt-0.5"
-              style={{ color: theme?.colors[1] || "hsl(var(--primary))" }}
-            >
-              ✦ MAGIC BOX ✦
-            </p>
-            {/* Theme color dots */}
-            <div className="flex justify-center gap-1 mt-1.5">
-              {theme?.colors.map((c) => (
-                <div key={c} className="h-2 w-2 rounded-full shadow-sm" style={{ backgroundColor: c }} />
-              ))}
-            </div>
-          </div>
-
-          {/* Products grid inside box */}
-          <div className="relative z-10 px-4 pb-4">
-            <div
-              className={`grid gap-2 ${
-                productImages.length <= 4
-                  ? "grid-cols-2"
-                  : productImages.length <= 6
-                  ? "grid-cols-3"
-                  : "grid-cols-3"
-              }`}
-            >
-              {productImages.map((product, i) => (
-                <div
-                  key={product.id}
-                  className="relative group"
-                  style={{
-                    transform: `translateZ(${(i % 3) * 4 + 8}px)`,
-                    animation: `float-item ${2 + (i % 3) * 0.3}s ease-in-out infinite alternate`,
-                    animationDelay: `${i * 0.15}s`,
-                  }}
-                >
-                  <div
-                    className={`aspect-square rounded-lg overflow-hidden border ${
-                      isLuxury ? "border-amber-500/30 bg-amber-950/20" : "border-border/50 bg-background/60"
-                    } backdrop-blur-sm shadow-md`}
-                    style={{
-                      boxShadow: `0 4px 12px -2px rgba(0,0,0,0.15), 0 0 0 1px ${theme?.colors[0]}15`,
-                    }}
-                  >
-                    {product.image ? (
-                      <img
-                        src={product.image}
-                        alt={product.name}
-                        className="h-full w-full object-contain p-1.5 transition-transform duration-300 group-hover:scale-110"
-                      />
-                    ) : (
-                      <div className="h-full w-full flex items-center justify-center text-xl">📦</div>
-                    )}
-                    {/* Qty badge */}
-                    {product.qty > 1 && (
-                      <div
-                        className="absolute -top-1 -right-1 h-4 w-4 rounded-full flex items-center justify-center text-[8px] font-bold text-white shadow"
-                        style={{ background: theme?.colors[0] || "hsl(var(--primary))" }}
-                      >
-                        {product.qty}
-                      </div>
-                    )}
-                  </div>
-                  <p className="text-[8px] text-center mt-1 font-medium text-muted-foreground truncate px-0.5">
-                    {product.name}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Packaging label */}
-          <div className="relative z-10 pb-3 text-center">
-            <span
-              className="inline-block text-[9px] font-semibold tracking-wider uppercase px-3 py-0.5 rounded-full border"
-              style={{
-                borderColor: theme?.colors[0] || "hsl(var(--border))",
-                color: theme?.colors[0] || "hsl(var(--muted-foreground))",
-                backgroundColor: `${theme?.colors[0]}10`,
-              }}
-            >
-              {pkgStyle.label}
-            </span>
-          </div>
-        </div>
-
-        {/* Bottom shadow for 3D effect */}
-        <div
-          className="absolute -bottom-4 left-4 right-4 h-6 rounded-full opacity-20 blur-md"
-          style={{
-            background: accentGradient || "hsl(var(--foreground))",
-          }}
-        />
       </div>
-
-      {/* Float animation keyframes */}
-      <style>{`
-        @keyframes float-item {
-          0% { transform: translateY(0px); }
-          100% { transform: translateY(-3px); }
-        }
-      `}</style>
     </div>
   );
 };
