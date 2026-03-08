@@ -33,6 +33,8 @@ import merchBeachShorts from "@/assets/merch-beach-shorts.png";
 import merchTrackPants from "@/assets/merch-track-pants.png";
 import merchTracksuitSet from "@/assets/merch-tracksuit-set.png";
 import merchActiveLeggings from "@/assets/merch-active-leggings.png";
+import merchSilkScarf from "@/assets/merch-silk-scarf.png";
+import merchChiffonSaree from "@/assets/merch-chiffon-saree.png";
 
 export type SeasonType = "summer" | "winter" | "sports" | "allseason";
 
