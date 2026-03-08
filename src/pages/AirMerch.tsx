@@ -149,8 +149,8 @@ const AirMerch = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {snackPacks.map((pack) => (
               <Card key={pack.id} hover variant="elevated">
-                <div className="h-40 bg-gradient-to-br from-amber-50 to-orange-50 flex items-center justify-center">
-                  <span className="text-5xl">🍘</span>
+                <div className="h-40 bg-gradient-to-br from-amber-50 to-orange-50 flex items-center justify-center overflow-hidden p-2">
+                  <img src={pack.image} alt={pack.name} className="h-full w-full object-contain" />
                 </div>
                 <CardContent className="p-5">
                   <h3 className="font-bold mb-1">{pack.name}</h3>

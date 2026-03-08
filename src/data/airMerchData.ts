@@ -22,6 +22,13 @@ import merchGogglesFashion from "@/assets/merch-goggles-fashion.png";
 import merchGogglesSwim from "@/assets/merch-goggles-swim.png";
 import merchGogglesNight from "@/assets/merch-goggles-night.png";
 import merchGogglesSunprotect from "@/assets/merch-goggles-sunprotect.png";
+import merchYogaLeggings from "@/assets/merch-yoga-leggings.png";
+import merchJoggersNew from "@/assets/merch-joggers-new.png";
+import merchLinenShorts from "@/assets/merch-linen-shorts.png";
+import snackPackClassics from "@/assets/snack-pack-classics.png";
+import snackPackSpice from "@/assets/snack-pack-spice.png";
+import snackPackFestival from "@/assets/snack-pack-festival.png";
+import snackPackMini from "@/assets/snack-pack-mini.png";
 
 export type SeasonType = "summer" | "winter" | "sports" | "allseason";
 
@@ -106,7 +113,7 @@ export const merchItems: MerchItem[] = [
   // Summer
   { id: "my1", name: "LYKITT AIR Premium Tee", price: 599, desc: "Premium heavyweight cotton, minimalist LYKITT AIR logo", colors: ["Off-White", "Black", "Forest Green", "Dusty Blue", "Mauve"], sizes: ["XS", "S", "M", "L", "XL", "XXL"], category: "youth", gender: "unisex", tag: "Signature", season: "summer", image: merchKidsTee },
   { id: "my2", name: "LYKITT Flowy Dress Tee", price: 549, desc: "Relaxed long tee with side slits & gradient print", colors: ["Blush", "Sage", "Lilac", "Cloud White"], sizes: ["XS", "S", "M", "L", "XL", "XXL"], category: "youth", gender: "girls", tag: "Trendy", season: "summer", image: merchCropTop },
-  { id: "my3", name: "LYKITT Linen Shorts", price: 549, desc: "Breathable linen shorts with LYKITT embroidery", colors: ["White", "Beige", "Sky Blue", "Olive"], sizes: ["XS", "S", "M", "L", "XL", "XXL"], category: "youth", gender: "boys", tag: "Summer", season: "summer", image: merchJoggers },
+  { id: "my3", name: "LYKITT Linen Shorts", price: 549, desc: "Breathable linen shorts with LYKITT embroidery", colors: ["White", "Beige", "Sky Blue", "Olive"], sizes: ["XS", "S", "M", "L", "XL", "XXL"], category: "youth", gender: "boys", tag: "Summer", season: "summer", image: merchLinenShorts },
   { id: "my4", name: "LYKITT Resort Shirt", price: 699, desc: "Hawaiian-style LYKITT print button-down, vacation vibes", colors: ["Tropical", "Ocean", "Sunset", "Palm Green"], sizes: ["XS", "S", "M", "L", "XL", "XXL"], category: "youth", gender: "boys", tag: "Vacation", season: "summer", image: merchAdultPolo },
   // Winter
   { id: "my5", name: "LYKITT Zip Hoodie", price: 1099, desc: "Full-zip hoodie with tonal LYKITT embroidery", colors: ["Charcoal", "Cream", "Olive", "Burgundy"], sizes: ["XS", "S", "M", "L", "XL", "XXL"], category: "youth", gender: "unisex", tag: "Premium", season: "winter", image: merchTeensHoodie },
@@ -114,8 +121,8 @@ export const merchItems: MerchItem[] = [
   { id: "my7", name: "LYKITT Fleece Pullover", price: 799, desc: "Half-zip fleece with LYKITT chest embroidery", colors: ["Oatmeal", "Charcoal", "Sage", "Burgundy"], sizes: ["XS", "S", "M", "L", "XL", "XXL"], category: "youth", gender: "girls", tag: "Cozy", season: "winter", image: merchTeensHoodie },
   // Sports
   { id: "my8", name: "LYKITT Gym Tank", price: 449, desc: "Breathable performance tank with LYKITT swoosh", colors: ["Black", "Grey Heather", "Navy", "Red"], sizes: ["XS", "S", "M", "L", "XL", "XXL"], category: "youth", gender: "boys", tag: "Gym", season: "sports", image: merchSportsTank },
-  { id: "my9", name: "LYKITT Joggers", price: 799, desc: "Tapered fit joggers with LYKITT embroidery at ankle", colors: ["Black", "Grey", "Navy", "Olive"], sizes: ["XS", "S", "M", "L", "XL", "XXL"], category: "youth", gender: "boys", tag: "Comfy", season: "sports", image: merchJoggers },
-  { id: "my10", name: "LYKITT Yoga Leggings", price: 699, desc: "High-waist yoga leggings with LYKITT side logo", colors: ["Black", "Wine", "Teal", "Charcoal"], sizes: ["XS", "S", "M", "L", "XL", "XXL"], category: "youth", gender: "girls", tag: "Active", season: "sports", image: merchJoggers },
+  { id: "my9", name: "LYKITT Joggers", price: 799, desc: "Tapered fit joggers with LYKITT embroidery at ankle", colors: ["Black", "Grey", "Navy", "Olive"], sizes: ["XS", "S", "M", "L", "XL", "XXL"], category: "youth", gender: "boys", tag: "Comfy", season: "sports", image: merchJoggersNew },
+  { id: "my10", name: "LYKITT Yoga Leggings", price: 699, desc: "High-waist yoga leggings with LYKITT side logo", colors: ["Black", "Wine", "Teal", "Charcoal"], sizes: ["XS", "S", "M", "L", "XL", "XXL"], category: "youth", gender: "girls", tag: "Active", season: "sports", image: merchYogaLeggings },
   { id: "my11", name: "LYKITT Running Tee", price: 499, desc: "Moisture-wicking running tee with reflective LYKITT logo", colors: ["Neon Green", "Black", "White", "Coral"], sizes: ["XS", "S", "M", "L", "XL", "XXL"], category: "youth", gender: "unisex", tag: "Run", season: "sports", image: merchSportsTank },
   // All-season
   { id: "my12", name: "LYKITT Chai Tumbler Pro", price: 499, desc: "Insulated stainless steel, 500ml, keeps hot 8hrs", colors: ["Matte Black", "Rose Gold", "Gradient Purple", "Steel"], sizes: ["500ml"], category: "youth", gender: "unisex", season: "allseason", image: merchTumbler },
@@ -178,9 +185,18 @@ export const merchItems: MerchItem[] = [
   { id: "ga8", name: "LYKITT Kids Splash Guard", price: 399, desc: "Family swim goggles set — great for pool time with kids", colors: ["Aqua/Clear", "Pink/White", "Blue/Yellow", "Green/Orange"], sizes: ["Kids S", "Kids M", "Adult"], category: "adults", gender: "unisex", tag: "Family Swim", season: "sports", image: merchGogglesSwim },
 ];
 
-export const snackPacks = [
-  { id: "sp1", name: "Telangana Classics Pack", price: 399, desc: "Murukulu, Chekkalu, Chekodilu — the OG trio", items: ["Murukulu 200g", "Chekkalu 200g", "Chekodilu 200g", "LYKITT Masala Chai x2"] },
-  { id: "sp2", name: "Spice Trail Pack", price: 499, desc: "For those who love it hot & crunchy", items: ["Karappalu 200g", "Sakinalu 200g", "Sarvapindi 200g", "Ginger Tea x2", "Chilli Murukulu 150g"] },
-  { id: "sp3", name: "Festival Feast Pack", price: 699, desc: "The complete Telangana snack experience", items: ["Murukulu 200g", "Chekkalu 200g", "Chekodilu 200g", "Sakinalu 200g", "Sarvapindi 200g", "Karappalu 200g", "LYKITT Special Tea x3"] },
-  { id: "sp4", name: "Mini Munch Pack", price: 249, desc: "Quick snack starter — great for gifting", items: ["Chekkalu 100g", "Murukulu 100g", "Masala Tea x1"] },
+export interface SnackPack {
+  id: string;
+  name: string;
+  price: number;
+  desc: string;
+  items: string[];
+  image: string;
+}
+
+export const snackPacks: SnackPack[] = [
+  { id: "sp1", name: "Telangana Classics Pack", price: 399, desc: "Murukulu, Chekkalu, Chekodilu — the OG trio", items: ["Murukulu 200g", "Chekkalu 200g", "Chekodilu 200g", "LYKITT Masala Chai x2"], image: snackPackClassics },
+  { id: "sp2", name: "Spice Trail Pack", price: 499, desc: "For those who love it hot & crunchy", items: ["Karappalu 200g", "Sakinalu 200g", "Sarvapindi 200g", "Ginger Tea x2", "Chilli Murukulu 150g"], image: snackPackSpice },
+  { id: "sp3", name: "Festival Feast Pack", price: 699, desc: "The complete Telangana snack experience", items: ["Murukulu 200g", "Chekkalu 200g", "Chekodilu 200g", "Sakinalu 200g", "Sarvapindi 200g", "Karappalu 200g", "LYKITT Special Tea x3"], image: snackPackFestival },
+  { id: "sp4", name: "Mini Munch Pack", price: 249, desc: "Quick snack starter — great for gifting", items: ["Chekkalu 100g", "Murukulu 100g", "Masala Tea x1"], image: snackPackMini },
 ];
