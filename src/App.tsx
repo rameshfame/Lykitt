@@ -15,6 +15,9 @@ import Air from "./pages/Air";
 import AirGiftBuilder from "./pages/AirGiftBuilder";
 import AirLoyalty from "./pages/AirLoyalty";
 import AirMerch from "./pages/AirMerch";
+import AirGiftHampers from "./pages/AirGiftHampers";
+import AirPartyPacks from "./pages/AirPartyPacks";
+import AirCorporate from "./pages/AirCorporate";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -38,6 +41,9 @@ const App = () => (
             <Route path="/air/build" element={<AirGiftBuilder />} />
             <Route path="/air/rewards" element={<AirLoyalty />} />
             <Route path="/air/merch" element={<AirMerch />} />
+            <Route path="/air/gift-hampers" element={<AirGiftHampers />} />
+            <Route path="/air/party-packs" element={<AirPartyPacks />} />
+            <Route path="/air/corporate" element={<AirCorporate />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

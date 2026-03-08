@@ -66,22 +66,33 @@ const Air = () => {
         <div className="container mx-auto px-4">
           <div className="flex flex-wrap justify-center gap-4 md:gap-8">
             {[
-              { icon: Gift, label: "Gift Hampers", anchor: "gift-hampers" },
+              { icon: Gift, label: "Gift Hampers", href: "/air/gift-hampers" },
               { icon: Package, label: "Subscriptions", anchor: "subscriptions" },
-              { icon: ShoppingBag, label: "Merchandise", anchor: "merchandise" },
-              { icon: PartyPopper, label: "Party Packs", anchor: "party-packs" },
-              { icon: Building2, label: "Corporate", anchor: "corporate" },
+              { icon: ShoppingBag, label: "Merchandise", href: "/air/merch" },
+              { icon: PartyPopper, label: "Party Packs", href: "/air/party-packs" },
+              { icon: Building2, label: "Corporate", href: "/air/corporate" },
               { icon: Calendar, label: "Festivals", anchor: "festival" },
               { icon: Palette, label: "Custom Box", anchor: "custom-gift" },
-            ].map(({ icon: Icon, label, anchor }) => (
-              <button
-                key={anchor}
-                onClick={() => document.getElementById(anchor)?.scrollIntoView({ behavior: "smooth" })}
-                className="flex flex-col items-center gap-1 text-white/90 hover:text-white hover:scale-110 transition-all duration-200"
-              >
-                <Icon className="h-6 w-6" />
-                <span className="text-xs font-medium">{label}</span>
-              </button>
+            ].map(({ icon: Icon, label, href, anchor }) => (
+              href ? (
+                <Link
+                  key={label}
+                  to={href}
+                  className="flex flex-col items-center gap-1 text-white/90 hover:text-white hover:scale-110 transition-all duration-200"
+                >
+                  <Icon className="h-6 w-6" />
+                  <span className="text-xs font-medium">{label}</span>
+                </Link>
+              ) : (
+                <button
+                  key={label}
+                  onClick={() => document.getElementById(anchor!)?.scrollIntoView({ behavior: "smooth" })}
+                  className="flex flex-col items-center gap-1 text-white/90 hover:text-white hover:scale-110 transition-all duration-200"
+                >
+                  <Icon className="h-6 w-6" />
+                  <span className="text-xs font-medium">{label}</span>
+                </button>
+              )
             ))}
           </div>
         </div>
