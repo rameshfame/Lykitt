@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { useCart } from "@/contexts/CartContext";
 import { builderCategories, builderProducts, packagingOptions, colorThemes } from "@/data/giftBuilderData";
 import { Box, ArrowRight, ArrowLeft, Check, Gift, Palette, MessageSquare, Truck, Plus, Minus, Sparkles } from "lucide-react";
+import { GiftBoxPreview } from "@/components/air/GiftBoxPreview";
 
 interface SelectedProduct {
   id: string;
