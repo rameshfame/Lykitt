@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { useCart } from "@/contexts/CartContext";
 import { merchCategories, merchItems, snackPacks, seasonFilters, type MerchItem } from "@/data/airMerchData";
 import { ShoppingBag, Check, Plus, Package } from "lucide-react";
+import MerchCard from "@/components/air/MerchCard";
 
 const AirMerch = () => {
   const [activeAge, setActiveAge] = useState("kids");
@@ -91,47 +92,7 @@ const AirMerch = () => {
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
               {filteredItems.map((item) => (
-                <Card key={item.id} hover variant="elevated" className="group overflow-hidden">
-                  <div className="h-52 bg-muted/30 flex items-center justify-center overflow-hidden p-4">
-                    <img src={item.image} alt={item.name} className="h-full w-full object-contain group-hover:scale-105 transition-transform duration-300" />
-                  </div>
-                  <CardContent className="p-5">
-                    <div className="flex items-start justify-between mb-2 gap-2">
-                      <h3 className="font-bold text-sm leading-tight">{item.name}</h3>
-                      <div className="flex flex-wrap gap-1 flex-shrink-0">
-                        {item.tag && <Badge className="text-[10px] bg-primary/10 text-primary border-none whitespace-nowrap">{item.tag}</Badge>}
-                        <Badge variant="outline" className="text-[10px] capitalize whitespace-nowrap">{item.season === "allseason" ? "All-Season" : item.season}</Badge>
-                      </div>
-                    </div>
-                    <p className="text-xs text-muted-foreground mb-3">{item.desc}</p>
-                    {item.colors.length > 0 && (
-                      <div className="mb-3">
-                        <p className="text-xs text-muted-foreground mb-1">Colors:</p>
-                        <div className="flex flex-wrap gap-1">
-                          {item.colors.map((c) => (
-                            <Badge key={c} variant="outline" className="text-[10px] py-0">{c}</Badge>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                    {item.sizes && item.sizes.length > 0 && (
-                      <div className="mb-3">
-                        <p className="text-xs text-muted-foreground mb-1">Sizes:</p>
-                        <div className="flex flex-wrap gap-1">
-                          {item.sizes.map((s) => (
-                            <span key={s} className="text-[10px] px-2 py-0.5 rounded bg-muted font-medium">{s}</span>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                    <div className="flex items-center justify-between mt-3">
-                      <span className="text-lg font-bold text-primary">₹{item.price}</span>
-                      <Button variant="gradient" size="sm" onClick={() => handleAdd(item)}>
-                        <Plus className="h-3 w-3 mr-1" /> Add
-                      </Button>
-                    </div>
-                  </CardContent>
-                </Card>
+                <MerchCard key={item.id} item={item} />
               ))}
             </div>
           )}
