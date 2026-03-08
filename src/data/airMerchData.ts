@@ -29,6 +29,10 @@ import snackPackClassics from "@/assets/snack-pack-classics.png";
 import snackPackSpice from "@/assets/snack-pack-spice.png";
 import snackPackFestival from "@/assets/snack-pack-festival.png";
 import snackPackMini from "@/assets/snack-pack-mini.png";
+import merchBeachShorts from "@/assets/merch-beach-shorts.png";
+import merchTrackPants from "@/assets/merch-track-pants.png";
+import merchTracksuitSet from "@/assets/merch-tracksuit-set.png";
+import merchActiveLeggings from "@/assets/merch-active-leggings.png";
 
 export type SeasonType = "summer" | "winter" | "sports" | "allseason";
 
