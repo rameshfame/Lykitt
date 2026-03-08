@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { useCart } from "@/contexts/CartContext";
 import { merchCategories, merchItems, snackPacks, seasonFilters, type MerchItem } from "@/data/airMerchData";
 import { ShoppingBag, Check, Plus, Package } from "lucide-react";
+import MerchCard from "@/components/air/MerchCard";
 
 const AirMerch = () => {
   const [activeAge, setActiveAge] = useState("kids");
