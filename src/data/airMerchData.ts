@@ -1,13 +1,30 @@
+import merchKidsTee from "@/assets/merch-kids-tee.png";
+import merchTeensHoodie from "@/assets/merch-teens-hoodie.png";
+import merchAdultPolo from "@/assets/merch-adult-polo.png";
+import merchToteBag from "@/assets/merch-tote-bag.png";
+import merchCap from "@/assets/merch-cap.png";
+import merchCropTop from "@/assets/merch-crop-top.png";
+import merchSportsTank from "@/assets/merch-sports-tank.png";
+import merchWinterJacket from "@/assets/merch-winter-jacket.png";
+import merchKurti from "@/assets/merch-kurti.png";
+import merchKidsBackpack from "@/assets/merch-kids-backpack.png";
+import merchTumbler from "@/assets/merch-tumbler.png";
+import merchJoggers from "@/assets/merch-joggers.png";
+
+export type SeasonType = "summer" | "winter" | "sports" | "allseason";
+
 export interface MerchItem {
   id: string;
   name: string;
   price: number;
   desc: string;
   colors: string[];
-  sizes?: string[];
+  sizes: string[];
   category: "kids" | "teens" | "youth" | "adults";
   gender: "boys" | "girls" | "unisex" | "men" | "women";
   tag?: string;
+  season: SeasonType;
+  image: string;
 }
 
 export const merchCategories = [
@@ -15,6 +32,14 @@ export const merchCategories = [
   { id: "teens", label: "Teens (13-19)", emoji: "🎒", ageRange: "13-19 years" },
   { id: "youth", label: "Youth (19-25)", emoji: "🔥", ageRange: "19-25 years" },
   { id: "adults", label: "Adults (25-45)", emoji: "👔", ageRange: "25-45 years" },
+];
+
+export const seasonFilters = [
+  { id: "all", label: "All Seasons", emoji: "🌈" },
+  { id: "summer", label: "Summer", emoji: "☀️" },
+  { id: "winter", label: "Winter", emoji: "❄️" },
+  { id: "sports", label: "Sports", emoji: "🏃" },
+  { id: "allseason", label: "All-Season", emoji: "🍃" },
 ];
 
 export const genderFilters = [
@@ -27,41 +52,85 @@ export const genderFilters = [
 ];
 
 export const merchItems: MerchItem[] = [
-  // KIDS (5-12)
-  { id: "mk1", name: "LYKITT Rainbow Tee", price: 349, desc: "Soft cotton tee with rainbow LYKITT print, fun & vibrant", colors: ["Pink", "Sky Blue", "Yellow", "Mint"], sizes: ["4Y", "6Y", "8Y", "10Y", "12Y"], category: "kids", gender: "girls", tag: "Bestseller" },
-  { id: "mk2", name: "LYKITT Dino Explorer Tee", price: 349, desc: "Cool dinosaur holding chai design, adventure-ready", colors: ["Navy", "Green", "Orange", "White"], sizes: ["4Y", "6Y", "8Y", "10Y", "12Y"], category: "kids", gender: "boys", tag: "Fun" },
-  { id: "mk3", name: "Mini LYKITT Backpack", price: 449, desc: "Compact backpack with LYKITT patches, perfect for school", colors: ["Coral", "Turquoise", "Lavender"], category: "kids", gender: "unisex", tag: "New" },
-  { id: "mk4", name: "LYKITT Sparkle Sipper", price: 249, desc: "Glitter tumbler with straw, BPA-free, 350ml", colors: ["Pink Glitter", "Blue Glitter", "Purple Glitter"], category: "kids", gender: "girls" },
-  { id: "mk5", name: "LYKITT Hero Cape Tee", price: 349, desc: "Tee with detachable mini cape, superhero LYKITT print", colors: ["Red", "Blue", "Black"], sizes: ["4Y", "6Y", "8Y", "10Y", "12Y"], category: "kids", gender: "boys", tag: "Trendy" },
-  { id: "mk6", name: "LYKITT Color Splash Cap", price: 199, desc: "Adjustable cap with tie-dye LYKITT logo", colors: ["Rainbow", "Ocean", "Sunset"], category: "kids", gender: "unisex" },
+  // ============== KIDS (5-12) ==============
+  // Summer
+  { id: "mk1", name: "LYKITT Rainbow Tee", price: 349, desc: "Soft cotton tee with rainbow LYKITT print, fun & vibrant", colors: ["Pink", "Sky Blue", "Yellow", "Mint"], sizes: ["4Y", "6Y", "8Y", "10Y", "12Y"], category: "kids", gender: "girls", tag: "Bestseller", season: "summer", image: merchKidsTee },
+  { id: "mk2", name: "LYKITT Dino Explorer Tee", price: 349, desc: "Cool dinosaur holding chai design, adventure-ready", colors: ["Navy", "Green", "Orange", "White"], sizes: ["4Y", "6Y", "8Y", "10Y", "12Y"], category: "kids", gender: "boys", tag: "Fun", season: "summer", image: merchKidsTee },
+  { id: "mk3", name: "LYKITT Floral Summer Dress", price: 499, desc: "Light cotton dress with LYKITT floral prints, perfect for summer", colors: ["Peach", "Lavender", "Lemon", "Sky Blue"], sizes: ["4Y", "6Y", "8Y", "10Y", "12Y"], category: "kids", gender: "girls", tag: "Summer Pick", season: "summer", image: merchKidsTee },
+  { id: "mk4", name: "LYKITT Cargo Shorts", price: 399, desc: "Cool cargo shorts with LYKITT patch, adventure-ready", colors: ["Khaki", "Navy", "Olive", "Grey"], sizes: ["4Y", "6Y", "8Y", "10Y", "12Y"], category: "kids", gender: "boys", tag: "Summer", season: "summer", image: merchKidsTee },
+  // Winter
+  { id: "mk5", name: "LYKITT Cozy Puffer Jacket", price: 799, desc: "Warm puffer with LYKITT badge, perfect for chilly days", colors: ["Red", "Navy", "Purple", "Green"], sizes: ["4Y", "6Y", "8Y", "10Y", "12Y"], category: "kids", gender: "unisex", tag: "Winter Essential", season: "winter", image: merchWinterJacket },
+  { id: "mk6", name: "LYKITT Fleece Hoodie", price: 549, desc: "Super soft fleece hoodie with LYKITT embroidery", colors: ["Pink", "Grey", "Navy", "Maroon"], sizes: ["4Y", "6Y", "8Y", "10Y", "12Y"], category: "kids", gender: "unisex", tag: "Cozy", season: "winter", image: merchTeensHoodie },
+  { id: "mk7", name: "LYKITT Knit Beanie", price: 199, desc: "Warm knit beanie with LYKITT pom-pom", colors: ["Red", "Blue", "Pink", "Grey"], sizes: ["S", "M", "L"], category: "kids", gender: "unisex", tag: "Winter", season: "winter", image: merchCap },
+  // Sports
+  { id: "mk8", name: "LYKITT Sports Tee", price: 349, desc: "Quick-dry sports tee with LYKITT athletic logo", colors: ["Red", "Blue", "Green", "Orange"], sizes: ["4Y", "6Y", "8Y", "10Y", "12Y"], category: "kids", gender: "boys", tag: "Active", season: "sports", image: merchSportsTank },
+  { id: "mk9", name: "LYKITT Sport Leggings", price: 399, desc: "Stretchy sport leggings with LYKITT side stripe", colors: ["Black", "Navy", "Purple", "Teal"], sizes: ["4Y", "6Y", "8Y", "10Y", "12Y"], category: "kids", gender: "girls", tag: "Active", season: "sports", image: merchJoggers },
+  { id: "mk10", name: "LYKITT Sports Shorts", price: 299, desc: "Lightweight shorts with LYKITT logo, gym or play", colors: ["Black", "Royal Blue", "Red", "Grey"], sizes: ["4Y", "6Y", "8Y", "10Y", "12Y"], category: "kids", gender: "boys", tag: "Sports", season: "sports", image: merchJoggers },
+  // All-season
+  { id: "mk11", name: "Mini LYKITT Backpack", price: 449, desc: "Compact backpack with LYKITT patches, perfect for school", colors: ["Coral", "Turquoise", "Lavender", "Yellow"], sizes: ["One Size"], category: "kids", gender: "unisex", tag: "New", season: "allseason", image: merchKidsBackpack },
+  { id: "mk12", name: "LYKITT Sparkle Sipper", price: 249, desc: "Glitter tumbler with straw, BPA-free, 350ml", colors: ["Pink Glitter", "Blue Glitter", "Purple Glitter", "Gold Glitter"], sizes: ["350ml"], category: "kids", gender: "girls", tag: "Cute", season: "allseason", image: merchTumbler },
+  { id: "mk13", name: "LYKITT Color Splash Cap", price: 199, desc: "Adjustable cap with tie-dye LYKITT logo", colors: ["Rainbow", "Ocean", "Sunset", "Forest"], sizes: ["One Size"], category: "kids", gender: "unisex", season: "allseason", image: merchCap },
 
-  // TEENS (13-19)
-  { id: "mt1", name: "LYKITT Vibe Check Hoodie", price: 899, desc: "Oversized streetwear hoodie with gradient LYKITT logo", colors: ["Charcoal", "Dusty Rose", "Ocean Blue", "Sage"], sizes: ["S", "M", "L", "XL"], category: "teens", gender: "girls", tag: "Trending" },
-  { id: "mt2", name: "LYKITT Street Cred Hoodie", price: 899, desc: "Boxy fit hoodie with graffiti-style LYKITT print", colors: ["Black", "Grey", "Olive", "Burgundy"], sizes: ["S", "M", "L", "XL"], category: "teens", gender: "boys", tag: "Hot" },
-  { id: "mt3", name: "LYKITT Crop Top", price: 449, desc: "Trendy crop top with minimal LYKITT embroidery", colors: ["White", "Lavender", "Peach", "Mint"], sizes: ["XS", "S", "M", "L"], category: "teens", gender: "girls", tag: "Popular" },
-  { id: "mt4", name: "LYKITT Skater Tee", price: 499, desc: "Relaxed fit tee with skateboard LYKITT graphic", colors: ["Washed Black", "Tie-Dye", "White", "Teal"], sizes: ["S", "M", "L", "XL"], category: "teens", gender: "boys" },
-  { id: "mt5", name: "LYKITT Aesthetic Tote", price: 349, desc: "Canvas tote with artsy LYKITT illustrations", colors: ["Natural", "Black", "Pastel Pink"], category: "teens", gender: "girls", tag: "Aesthetic" },
-  { id: "mt6", name: "LYKITT Snapback Cap", price: 399, desc: "Flat-brim snapback with embroidered LYKITT logo", colors: ["Black/Gold", "Navy/White", "Camo", "All Black"], category: "teens", gender: "boys" },
-  { id: "mt7", name: "LYKITT Phone Grip + Case", price: 599, desc: "Matching phone case + pop grip with LYKITT design", colors: ["Holographic", "Matte Black", "Pastel Gradient"], category: "teens", gender: "unisex", tag: "Tech" },
+  // ============== TEENS (13-19) ==============
+  // Summer
+  { id: "mt1", name: "LYKITT Crop Top", price: 449, desc: "Trendy crop top with minimal LYKITT embroidery", colors: ["White", "Lavender", "Peach", "Mint"], sizes: ["XS", "S", "M", "L", "XL"], category: "teens", gender: "girls", tag: "Popular", season: "summer", image: merchCropTop },
+  { id: "mt2", name: "LYKITT Skater Tee", price: 499, desc: "Relaxed fit tee with skateboard LYKITT graphic", colors: ["Washed Black", "Tie-Dye", "White", "Teal"], sizes: ["XS", "S", "M", "L", "XL"], category: "teens", gender: "boys", tag: "Cool", season: "summer", image: merchKidsTee },
+  { id: "mt3", name: "LYKITT Beach Shorts", price: 449, desc: "Board shorts with LYKITT wave pattern print", colors: ["Aqua", "Coral", "Navy", "Lime"], sizes: ["XS", "S", "M", "L", "XL"], category: "teens", gender: "boys", tag: "Beach", season: "summer", image: merchJoggers },
+  { id: "mt4", name: "LYKITT Flowy Tank", price: 399, desc: "Breezy tank top with LYKITT boho prints", colors: ["White", "Blush", "Sky Blue", "Peach"], sizes: ["XS", "S", "M", "L", "XL"], category: "teens", gender: "girls", tag: "Summer", season: "summer", image: merchCropTop },
+  // Winter
+  { id: "mt5", name: "LYKITT Vibe Check Hoodie", price: 899, desc: "Oversized streetwear hoodie with gradient LYKITT logo", colors: ["Charcoal", "Dusty Rose", "Ocean Blue", "Sage"], sizes: ["XS", "S", "M", "L", "XL"], category: "teens", gender: "girls", tag: "Trending", season: "winter", image: merchTeensHoodie },
+  { id: "mt6", name: "LYKITT Street Cred Hoodie", price: 899, desc: "Boxy fit hoodie with graffiti-style LYKITT print", colors: ["Black", "Grey", "Olive", "Burgundy"], sizes: ["XS", "S", "M", "L", "XL"], category: "teens", gender: "boys", tag: "Hot", season: "winter", image: merchTeensHoodie },
+  { id: "mt7", name: "LYKITT Sherpa Zip-Up", price: 999, desc: "Cozy sherpa-lined zip jacket with LYKITT patch", colors: ["Cream", "Brown", "Sage", "Black"], sizes: ["XS", "S", "M", "L", "XL"], category: "teens", gender: "unisex", tag: "Winter Fave", season: "winter", image: merchWinterJacket },
+  // Sports
+  { id: "mt8", name: "LYKITT Track Pants", price: 649, desc: "Sporty track pants with LYKITT side stripe", colors: ["Black", "Navy", "Grey", "Maroon"], sizes: ["XS", "S", "M", "L", "XL"], category: "teens", gender: "boys", tag: "Sports", season: "sports", image: merchJoggers },
+  { id: "mt9", name: "LYKITT Sports Bra Top", price: 449, desc: "Medium support sports bra with LYKITT logo band", colors: ["Black", "Pink", "Teal", "Lavender"], sizes: ["XS", "S", "M", "L", "XL"], category: "teens", gender: "girls", tag: "Active", season: "sports", image: merchCropTop },
+  { id: "mt10", name: "LYKITT Dri-Fit Tee", price: 499, desc: "Performance dry-fit tee with LYKITT athletic crest", colors: ["White", "Black", "Royal Blue", "Red"], sizes: ["XS", "S", "M", "L", "XL"], category: "teens", gender: "unisex", tag: "Sport", season: "sports", image: merchSportsTank },
+  // All-season
+  { id: "mt11", name: "LYKITT Aesthetic Tote", price: 349, desc: "Canvas tote with artsy LYKITT illustrations", colors: ["Natural", "Black", "Pastel Pink", "Sage"], sizes: ["One Size"], category: "teens", gender: "girls", tag: "Aesthetic", season: "allseason", image: merchToteBag },
+  { id: "mt12", name: "LYKITT Snapback Cap", price: 399, desc: "Flat-brim snapback with embroidered LYKITT logo", colors: ["Black/Gold", "Navy/White", "Camo", "All Black"], sizes: ["One Size"], category: "teens", gender: "boys", season: "allseason", image: merchCap },
+  { id: "mt13", name: "LYKITT Phone Grip + Case", price: 599, desc: "Matching phone case + pop grip with LYKITT design", colors: ["Holographic", "Matte Black", "Pastel Gradient", "Neon"], sizes: ["Universal"], category: "teens", gender: "unisex", tag: "Tech", season: "allseason", image: merchTumbler },
 
-  // YOUTH (19-25)
-  { id: "my1", name: "LYKITT AIR Premium Tee", price: 599, desc: "Premium heavyweight cotton, minimalist LYKITT AIR logo", colors: ["Off-White", "Black", "Forest Green", "Dusty Blue", "Mauve"], sizes: ["S", "M", "L", "XL", "XXL"], category: "youth", gender: "unisex", tag: "Signature" },
-  { id: "my2", name: "LYKITT Gym Tank", price: 449, desc: "Breathable performance tank with LYKITT swoosh", colors: ["Black", "Grey Heather", "Navy"], sizes: ["S", "M", "L", "XL"], category: "youth", gender: "boys" },
-  { id: "my3", name: "LYKITT Flowy Dress Tee", price: 549, desc: "Relaxed long tee with side slits & gradient print", colors: ["Blush", "Sage", "Lilac", "Cloud White"], sizes: ["XS", "S", "M", "L"], category: "youth", gender: "girls", tag: "Trendy" },
-  { id: "my4", name: "LYKITT Chai Tumbler Pro", price: 499, desc: "Insulated stainless steel, 500ml, keeps hot 8hrs", colors: ["Matte Black", "Rose Gold", "Gradient Purple", "Steel"], category: "youth", gender: "unisex" },
-  { id: "my5", name: "LYKITT Zip Hoodie", price: 1099, desc: "Full-zip hoodie with tonal LYKITT embroidery", colors: ["Charcoal", "Cream", "Olive", "Burgundy"], sizes: ["S", "M", "L", "XL", "XXL"], category: "youth", gender: "unisex", tag: "Premium" },
-  { id: "my6", name: "LYKITT Crossbody Bag", price: 649, desc: "Compact crossbody with adjustable strap, multiple pockets", colors: ["Black", "Tan", "Sage", "Lavender"], category: "youth", gender: "girls" },
-  { id: "my7", name: "LYKITT Joggers", price: 799, desc: "Tapered fit joggers with LYKITT embroidery at ankle", colors: ["Black", "Grey", "Navy", "Olive"], sizes: ["S", "M", "L", "XL"], category: "youth", gender: "boys", tag: "Comfy" },
+  // ============== YOUTH (19-25) ==============
+  // Summer
+  { id: "my1", name: "LYKITT AIR Premium Tee", price: 599, desc: "Premium heavyweight cotton, minimalist LYKITT AIR logo", colors: ["Off-White", "Black", "Forest Green", "Dusty Blue", "Mauve"], sizes: ["XS", "S", "M", "L", "XL", "XXL"], category: "youth", gender: "unisex", tag: "Signature", season: "summer", image: merchKidsTee },
+  { id: "my2", name: "LYKITT Flowy Dress Tee", price: 549, desc: "Relaxed long tee with side slits & gradient print", colors: ["Blush", "Sage", "Lilac", "Cloud White"], sizes: ["XS", "S", "M", "L", "XL", "XXL"], category: "youth", gender: "girls", tag: "Trendy", season: "summer", image: merchCropTop },
+  { id: "my3", name: "LYKITT Linen Shorts", price: 549, desc: "Breathable linen shorts with LYKITT embroidery", colors: ["White", "Beige", "Sky Blue", "Olive"], sizes: ["XS", "S", "M", "L", "XL", "XXL"], category: "youth", gender: "boys", tag: "Summer", season: "summer", image: merchJoggers },
+  { id: "my4", name: "LYKITT Resort Shirt", price: 699, desc: "Hawaiian-style LYKITT print button-down, vacation vibes", colors: ["Tropical", "Ocean", "Sunset", "Palm Green"], sizes: ["XS", "S", "M", "L", "XL", "XXL"], category: "youth", gender: "boys", tag: "Vacation", season: "summer", image: merchAdultPolo },
+  // Winter
+  { id: "my5", name: "LYKITT Zip Hoodie", price: 1099, desc: "Full-zip hoodie with tonal LYKITT embroidery", colors: ["Charcoal", "Cream", "Olive", "Burgundy"], sizes: ["XS", "S", "M", "L", "XL", "XXL"], category: "youth", gender: "unisex", tag: "Premium", season: "winter", image: merchTeensHoodie },
+  { id: "my6", name: "LYKITT Puffer Vest", price: 899, desc: "Lightweight puffer vest with LYKITT logo, layering essential", colors: ["Black", "Navy", "Olive", "Tan"], sizes: ["XS", "S", "M", "L", "XL", "XXL"], category: "youth", gender: "unisex", tag: "Winter", season: "winter", image: merchWinterJacket },
+  { id: "my7", name: "LYKITT Fleece Pullover", price: 799, desc: "Half-zip fleece with LYKITT chest embroidery", colors: ["Oatmeal", "Charcoal", "Sage", "Burgundy"], sizes: ["XS", "S", "M", "L", "XL", "XXL"], category: "youth", gender: "girls", tag: "Cozy", season: "winter", image: merchTeensHoodie },
+  // Sports
+  { id: "my8", name: "LYKITT Gym Tank", price: 449, desc: "Breathable performance tank with LYKITT swoosh", colors: ["Black", "Grey Heather", "Navy", "Red"], sizes: ["XS", "S", "M", "L", "XL", "XXL"], category: "youth", gender: "boys", tag: "Gym", season: "sports", image: merchSportsTank },
+  { id: "my9", name: "LYKITT Joggers", price: 799, desc: "Tapered fit joggers with LYKITT embroidery at ankle", colors: ["Black", "Grey", "Navy", "Olive"], sizes: ["XS", "S", "M", "L", "XL", "XXL"], category: "youth", gender: "boys", tag: "Comfy", season: "sports", image: merchJoggers },
+  { id: "my10", name: "LYKITT Yoga Leggings", price: 699, desc: "High-waist yoga leggings with LYKITT side logo", colors: ["Black", "Wine", "Teal", "Charcoal"], sizes: ["XS", "S", "M", "L", "XL", "XXL"], category: "youth", gender: "girls", tag: "Active", season: "sports", image: merchJoggers },
+  { id: "my11", name: "LYKITT Running Tee", price: 499, desc: "Moisture-wicking running tee with reflective LYKITT logo", colors: ["Neon Green", "Black", "White", "Coral"], sizes: ["XS", "S", "M", "L", "XL", "XXL"], category: "youth", gender: "unisex", tag: "Run", season: "sports", image: merchSportsTank },
+  // All-season
+  { id: "my12", name: "LYKITT Chai Tumbler Pro", price: 499, desc: "Insulated stainless steel, 500ml, keeps hot 8hrs", colors: ["Matte Black", "Rose Gold", "Gradient Purple", "Steel"], sizes: ["500ml"], category: "youth", gender: "unisex", season: "allseason", image: merchTumbler },
+  { id: "my13", name: "LYKITT Crossbody Bag", price: 649, desc: "Compact crossbody with adjustable strap, multiple pockets", colors: ["Black", "Tan", "Sage", "Lavender"], sizes: ["One Size"], category: "youth", gender: "girls", tag: "Essential", season: "allseason", image: merchToteBag },
+  { id: "my14", name: "LYKITT Dad Cap", price: 349, desc: "Relaxed fit cap with embroidered LYKITT script", colors: ["Black", "Cream", "Sage", "Dusty Pink"], sizes: ["One Size"], category: "youth", gender: "unisex", tag: "Classic", season: "allseason", image: merchCap },
 
-  // ADULTS (25-45)
-  { id: "ma1", name: "LYKITT Executive Polo", price: 799, desc: "Premium polo with subtle LYKITT crest, office-ready", colors: ["White", "Navy", "Charcoal", "Burgundy"], sizes: ["S", "M", "L", "XL", "XXL"], category: "adults", gender: "men", tag: "Classic" },
-  { id: "ma2", name: "LYKITT Silk Scarf", price: 699, desc: "Luxury silk scarf with LYKITT paisley-chai pattern", colors: ["Rose", "Teal", "Gold", "Midnight"], category: "adults", gender: "women", tag: "Luxury" },
-  { id: "ma3", name: "LYKITT Thermal Travel Mug", price: 599, desc: "Leak-proof 450ml travel mug, premium matte finish", colors: ["Matte Black", "White Marble", "Rose Gold", "Midnight Blue"], category: "adults", gender: "unisex" },
-  { id: "ma4", name: "LYKITT Linen Shirt", price: 999, desc: "Breathable linen shirt with LYKITT monogram", colors: ["White", "Sky Blue", "Sage", "Peach"], sizes: ["S", "M", "L", "XL", "XXL"], category: "adults", gender: "men", tag: "Summer" },
-  { id: "ma5", name: "LYKITT Kurti Collection", price: 899, desc: "Handblock-print kurti with LYKITT motifs, Telangana-inspired", colors: ["Indigo", "Turmeric", "Pomegranate", "Ivory"], sizes: ["S", "M", "L", "XL"], category: "adults", gender: "women", tag: "Ethnic" },
-  { id: "ma6", name: "LYKITT Leather Wallet", price: 649, desc: "Genuine leather wallet with embossed LYKITT logo", colors: ["Brown", "Black", "Tan"], category: "adults", gender: "men" },
-  { id: "ma7", name: "LYKITT Canvas Weekender", price: 1299, desc: "Premium canvas + leather weekender bag", colors: ["Khaki", "Charcoal", "Navy"], category: "adults", gender: "unisex", tag: "Premium" },
-  { id: "ma8", name: "LYKITT Earrings Set", price: 449, desc: "3-pair set: chai cup studs, LYKITT hoops, Telangana motif drops", colors: ["Gold", "Silver", "Rose Gold"], category: "adults", gender: "women", tag: "Cute" },
+  // ============== ADULTS (25-45) ==============
+  // Summer
+  { id: "ma1", name: "LYKITT Executive Polo", price: 799, desc: "Premium polo with subtle LYKITT crest, office-ready", colors: ["White", "Navy", "Charcoal", "Burgundy"], sizes: ["S", "M", "L", "XL", "XXL", "3XL"], category: "adults", gender: "men", tag: "Classic", season: "summer", image: merchAdultPolo },
+  { id: "ma2", name: "LYKITT Linen Shirt", price: 999, desc: "Breathable linen shirt with LYKITT monogram", colors: ["White", "Sky Blue", "Sage", "Peach"], sizes: ["S", "M", "L", "XL", "XXL", "3XL"], category: "adults", gender: "men", tag: "Summer", season: "summer", image: merchAdultPolo },
+  { id: "ma3", name: "LYKITT Kurti Collection", price: 899, desc: "Handblock-print kurti with LYKITT motifs, Telangana-inspired", colors: ["Indigo", "Turmeric", "Pomegranate", "Ivory"], sizes: ["S", "M", "L", "XL", "XXL", "3XL"], category: "adults", gender: "women", tag: "Ethnic", season: "summer", image: merchKurti },
+  { id: "ma4", name: "LYKITT Chiffon Saree", price: 1499, desc: "Elegant chiffon saree with LYKITT embroidered border", colors: ["Rose", "Teal", "Ivory", "Midnight"], sizes: ["Free Size"], category: "adults", gender: "women", tag: "Luxury", season: "summer", image: merchKurti },
+  // Winter
+  { id: "ma5", name: "LYKITT Premium Overcoat", price: 2499, desc: "Wool-blend overcoat with LYKITT lining, boardroom-ready", colors: ["Charcoal", "Camel", "Navy", "Black"], sizes: ["S", "M", "L", "XL", "XXL", "3XL"], category: "adults", gender: "men", tag: "Premium", season: "winter", image: merchWinterJacket },
+  { id: "ma6", name: "LYKITT Cashmere Sweater", price: 1799, desc: "Soft cashmere pullover with LYKITT crest embroidery", colors: ["Cream", "Wine", "Navy", "Grey"], sizes: ["S", "M", "L", "XL", "XXL", "3XL"], category: "adults", gender: "women", tag: "Luxury", season: "winter", image: merchTeensHoodie },
+  { id: "ma7", name: "LYKITT Quilted Jacket", price: 1299, desc: "Diamond-quilted jacket with LYKITT patch, lightweight warmth", colors: ["Olive", "Black", "Navy", "Tan"], sizes: ["S", "M", "L", "XL", "XXL", "3XL"], category: "adults", gender: "unisex", tag: "Winter", season: "winter", image: merchWinterJacket },
+  { id: "ma8", name: "LYKITT Silk Scarf", price: 699, desc: "Luxury silk scarf with LYKITT paisley-chai pattern", colors: ["Rose", "Teal", "Gold", "Midnight"], sizes: ["One Size"], category: "adults", gender: "women", tag: "Luxury", season: "winter", image: merchKurti },
+  // Sports
+  { id: "ma9", name: "LYKITT Performance Polo", price: 899, desc: "Dry-fit performance polo with LYKITT sport crest", colors: ["White", "Navy", "Black", "Red"], sizes: ["S", "M", "L", "XL", "XXL", "3XL"], category: "adults", gender: "men", tag: "Golf", season: "sports", image: merchAdultPolo },
+  { id: "ma10", name: "LYKITT Active Leggings", price: 799, desc: "Sculpt high-rise leggings with LYKITT waistband logo", colors: ["Black", "Wine", "Navy", "Forest"], sizes: ["S", "M", "L", "XL", "XXL", "3XL"], category: "adults", gender: "women", tag: "Active", season: "sports", image: merchJoggers },
+  { id: "ma11", name: "LYKITT Track Suit Set", price: 1599, desc: "Full track suit with LYKITT embroidery, zip jacket + pants", colors: ["Black", "Navy", "Charcoal", "Olive"], sizes: ["S", "M", "L", "XL", "XXL", "3XL"], category: "adults", gender: "men", tag: "Sports", season: "sports", image: merchJoggers },
+  { id: "ma12", name: "LYKITT Sports Tank", price: 549, desc: "Breathable racerback tank with LYKITT logo", colors: ["Black", "Pink", "Teal", "Grey"], sizes: ["S", "M", "L", "XL", "XXL", "3XL"], category: "adults", gender: "women", tag: "Active", season: "sports", image: merchSportsTank },
+  // All-season
+  { id: "ma13", name: "LYKITT Thermal Travel Mug", price: 599, desc: "Leak-proof 450ml travel mug, premium matte finish", colors: ["Matte Black", "White Marble", "Rose Gold", "Midnight Blue"], sizes: ["450ml"], category: "adults", gender: "unisex", season: "allseason", image: merchTumbler },
+  { id: "ma14", name: "LYKITT Leather Wallet", price: 649, desc: "Genuine leather wallet with embossed LYKITT logo", colors: ["Brown", "Black", "Tan", "Navy"], sizes: ["One Size"], category: "adults", gender: "men", season: "allseason", image: merchToteBag },
+  { id: "ma15", name: "LYKITT Canvas Weekender", price: 1299, desc: "Premium canvas + leather weekender bag", colors: ["Khaki", "Charcoal", "Navy", "Tan"], sizes: ["One Size"], category: "adults", gender: "unisex", tag: "Premium", season: "allseason", image: merchToteBag },
+  { id: "ma16", name: "LYKITT Earrings Set", price: 449, desc: "3-pair set: chai cup studs, LYKITT hoops, Telangana motif drops", colors: ["Gold", "Silver", "Rose Gold"], sizes: ["One Size"], category: "adults", gender: "women", tag: "Cute", season: "allseason", image: merchTumbler },
 ];
 
 export const snackPacks = [
