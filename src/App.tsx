@@ -45,6 +45,7 @@ const App = () => (
             <Route path="/air/gift-hampers" element={<AirGiftHampers />} />
             <Route path="/air/party-packs" element={<AirPartyPacks />} />
             <Route path="/air/corporate" element={<AirCorporate />} />
+            <Route path="/air/subscriptions" element={<AirSubscriptions />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>
