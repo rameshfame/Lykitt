@@ -116,7 +116,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     id: "t2",
-    name: "Ravi Kumar",
+    name: "Ravi Kumar Yadav",
     role: "Software Engineer",
     location: "Warangal",
     rating: 5,
