@@ -203,6 +203,11 @@ const AirGiftBuilder = () => {
           {step === 3 && (
             <div className="max-w-2xl mx-auto">
               <h2 className="text-2xl font-bold mb-6 text-center"><Gift className="inline h-6 w-6 mr-2" />Your Custom Box</h2>
+              <GiftBoxPreview
+                selectedProducts={selectedProducts}
+                packaging={packaging}
+                colorTheme={colorTheme}
+              />
               <Card variant="elevated">
                 <CardContent className="p-6 space-y-4">
                   <div>
