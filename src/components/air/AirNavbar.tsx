@@ -9,11 +9,11 @@ import logo from "@/assets/lykitt-logo.png";
 
 const airNavLinks = [
   { name: "Home", path: "/air" },
-  { name: "Gift Hampers", path: "/air#gift-hampers" },
+  { name: "Gift Hampers", path: "/air/gift-hampers" },
   { name: "Subscriptions", path: "/air#subscriptions" },
   { name: "Merch Store", path: "/air/merch" },
-  { name: "Party Packs", path: "/air#party-packs" },
-  { name: "Corporate", path: "/air#corporate" },
+  { name: "Party Packs", path: "/air/party-packs" },
+  { name: "Corporate", path: "/air/corporate" },
   { name: "Rewards", path: "/air/rewards" },
 ];
 
