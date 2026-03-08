@@ -213,7 +213,100 @@ const MerchCard = ({ item }: MerchCardProps) => {
           </Button>
         </div>
       </CardContent>
-    </Card>
+      </Card>
+
+      {/* Zoom Dialog */}
+      <Dialog open={zoomOpen} onOpenChange={setZoomOpen}>
+        <DialogContent className="max-w-3xl w-[95vw] max-h-[90vh] p-0 overflow-hidden">
+          <DialogTitle className="sr-only">{item.name} - Detailed View</DialogTitle>
+          <DialogDescription className="sr-only">Zoom and pan to inspect {item.name} in detail</DialogDescription>
+          <div className="flex flex-col">
+            {/* Controls */}
+            <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-muted/30">
+              <div className="flex items-center gap-2">
+                <h3 className="font-bold text-sm">{item.name}</h3>
+                <Badge className="text-[10px] bg-primary/10 text-primary border-none">{activeColor}</Badge>
+              </div>
+              <div className="flex items-center gap-1">
+                <Button variant="outline" size="icon" className="h-8 w-8" onClick={handleZoomOut} disabled={zoomLevel <= 0.5}>
+                  <ZoomOut className="h-4 w-4" />
+                </Button>
+                <span className="text-xs font-medium w-12 text-center text-muted-foreground">{Math.round(zoomLevel * 100)}%</span>
+                <Button variant="outline" size="icon" className="h-8 w-8" onClick={handleZoomIn} disabled={zoomLevel >= 4}>
+                  <ZoomIn className="h-4 w-4" />
+                </Button>
+                <Button variant="outline" size="icon" className="h-8 w-8 ml-1" onClick={handleReset}>
+                  <RotateCcw className="h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+            {/* Image area */}
+            <div
+              className="relative w-full h-[60vh] bg-muted/20 overflow-hidden select-none"
+              style={{ cursor: zoomLevel > 1 ? "grab" : "zoom-in" }}
+              onMouseDown={handleMouseDown}
+              onMouseMove={handleMouseMove}
+              onMouseUp={handleMouseUp}
+              onMouseLeave={handleMouseUp}
+              onClick={() => { if (zoomLevel === 1) handleZoomIn(); }}
+              onWheel={(e) => { e.preventDefault(); e.deltaY < 0 ? handleZoomIn() : handleZoomOut(); }}
+            >
+              <div
+                className="w-full h-full flex items-center justify-center transition-transform duration-150"
+                style={{
+                  transform: `scale(${zoomLevel}) translate(${pan.x / zoomLevel}px, ${pan.y / zoomLevel}px)`,
+                }}
+              >
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="max-w-full max-h-full object-contain pointer-events-none"
+                  style={showTint ? { filter: "grayscale(0.3) brightness(0.95)" } : undefined}
+                  draggable={false}
+                />
+                {showTint && (
+                  <div
+                    className="absolute inset-0 mix-blend-color opacity-40 pointer-events-none"
+                    style={{ backgroundColor: colorHex }}
+                  />
+                )}
+              </div>
+            </div>
+            {/* Color swatches in dialog */}
+            {item.colors.length > 1 && (
+              <div className="flex items-center gap-2 px-4 py-3 border-t border-border bg-muted/30">
+                <span className="text-xs text-muted-foreground">Color:</span>
+                <div className="flex flex-wrap gap-1.5">
+                  {item.colors.map((c, idx) => {
+                    const hex = getColorHex(c);
+                    return (
+                      <button
+                        key={c}
+                        onClick={() => setSelectedColor(idx)}
+                        title={c}
+                        className={`relative w-6 h-6 rounded-full border-2 transition-all duration-200 hover:scale-110 ${
+                          selectedColor === idx
+                            ? "border-primary ring-2 ring-primary/30 scale-110"
+                            : "border-border hover:border-primary/50"
+                        }`}
+                        style={{ backgroundColor: hex || "#ccc" }}
+                      >
+                        {selectedColor === idx && (
+                          <span className="absolute inset-0 flex items-center justify-center">
+                            <span className="w-2 h-2 rounded-full" style={{ backgroundColor: hex && isLightColor(hex) ? "#000" : "#fff" }} />
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+                <span className="text-xs font-medium ml-1">{activeColor}</span>
+              </div>
+            )}
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
   );
 };
 
