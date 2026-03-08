@@ -1,4 +1,6 @@
 import merchKidsTee from "@/assets/merch-kids-tee.png";
+import merchLeatherWallet from "@/assets/merch-leather-wallet.png";
+import merchCanvasWeekender from "@/assets/merch-canvas-weekender.png";
 import merchTeensHoodie from "@/assets/merch-teens-hoodie.png";
 import merchAdultPolo from "@/assets/merch-adult-polo.png";
 import merchToteBag from "@/assets/merch-tote-bag.png";
