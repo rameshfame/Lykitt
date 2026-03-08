@@ -22,6 +22,13 @@ import merchGogglesFashion from "@/assets/merch-goggles-fashion.png";
 import merchGogglesSwim from "@/assets/merch-goggles-swim.png";
 import merchGogglesNight from "@/assets/merch-goggles-night.png";
 import merchGogglesSunprotect from "@/assets/merch-goggles-sunprotect.png";
+import merchYogaLeggings from "@/assets/merch-yoga-leggings.png";
+import merchJoggersNew from "@/assets/merch-joggers-new.png";
+import merchLinenShorts from "@/assets/merch-linen-shorts.png";
+import snackPackClassics from "@/assets/snack-pack-classics.png";
+import snackPackSpice from "@/assets/snack-pack-spice.png";
+import snackPackFestival from "@/assets/snack-pack-festival.png";
+import snackPackMini from "@/assets/snack-pack-mini.png";
 
 export type SeasonType = "summer" | "winter" | "sports" | "allseason";
 
