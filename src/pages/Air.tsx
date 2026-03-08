@@ -67,7 +67,7 @@ const Air = () => {
           <div className="flex flex-wrap justify-center gap-4 md:gap-8">
             {[
               { icon: Gift, label: "Gift Hampers", href: "/air/gift-hampers" },
-              { icon: Package, label: "Subscriptions", anchor: "subscriptions" },
+              { icon: Package, label: "Subscriptions", href: "/air/subscriptions" },
               { icon: ShoppingBag, label: "Merchandise", href: "/air/merch" },
               { icon: PartyPopper, label: "Party Packs", href: "/air/party-packs" },
               { icon: Building2, label: "Corporate", href: "/air/corporate" },
