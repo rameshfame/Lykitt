@@ -18,6 +18,7 @@ import AirMerch from "./pages/AirMerch";
 import AirGiftHampers from "./pages/AirGiftHampers";
 import AirPartyPacks from "./pages/AirPartyPacks";
 import AirCorporate from "./pages/AirCorporate";
+import AirSubscriptions from "./pages/AirSubscriptions";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
