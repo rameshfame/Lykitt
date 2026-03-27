@@ -142,8 +142,14 @@ const AirGiftBuilder = () => {
 
           {/* Step 1: Packaging */}
           {step === 1 && (
-            <div className="max-w-3xl mx-auto">
+            <div className="max-w-4xl mx-auto">
               <h2 className="text-2xl font-bold mb-6 text-center"><Box className="inline h-6 w-6 mr-2" />Choose Your Packaging</h2>
+              {/* Live 3D Preview */}
+              <GiftBoxPreview
+                selectedProducts={selectedProducts}
+                packaging={packaging}
+                colorTheme={colorTheme}
+              />
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {packagingOptions.map((pkg) => (
                   <Card key={pkg.id} hover className={`cursor-pointer ${packaging === pkg.id ? "ring-2 ring-primary" : ""}`} onClick={() => setPackaging(pkg.id)}>
