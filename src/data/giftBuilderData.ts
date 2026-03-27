@@ -20,6 +20,40 @@ import waterBottle500 from "@/assets/water-bottle-500ml.png";
 import brandedCup from "@/assets/branded-coffee-cup.png";
 import toteBag from "@/assets/merch-tote-bag.png";
 import teaCans from "@/assets/tea-cans-collection.png";
+import merchTumbler from "@/assets/merch-tumbler.png";
+import merchKidsTee from "@/assets/merch-kids-tee.png";
+import merchTeensHoodie from "@/assets/merch-teens-hoodie.png";
+import merchAdultPolo from "@/assets/merch-adult-polo.png";
+import merchCap from "@/assets/merch-cap.png";
+import merchCropTop from "@/assets/merch-crop-top.png";
+import merchSportsTank from "@/assets/merch-sports-tank.png";
+import merchWinterJacket from "@/assets/merch-winter-jacket.png";
+import merchKurti from "@/assets/merch-kurti.png";
+import merchKidsBackpack from "@/assets/merch-kids-backpack.png";
+import merchJoggers from "@/assets/merch-joggers.png";
+import merchCargoShorts from "@/assets/merch-cargo-shorts.png";
+import merchSportsShorts from "@/assets/merch-sports-shorts.png";
+import merchSportLeggings from "@/assets/merch-sport-leggings.png";
+import merchFloralDress from "@/assets/merch-floral-dress.png";
+import merchDinoTee from "@/assets/merch-dino-tee.png";
+import merchRainbowTee from "@/assets/merch-rainbow-tee.png";
+import merchBeachShorts from "@/assets/merch-beach-shorts.png";
+import merchTrackPants from "@/assets/merch-track-pants.png";
+import merchTracksuitSet from "@/assets/merch-tracksuit-set.png";
+import merchActiveLeggings from "@/assets/merch-active-leggings.png";
+import merchSilkScarf from "@/assets/merch-silk-scarf.png";
+import merchChiffonSaree from "@/assets/merch-chiffon-saree.png";
+import merchLeatherWallet from "@/assets/merch-leather-wallet.png";
+import merchCanvasWeekender from "@/assets/merch-canvas-weekender.png";
+import merchYogaLeggings from "@/assets/merch-yoga-leggings.png";
+import merchLinenShorts from "@/assets/merch-linen-shorts.png";
+import merchJoggersNew from "@/assets/merch-joggers-new.png";
+import merchGogglesKids from "@/assets/merch-goggles-kids.png";
+import merchGogglesSport from "@/assets/merch-goggles-sport.png";
+import merchGogglesFashion from "@/assets/merch-goggles-fashion.png";
+import merchGogglesSwim from "@/assets/merch-goggles-swim.png";
+import merchGogglesNight from "@/assets/merch-goggles-night.png";
+import merchGogglesSunprotect from "@/assets/merch-goggles-sunprotect.png";
 
 export interface BuilderProduct {
   id: string;
@@ -73,10 +107,44 @@ export const builderProducts: BuilderProduct[] = [
   { id: "bp23", name: "Pomegranate Juice 300ml", price: 99, category: "drinks", image: juicePomegranate },
   { id: "bp24", name: "Water Plus+ 500ml", price: 30, category: "drinks", image: waterBottle500 },
 
-  // Merch
-  { id: "bp25", name: "LYKITT Mug", price: 249, category: "merch", image: brandedCup },
-  { id: "bp26", name: "LYKITT Sticker Pack", price: 149, category: "merch", image: brandedCup },
+  // Merch - Accessories & Drinkware
+  { id: "bp25", name: "LYKITT Mug", price: 249, category: "merch", image: merchTumbler },
+  { id: "bp26", name: "LYKITT Sticker Pack", price: 149, category: "merch", image: merchKidsBackpack },
   { id: "bp27", name: "LYKITT Tote Bag", price: 249, category: "merch", image: toteBag },
+  { id: "bp28", name: "LYKITT Chai Tumbler Pro", price: 499, category: "merch", image: merchTumbler },
+  { id: "bp29", name: "LYKITT Cap", price: 349, category: "merch", image: merchCap },
+  { id: "bp30", name: "LYKITT Kids Backpack", price: 449, category: "merch", image: merchKidsBackpack },
+  { id: "bp31", name: "LYKITT Leather Wallet", price: 649, category: "merch", image: merchLeatherWallet },
+  { id: "bp32", name: "LYKITT Canvas Weekender", price: 1299, category: "merch", image: merchCanvasWeekender },
+  // Merch - Apparel
+  { id: "bp33", name: "LYKITT Rainbow Tee", price: 349, category: "merch", image: merchRainbowTee },
+  { id: "bp34", name: "LYKITT Dino Explorer Tee", price: 349, category: "merch", image: merchDinoTee },
+  { id: "bp35", name: "LYKITT Crop Top", price: 449, category: "merch", image: merchCropTop },
+  { id: "bp36", name: "LYKITT Adult Polo", price: 799, category: "merch", image: merchAdultPolo },
+  { id: "bp37", name: "LYKITT Teens Hoodie", price: 899, category: "merch", image: merchTeensHoodie },
+  { id: "bp38", name: "LYKITT Winter Jacket", price: 799, category: "merch", image: merchWinterJacket },
+  { id: "bp39", name: "LYKITT Kurti", price: 899, category: "merch", image: merchKurti },
+  { id: "bp40", name: "LYKITT Floral Dress", price: 499, category: "merch", image: merchFloralDress },
+  { id: "bp41", name: "LYKITT Sports Tank", price: 549, category: "merch", image: merchSportsTank },
+  { id: "bp42", name: "LYKITT Joggers", price: 799, category: "merch", image: merchJoggers },
+  { id: "bp43", name: "LYKITT Track Pants", price: 649, category: "merch", image: merchTrackPants },
+  { id: "bp44", name: "LYKITT Tracksuit Set", price: 1599, category: "merch", image: merchTracksuitSet },
+  { id: "bp45", name: "LYKITT Beach Shorts", price: 449, category: "merch", image: merchBeachShorts },
+  { id: "bp46", name: "LYKITT Cargo Shorts", price: 399, category: "merch", image: merchCargoShorts },
+  { id: "bp47", name: "LYKITT Linen Shorts", price: 549, category: "merch", image: merchLinenShorts },
+  { id: "bp48", name: "LYKITT Sports Shorts", price: 299, category: "merch", image: merchSportsShorts },
+  { id: "bp49", name: "LYKITT Active Leggings", price: 799, category: "merch", image: merchActiveLeggings },
+  { id: "bp50", name: "LYKITT Yoga Leggings", price: 699, category: "merch", image: merchYogaLeggings },
+  { id: "bp51", name: "LYKITT Sport Leggings", price: 399, category: "merch", image: merchSportLeggings },
+  { id: "bp52", name: "LYKITT Silk Scarf", price: 699, category: "merch", image: merchSilkScarf },
+  { id: "bp53", name: "LYKITT Chiffon Saree", price: 1499, category: "merch", image: merchChiffonSaree },
+  // Merch - Eyewear
+  { id: "bp54", name: "LYKITT Kids Shades", price: 299, category: "merch", image: merchGogglesKids },
+  { id: "bp55", name: "LYKITT Sport Goggles", price: 499, category: "merch", image: merchGogglesSport },
+  { id: "bp56", name: "LYKITT Fashion Sunglasses", price: 599, category: "merch", image: merchGogglesFashion },
+  { id: "bp57", name: "LYKITT Swim Goggles", price: 349, category: "merch", image: merchGogglesSwim },
+  { id: "bp58", name: "LYKITT Night Vision", price: 449, category: "merch", image: merchGogglesNight },
+  { id: "bp59", name: "LYKITT Sun Protection", price: 549, category: "merch", image: merchGogglesSunprotect },
 ];
 
 export const packagingOptions = [
