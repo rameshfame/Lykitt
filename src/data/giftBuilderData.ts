@@ -73,7 +73,7 @@ export const builderCategories = [
   { id: "snacks", label: "Telangana Snacks", emoji: "🍘", color: "from-red-50 to-orange-50" },
   { id: "cookies", label: "Cookies & Bakes", emoji: "🍪", color: "from-yellow-50 to-amber-50" },
   { id: "icecream", label: "Ice Creams", emoji: "🍨", color: "from-pink-50 to-purple-50" },
-  { id: "drinks", label: "Cold Drinks", emoji: "🧃", color: "from-green-50 to-teal-50" },
+  { id: "drinks", label: "Cold Beverages", emoji: "🧃", color: "from-green-50 to-teal-50" },
   { id: "merch", label: "Merchandise", emoji: "👕", color: "from-blue-50 to-indigo-50" },
 ];
 
