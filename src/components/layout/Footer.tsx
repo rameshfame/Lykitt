@@ -26,7 +26,7 @@ export function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-1">
             <Link to="/" className="inline-block mb-4">
-              <img src={logo} alt="LYKITT" className="h-12 w-auto brightness-0 invert" />
+              <img src={logo} alt="LYKITT" className="h-14 w-auto drop-shadow-lg" />
             </Link>
             <p className="text-background/70 text-sm mb-6 max-w-xs">
               Your favorite youth chai hangout. Sip authentic flavors, munch on Telangana snacks, and vibe with your crew.
