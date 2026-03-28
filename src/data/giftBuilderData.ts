@@ -54,6 +54,11 @@ import merchGogglesFashion from "@/assets/merch-goggles-fashion.png";
 import merchGogglesSwim from "@/assets/merch-goggles-swim.png";
 import merchGogglesNight from "@/assets/merch-goggles-night.png";
 import merchGogglesSunprotect from "@/assets/merch-goggles-sunprotect.png";
+import merchStickerPack from "@/assets/merch-sticker-pack.png";
+import merchKeychain from "@/assets/merch-keychain.png";
+import merchMensWallet from "@/assets/merch-mens-wallet.png";
+import merchHandbag from "@/assets/merch-handbag.png";
+import merchWristband from "@/assets/merch-wristband.png";
 
 export interface BuilderProduct {
   id: string;
@@ -109,7 +114,7 @@ export const builderProducts: BuilderProduct[] = [
 
   // Merch - Accessories & Drinkware
   { id: "bp25", name: "LYKITT Mug", price: 249, category: "merch", image: merchTumbler },
-  { id: "bp26", name: "LYKITT Sticker Pack", price: 149, category: "merch", image: merchKidsBackpack },
+  { id: "bp26", name: "LYKITT Sticker Pack", price: 149, category: "merch", image: merchStickerPack },
   { id: "bp27", name: "LYKITT Tote Bag", price: 249, category: "merch", image: toteBag },
   { id: "bp28", name: "LYKITT Chai Tumbler Pro", price: 499, category: "merch", image: merchTumbler },
   { id: "bp29", name: "LYKITT Cap", price: 349, category: "merch", image: merchCap },
@@ -145,6 +150,29 @@ export const builderProducts: BuilderProduct[] = [
   { id: "bp57", name: "LYKITT Swim Goggles", price: 349, category: "merch", image: merchGogglesSwim },
   { id: "bp58", name: "LYKITT Night Vision", price: 449, category: "merch", image: merchGogglesNight },
   { id: "bp59", name: "LYKITT Sun Protection", price: 549, category: "merch", image: merchGogglesSunprotect },
+  // Merch - Keychains
+  { id: "bp60", name: "LYKITT Fun Keychain", price: 149, category: "merch", image: merchKeychain },
+  { id: "bp61", name: "LYKITT Leather Keychain", price: 249, category: "merch", image: merchKeychain },
+  { id: "bp62", name: "LYKITT Carabiner Keychain", price: 299, category: "merch", image: merchKeychain },
+  { id: "bp63", name: "LYKITT Luxe Keychain", price: 349, category: "merch", image: merchKeychain },
+  // Merch - Wallets
+  { id: "bp64", name: "LYKITT Slim Card Wallet", price: 399, category: "merch", image: merchMensWallet },
+  { id: "bp65", name: "LYKITT Bifold Wallet", price: 549, category: "merch", image: merchMensWallet },
+  { id: "bp66", name: "LYKITT Travel Wallet", price: 699, category: "merch", image: merchMensWallet },
+  { id: "bp67", name: "LYKITT Executive Wallet", price: 899, category: "merch", image: merchMensWallet },
+  // Merch - Handbags
+  { id: "bp68", name: "LYKITT Mini Sling Bag", price: 349, category: "merch", image: merchHandbag },
+  { id: "bp69", name: "LYKITT Crossbody Sling", price: 499, category: "merch", image: merchHandbag },
+  { id: "bp70", name: "LYKITT Tote Handbag", price: 699, category: "merch", image: merchHandbag },
+  { id: "bp71", name: "LYKITT Premium Handbag", price: 1299, category: "merch", image: merchHandbag },
+  { id: "bp72", name: "LYKITT Work Tote", price: 999, category: "merch", image: merchHandbag },
+  // Merch - Wristbands
+  { id: "bp73", name: "LYKITT Fun Band", price: 99, category: "merch", image: merchWristband },
+  { id: "bp74", name: "LYKITT Vibe Band", price: 149, category: "merch", image: merchWristband },
+  { id: "bp75", name: "LYKITT Sport Band", price: 199, category: "merch", image: merchWristband },
+  { id: "bp76", name: "LYKITT Leather Band", price: 349, category: "merch", image: merchWristband },
+  { id: "bp77", name: "LYKITT Elegance Band", price: 499, category: "merch", image: merchWristband },
+  { id: "bp78", name: "LYKITT Executive Band", price: 449, category: "merch", image: merchWristband },
 ];
 
 export const packagingOptions = [
