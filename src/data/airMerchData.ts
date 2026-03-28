@@ -37,6 +37,11 @@ import merchTracksuitSet from "@/assets/merch-tracksuit-set.png";
 import merchActiveLeggings from "@/assets/merch-active-leggings.png";
 import merchSilkScarf from "@/assets/merch-silk-scarf.png";
 import merchChiffonSaree from "@/assets/merch-chiffon-saree.png";
+import merchStickerPack from "@/assets/merch-sticker-pack.png";
+import merchKeychain from "@/assets/merch-keychain.png";
+import merchMensWallet from "@/assets/merch-mens-wallet.png";
+import merchHandbag from "@/assets/merch-handbag.png";
+import merchWristband from "@/assets/merch-wristband.png";
 
 export type SeasonType = "summer" | "winter" | "sports" | "allseason";
 
@@ -191,6 +196,42 @@ export const merchItems: MerchItem[] = [
   { id: "ga6", name: "LYKITT Night Drive Pro", price: 699, desc: "Premium anti-glare night driving glasses, TAC polarized yellow lens", colors: ["Matte Black", "Gunmetal", "Titanium", "Carbon Fiber"], sizes: ["One Size"], category: "adults", gender: "unisex", tag: "Night Vision", season: "allseason", image: merchGogglesNight },
   { id: "ga7", name: "LYKITT Ultra UV Shield", price: 849, desc: "Maximum UV400 protection, photochromic lenses adapt to light", colors: ["Black", "Tortoise", "Navy", "Champagne"], sizes: ["One Size"], category: "adults", gender: "unisex", tag: "Sun Protect", season: "allseason", image: merchGogglesSunprotect },
   { id: "ga8", name: "LYKITT Kids Splash Guard", price: 399, desc: "Family swim goggles set — great for pool time with kids", colors: ["Aqua/Clear", "Pink/White", "Blue/Yellow", "Green/Orange"], sizes: ["Kids S", "Kids M", "Adult"], category: "adults", gender: "unisex", tag: "Family Swim", season: "sports", image: merchGogglesSwim },
+
+  // ============== KEYCHAINS ==============
+  { id: "kc1", name: "LYKITT Fun Keychain", price: 149, desc: "Colorful rubber keychain with LYKITT chai cup charm", colors: ["Pink", "Blue", "Green", "Yellow"], sizes: ["One Size"], category: "kids", gender: "unisex", tag: "Fun", season: "allseason", image: merchKeychain },
+  { id: "kc2", name: "LYKITT Emoji Keychain", price: 129, desc: "Cute emoji-style LYKITT branded keychain for kids", colors: ["Rainbow", "Neon", "Pastel", "Gold"], sizes: ["One Size"], category: "kids", gender: "unisex", tag: "Cute", season: "allseason", image: merchKeychain },
+  { id: "kc3", name: "LYKITT Street Keychain", price: 199, desc: "Trendy leather-strap keychain with LYKITT metal tag", colors: ["Black", "Red", "Teal", "Purple"], sizes: ["One Size"], category: "teens", gender: "boys", tag: "Cool", season: "allseason", image: merchKeychain },
+  { id: "kc4", name: "LYKITT Charm Keychain", price: 199, desc: "Delicate charm keychain with LYKITT crystal pendant", colors: ["Rose Gold", "Silver", "Gold", "Pink"], sizes: ["One Size"], category: "teens", gender: "girls", tag: "Trendy", season: "allseason", image: merchKeychain },
+  { id: "kc5", name: "LYKITT Leather Keychain", price: 249, desc: "Premium leather loop keychain with LYKITT embossing", colors: ["Brown", "Black", "Tan", "Navy"], sizes: ["One Size"], category: "youth", gender: "unisex", tag: "Premium", season: "allseason", image: merchKeychain },
+  { id: "kc6", name: "LYKITT Carabiner Keychain", price: 299, desc: "Rugged carabiner keychain with LYKITT engraved logo", colors: ["Matte Black", "Gunmetal", "Gold", "Silver"], sizes: ["One Size"], category: "adults", gender: "men", tag: "Classic", season: "allseason", image: merchKeychain },
+  { id: "kc7", name: "LYKITT Luxe Keychain", price: 349, desc: "Premium metal keychain with LYKITT monogram, gift-boxed", colors: ["Gold", "Silver", "Rose Gold", "Platinum"], sizes: ["One Size"], category: "adults", gender: "women", tag: "Luxury", season: "allseason", image: merchKeychain },
+
+  // ============== MEN'S WALLETS ==============
+  { id: "mw1", name: "LYKITT Slim Card Wallet", price: 399, desc: "Slim card holder wallet with LYKITT branding for teens", colors: ["Black", "Navy", "Grey", "Olive"], sizes: ["One Size"], category: "teens", gender: "boys", tag: "Essential", season: "allseason", image: merchMensWallet },
+  { id: "mw2", name: "LYKITT Bifold Wallet", price: 549, desc: "Classic bifold wallet with LYKITT embossed logo", colors: ["Brown", "Black", "Tan", "Navy"], sizes: ["One Size"], category: "youth", gender: "boys", tag: "Premium", season: "allseason", image: merchMensWallet },
+  { id: "mw3", name: "LYKITT Travel Wallet", price: 699, desc: "Multi-slot travel wallet with RFID blocking, LYKITT branded", colors: ["Black", "Brown", "Charcoal", "Burgundy"], sizes: ["One Size"], category: "adults", gender: "men", tag: "Travel", season: "allseason", image: merchMensWallet },
+  { id: "mw4", name: "LYKITT Executive Wallet", price: 899, desc: "Premium genuine leather executive wallet, LYKITT gold emboss", colors: ["Brown", "Black", "Tan", "Navy"], sizes: ["One Size"], category: "adults", gender: "men", tag: "Luxury", season: "allseason", image: merchMensWallet },
+
+  // ============== GIRLS TRENDY HANDBAGS ==============
+  { id: "hb1", name: "LYKITT Mini Sling Bag", price: 349, desc: "Cute mini sling bag with LYKITT patches for little girls", colors: ["Pink", "Lavender", "Mint", "Coral"], sizes: ["One Size"], category: "kids", gender: "girls", tag: "Cute", season: "allseason", image: merchHandbag },
+  { id: "hb2", name: "LYKITT Sparkle Purse", price: 299, desc: "Glitter crossbody purse with LYKITT charm, kid-friendly", colors: ["Pink Glitter", "Silver Glitter", "Gold Glitter", "Purple Glitter"], sizes: ["One Size"], category: "kids", gender: "girls", tag: "Sparkle", season: "allseason", image: merchHandbag },
+  { id: "hb3", name: "LYKITT Crossbody Sling", price: 499, desc: "Trendy crossbody sling bag with LYKITT logo plate", colors: ["Blush", "Sage", "Lilac", "Cream"], sizes: ["One Size"], category: "teens", gender: "girls", tag: "Trending", season: "allseason", image: merchHandbag },
+  { id: "hb4", name: "LYKITT Bucket Bag", price: 549, desc: "Stylish bucket handbag with drawstring & LYKITT tag", colors: ["Black", "Tan", "Pink", "White"], sizes: ["One Size"], category: "teens", gender: "girls", tag: "Fashion", season: "allseason", image: merchHandbag },
+  { id: "hb5", name: "LYKITT Tote Handbag", price: 699, desc: "Spacious vegan leather tote with LYKITT branded lining", colors: ["Blush", "Sage", "Cream", "Black"], sizes: ["One Size"], category: "youth", gender: "girls", tag: "Essential", season: "allseason", image: merchHandbag },
+  { id: "hb6", name: "LYKITT Clutch Purse", price: 599, desc: "Elegant evening clutch with LYKITT gold clasp detail", colors: ["Gold", "Silver", "Black", "Rose"], sizes: ["One Size"], category: "youth", gender: "girls", tag: "Glam", season: "allseason", image: merchHandbag },
+  { id: "hb7", name: "LYKITT Premium Handbag", price: 1299, desc: "Luxury structured handbag with LYKITT signature hardware", colors: ["Tan", "Black", "Burgundy", "Cream"], sizes: ["One Size"], category: "adults", gender: "women", tag: "Luxury", season: "allseason", image: merchHandbag },
+  { id: "hb8", name: "LYKITT Work Tote", price: 999, desc: "Professional tote bag with laptop compartment, LYKITT monogram", colors: ["Black", "Navy", "Brown", "Grey"], sizes: ["One Size"], category: "adults", gender: "women", tag: "Professional", season: "allseason", image: merchHandbag },
+
+  // ============== TRENDY WRISTBANDS ==============
+  { id: "wb1", name: "LYKITT Fun Band Kids", price: 99, desc: "Colorful silicone wristband with LYKITT logo, set of 3", colors: ["Rainbow Pack", "Neon Pack", "Pastel Pack", "Glitter Pack"], sizes: ["Kids"], category: "kids", gender: "unisex", tag: "Fun", season: "allseason", image: merchWristband },
+  { id: "wb2", name: "LYKITT Glow Band", price: 149, desc: "Glow-in-the-dark LYKITT wristband, super cool for parties", colors: ["Green Glow", "Blue Glow", "Pink Glow", "Orange Glow"], sizes: ["Kids", "Teens"], category: "kids", gender: "unisex", tag: "Cool", season: "allseason", image: merchWristband },
+  { id: "wb3", name: "LYKITT Vibe Band", price: 149, desc: "Trendy fabric wristband with LYKITT woven text", colors: ["Black", "Neon Green", "Electric Blue", "Hot Pink"], sizes: ["One Size"], category: "teens", gender: "boys", tag: "Street", season: "allseason", image: merchWristband },
+  { id: "wb4", name: "LYKITT Charm Band", price: 199, desc: "Braided friendship band with LYKITT tea-cup charm", colors: ["Rose", "Lavender", "Mint", "Gold"], sizes: ["One Size"], category: "teens", gender: "girls", tag: "Friendship", season: "allseason", image: merchWristband },
+  { id: "wb5", name: "LYKITT Sport Band", price: 199, desc: "Sweat-proof silicone sport band with LYKITT emboss", colors: ["Black", "Grey", "Navy", "Red"], sizes: ["S", "M", "L"], category: "youth", gender: "unisex", tag: "Active", season: "sports", image: merchWristband },
+  { id: "wb6", name: "LYKITT Leather Band", price: 349, desc: "Premium leather wristband with LYKITT snap button", colors: ["Brown", "Black", "Tan", "Burgundy"], sizes: ["S", "M", "L"], category: "youth", gender: "boys", tag: "Premium", season: "allseason", image: merchWristband },
+  { id: "wb7", name: "LYKITT Beaded Band", price: 299, desc: "Handcrafted beaded bracelet with LYKITT metal tag", colors: ["Turquoise", "Rose Quartz", "Onyx", "Pearl"], sizes: ["One Size"], category: "youth", gender: "girls", tag: "Boho", season: "allseason", image: merchWristband },
+  { id: "wb8", name: "LYKITT Executive Band", price: 449, desc: "Stainless steel cuff bracelet with LYKITT engraving", colors: ["Silver", "Gold", "Rose Gold", "Gunmetal"], sizes: ["S", "M", "L"], category: "adults", gender: "men", tag: "Classic", season: "allseason", image: merchWristband },
+  { id: "wb9", name: "LYKITT Elegance Band", price: 499, desc: "Delicate chain bracelet with LYKITT charm pendant", colors: ["Gold", "Rose Gold", "Silver", "Platinum"], sizes: ["One Size"], category: "adults", gender: "women", tag: "Elegant", season: "allseason", image: merchWristband },
 ];
 
 export interface SnackPack {
