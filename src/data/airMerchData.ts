@@ -37,6 +37,11 @@ import merchTracksuitSet from "@/assets/merch-tracksuit-set.png";
 import merchActiveLeggings from "@/assets/merch-active-leggings.png";
 import merchSilkScarf from "@/assets/merch-silk-scarf.png";
 import merchChiffonSaree from "@/assets/merch-chiffon-saree.png";
+import merchStickerPack from "@/assets/merch-sticker-pack.png";
+import merchKeychain from "@/assets/merch-keychain.png";
+import merchMensWallet from "@/assets/merch-mens-wallet.png";
+import merchHandbag from "@/assets/merch-handbag.png";
+import merchWristband from "@/assets/merch-wristband.png";
 
 export type SeasonType = "summer" | "winter" | "sports" | "allseason";
 
