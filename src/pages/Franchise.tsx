@@ -103,6 +103,13 @@ const benefits = [
   { icon: Star, title: "Local Flavors", description: "Telangana snacks = unique edge" },
 ];
 
+const modelInvestmentMap: Record<string, string> = {
+  "LYKITT Kiosk": "₹1-3 Lakhs",
+  "LYKITT Express": "₹3-5 Lakhs",
+  "LYKITT Café Lounge": "₹5-10 Lakhs",
+  "LYKITT Campus Cart": "₹1-3 Lakhs",
+};
+
 const Franchise = () => {
   const location = useLocation();
   const { toast } = useToast();
@@ -131,6 +138,18 @@ const Franchise = () => {
       }
     }
   }, [location]);
+
+  useEffect(() => {
+    const matchedInvestment = modelInvestmentMap[formData.preferredModel];
+    if (matchedInvestment) {
+      setFormData((prev) =>
+        prev.investment !== matchedInvestment
+          ? { ...prev, investment: matchedInvestment }
+          : prev
+      );
+    }
+  }, [formData.preferredModel]);
+
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
