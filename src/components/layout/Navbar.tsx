@@ -9,7 +9,6 @@ const navLinks = [
   { name: "Menu", path: "/menu" },
   { name: "Packages", path: "/packages" },
   { name: "Franchise", path: "/franchise" },
-  { name: "E-Commerce & Gifting", path: "/air" },
   { name: "Blog", path: "/blog" },
   { name: "Stories", path: "/stories" },
   { name: "Contact", path: "/contact" },
@@ -47,35 +46,28 @@ export function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-1">
-          {navLinks.map((link) =>
-            link.path === "/air" ? (
-              <Link
-                key={link.path}
-                to={link.path}
-                className="px-4 py-2 text-sm font-semibold rounded-full gradient-bg text-white shadow-brand hover:-translate-y-0.5 transition-all duration-300 hover:shadow-[0_14px_44px_-10px_hsl(315_85%_55%_/_0.4)]"
-              >
-                {link.name}
-              </Link>
-            ) : (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`px-4 py-2 text-sm font-medium rounded-full transition-all duration-200 ${
-                  location.pathname === link.path
-                    ? "text-primary bg-primary/10"
-                    : "text-foreground/80 hover:text-primary hover:bg-muted"
-                }`}
-              >
-                {link.name}
-              </Link>
-            )
-          )}
+        <div className="hidden md:flex items-center gap-0.5">
+          {navLinks.map((link) => (
+            <Link
+              key={link.path}
+              to={link.path}
+              className={`px-2.5 py-2 text-xs font-medium rounded-full transition-all duration-200 ${
+                location.pathname === link.path
+                  ? "text-primary bg-primary/10"
+                  : "text-foreground/80 hover:text-primary hover:bg-muted"
+              }`}
+            >
+              {link.name}
+            </Link>
+          ))}
         </div>
 
-        {/* CTA Button */}
-        <div className="hidden md:block">
-          <Button variant="gradient" size="default" asChild>
+        {/* CTA Buttons */}
+        <div className="hidden md:flex items-center gap-2">
+          <Button variant="gradient-blue" size="default" asChild className="w-40 px-0 text-xs">
+            <Link to="/air">E-Commerce & Gifting</Link>
+          </Button>
+          <Button variant="gradient" size="default" asChild className="w-40 px-0 text-xs">
             <Link to="/franchise#apply">Start my Franchise Now</Link>
           </Button>
         </div>
@@ -97,32 +89,27 @@ export function Navbar() {
         }`}
       >
         <div className="container mx-auto px-4 py-4 flex flex-col gap-2">
-          {navLinks.map((link) =>
-            link.path === "/air" ? (
-              <Link
-                key={link.path}
-                to={link.path}
-                className="px-4 py-3 text-base font-semibold rounded-xl gradient-bg text-white shadow-brand transition-all duration-200"
-              >
-                {link.name}
-              </Link>
-            ) : (
-              <Link
-                key={link.path}
-                to={link.path}
-                className={`px-4 py-3 text-base font-medium rounded-xl transition-all duration-200 ${
-                  location.pathname === link.path
-                    ? "text-primary bg-primary/10"
-                    : "text-foreground/80 hover:text-primary hover:bg-muted"
-                }`}
-              >
-                {link.name}
-              </Link>
-            )
-          )}
-          <Button variant="gradient" size="lg" className="mt-2" asChild>
-            <Link to="/franchise#apply">Start my Franchise Now</Link>
-          </Button>
+          {navLinks.map((link) => (
+            <Link
+              key={link.path}
+              to={link.path}
+              className={`px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200 ${
+                location.pathname === link.path
+                  ? "text-primary bg-primary/10"
+                  : "text-foreground/80 hover:text-primary hover:bg-muted"
+              }`}
+            >
+              {link.name}
+            </Link>
+          ))}
+          <div className="grid grid-cols-2 gap-2 mt-2">
+            <Button variant="gradient-blue" size="default" asChild className="w-full text-xs">
+              <Link to="/air">E-Commerce & Gifting</Link>
+            </Button>
+            <Button variant="gradient" size="default" asChild className="w-full text-xs">
+              <Link to="/franchise#apply">Start my Franchise Now</Link>
+            </Button>
+          </div>
         </div>
       </div>
     </header>
