@@ -64,10 +64,10 @@ export function Navbar() {
 
         {/* CTA Buttons */}
         <div className="hidden md:flex items-center gap-2 shrink-0">
-          <Button variant="gradient-blue" size="default" asChild className="w-32 lg:w-40 px-0 text-xs">
+          <Button variant="gradient-blue" size="default" asChild className="w-32 min-[900px]:w-40 px-0 text-xs">
             <Link to="/air">E-Commerce & Gifting</Link>
           </Button>
-          <Button variant="gradient" size="default" asChild className="w-32 lg:w-40 px-0 text-xs">
+          <Button variant="gradient" size="default" asChild className="w-32 min-[900px]:w-40 px-0 text-xs">
             <Link to="/franchise#apply">Start my Franchise Now</Link>
           </Button>
         </div>
