@@ -110,6 +110,14 @@ const modelInvestmentMap: Record<string, string> = {
   "LYKITT Campus Cart": "₹1-3 Lakhs",
 };
 
+const investmentModelMap: Record<string, string> = {
+  "₹1-3 Lakhs": "LYKITT Kiosk",
+  "₹3-5 Lakhs": "LYKITT Express",
+  "₹5-10 Lakhs": "LYKITT Café Lounge",
+  "₹10-15 Lakhs": "LYKITT Café Lounge",
+  "₹15+ Lakhs": "LYKITT Café Lounge",
+};
+
 const Franchise = () => {
   const location = useLocation();
   const { toast } = useToast();
@@ -141,14 +149,32 @@ const Franchise = () => {
 
   useEffect(() => {
     const matchedInvestment = modelInvestmentMap[formData.preferredModel];
-    if (matchedInvestment) {
-      setFormData((prev) =>
-        prev.investment !== matchedInvestment
-          ? { ...prev, investment: matchedInvestment }
-          : prev
-      );
-    }
-  }, [formData.preferredModel]);
+    if (!matchedInvestment) return;
+
+    // If the current investment already maps back to this model, leave it alone.
+    if (investmentModelMap[formData.investment] === formData.preferredModel) return;
+
+    setFormData((prev) =>
+      prev.investment !== matchedInvestment
+        ? { ...prev, investment: matchedInvestment }
+        : prev
+    );
+  }, [formData.preferredModel, formData.investment]);
+
+  useEffect(() => {
+    const matchedModel = investmentModelMap[formData.investment];
+    if (!matchedModel) return;
+
+    // If the current model already maps to this investment, leave it alone.
+    if (modelInvestmentMap[formData.preferredModel] === formData.investment) return;
+
+    setFormData((prev) =>
+      prev.preferredModel !== matchedModel
+        ? { ...prev, preferredModel: matchedModel }
+        : prev
+    );
+  }, [formData.investment, formData.preferredModel]);
+
 
 
   const handleSubmit = (e: React.FormEvent) => {
