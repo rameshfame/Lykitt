@@ -16,6 +16,7 @@ const buttonVariants = cva(
         ghost: "hover:bg-muted hover:text-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         gradient: "gradient-bg text-white hover:-translate-y-1 shadow-brand hover:shadow-[0_14px_44px_-10px_hsl(315_85%_55%_/_0.4)]",
+        "gradient-blue": "gradient-bg-blue text-white hover:-translate-y-1 shadow-[0_10px_40px_-10px_hsl(220_85%_55%_/_0.3)] hover:shadow-[0_14px_44px_-10px_hsl(220_85%_55%_/_0.4)]",
         "gradient-outline": "gradient-border bg-background text-foreground hover:bg-muted",
       },
       size: {
