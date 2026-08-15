@@ -42,7 +42,7 @@ export function Navbar() {
       <nav className="container mx-auto px-4 py-3 flex items-center justify-between">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2">
-          <img src={logo} alt="LYKITT - Sip A Jurrrrr" className="h-10 md:h-12 w-auto" />
+          <img src={logo} alt="LYKITT - Sip A Jurrrrr" className="h-10 md:h-12 w-auto shrink-0" />
         </Link>
 
         {/* Desktop Navigation */}
@@ -64,10 +64,10 @@ export function Navbar() {
 
         {/* CTA Buttons */}
         <div className="hidden md:flex items-center gap-2">
-          <Button variant="gradient-blue" size="default" asChild className="w-40 px-0 text-xs">
+          <Button variant="gradient-blue" size="default" asChild className="w-32 lg:w-40 px-0 text-xs">
             <Link to="/air">E-Commerce & Gifting</Link>
           </Button>
-          <Button variant="gradient" size="default" asChild className="w-40 px-0 text-xs">
+          <Button variant="gradient" size="default" asChild className="w-32 lg:w-40 px-0 text-xs">
             <Link to="/franchise#apply">Start my Franchise Now</Link>
           </Button>
         </div>
